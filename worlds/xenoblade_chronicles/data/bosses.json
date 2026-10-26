@@ -1,0 +1,435 @@
+[
+  {
+    "name": "Ancient Machine",
+    "area": "Colony 9",
+    "map": "Colony 9",
+    "story_point": 20,
+    "enemies": [
+      30,
+      31
+    ],
+    "level": 8
+  },
+  {
+    "name": "Mechon M82",
+    "area": "Colony 9",
+    "map": "Colony 9",
+    "story_point": 30,
+    "enemies": [
+      66
+    ],
+    "level": 6
+  },
+  {
+    "name": "Metal Face",
+    "area": "Colony 9",
+    "map": "Colony 9",
+    "story_point": 34,
+    "enemies": [
+      61
+    ],
+    "level": 10
+  },
+  {
+    "name": "Metal Face",
+    "area": "Colony 9",
+    "map": "Colony 9",
+    "story_point": 35,
+    "enemies": [
+      62
+    ],
+    "level": 10
+  },
+  {
+    "name": "Arachno Queen",
+    "area": "Tephra Cave",
+    "map": "Tephra Cave",
+    "story_point": 55,
+    "enemies": [
+      134
+    ],
+    "level": 12
+  },
+  {
+    "name": "Mechon M71",
+    "area": "Bionis' Leg",
+    "map": "Bionis' Leg",
+    "story_point": 77,
+    "enemies": [
+      265
+    ],
+    "level": 18
+  },
+  {
+    "name": "Mechon M71",
+    "area": "Bionis' Leg",
+    "map": "Bionis' Leg",
+    "story_point": 78,
+    "enemies": [
+      266
+    ],
+    "level": 18
+  },
+  {
+    "name": "Mysterious Face",
+    "area": "Bionis' Leg",
+    "map": "Bionis' Leg",
+    "story_point": 79,
+    "enemies": [
+      268
+    ],
+    "level": 25
+  },
+  {
+    "name": "Xord",
+    "area": "Ether Mine",
+    "map": "Ether Mine",
+    "story_point": 96,
+    "enemies": [
+      416
+    ],
+    "level": 25
+  },
+  {
+    "name": "Xord",
+    "area": "Ether Mine",
+    "map": "Ether Mine",
+    "story_point": 99,
+    "enemies": [
+      417
+    ],
+    "level": 25
+  },
+  {
+    "name": "Puera Telethia",
+    "area": "Makna Forest",
+    "map": "Makna Forest",
+    "story_point": 124,
+    "enemies": [
+      636
+    ],
+    "level": 28
+  },
+  {
+    "name": "Leone Telethia",
+    "area": "Makna Forest",
+    "map": "Makna Forest",
+    "story_point": 140,
+    "enemies": [
+      637
+    ],
+    "level": 36
+  },
+  {
+    "name": "Leone Telethia",
+    "area": "Makna Forest",
+    "map": "Makna Forest",
+    "story_point": 141,
+    "enemies": [
+      638
+    ],
+    "level": 36
+  },
+  {
+    "name": "Orluga Rufus",
+    "area": "High Entia Tomb",
+    "map": "High Entia Tomb",
+    "story_point": 178,
+    "enemies": [
+      907
+    ],
+    "level": 36
+  },
+  {
+    "name": "Solidum Telethia",
+    "area": "High Entia Tomb",
+    "map": "High Entia Tomb",
+    "story_point": 180,
+    "enemies": [
+      906
+    ],
+    "level": 38
+  },
+  {
+    "name": "Tyrea",
+    "area": "High Entia Tomb",
+    "map": "High Entia Tomb",
+    "story_point": 180,
+    "enemies": [
+      905
+    ],
+    "level": 38
+  },
+  {
+    "name": "Skyray",
+    "area": "Eryth Sea",
+    "map": "Eryth Sea",
+    "story_point": 200,
+    "enemies": [
+      1039
+    ],
+    "level": 40
+  },
+  {
+    "name": "Metal Face",
+    "area": "Prison Island",
+    "map": "Prison Island",
+    "story_point": 213,
+    "enemies": [
+      1205
+    ],
+    "level": 42
+  },
+  {
+    "name": "Mumkhar",
+    "area": "Valak Mountain",
+    "map": "Valak Mountain",
+    "story_point": 239,
+    "enemies": [
+      1436
+    ],
+    "level": 48
+  },
+  {
+    "name": "Mumkhar",
+    "area": "Sword Valley",
+    "map": "Sword Valley",
+    "story_point": 251,
+    "enemies": [
+      1535,
+      1536,
+      1537
+    ],
+    "level": 52
+  },
+  {
+    "name": "Face Nemesis",
+    "area": "Galahad Fortress",
+    "map": "Galahad Fortress",
+    "story_point": 263,
+    "enemies": [
+      1618
+    ],
+    "level": 55
+  },
+  {
+    "name": "Face Nemesis",
+    "area": "Galahad Fortress",
+    "map": "Galahad Fortress",
+    "story_point": 265,
+    "enemies": [
+      1619
+    ],
+    "level": 55
+  },
+  {
+    "name": "Gold Face",
+    "area": "Galahad Fortress",
+    "map": "Galahad Fortress",
+    "story_point": 265,
+    "enemies": [
+      1622
+    ],
+    "level": 60
+  },
+  {
+    "name": "Jade Face",
+    "area": "Mechonis Field",
+    "map": "Mechonis Field",
+    "story_point": 314,
+    "enemies": [
+      1914
+    ],
+    "level": 60
+  },
+  {
+    "name": "Gadolt",
+    "area": "Agniratha",
+    "map": "Agniratha",
+    "story_point": 330,
+    "enemies": [
+      2115
+    ],
+    "level": 68
+  },
+  {
+    "name": "Gadolt",
+    "area": "Agniratha",
+    "map": "Agniratha",
+    "story_point": 332,
+    "enemies": [
+      2116
+    ],
+    "level": 68
+  },
+  {
+    "name": "Egil",
+    "area": "Agniratha",
+    "map": "Agniratha",
+    "story_point": 337,
+    "enemies": [
+      2117
+    ],
+    "level": 70
+  },
+  {
+    "name": "Yaldabaoth",
+    "area": "Agniratha",
+    "map": "Agniratha",
+    "story_point": 338,
+    "enemies": [
+      2123
+    ],
+    "level": 72
+  },
+  {
+    "name": "Apocrypha Generator",
+    "area": "Central Factory",
+    "map": "Central Factory",
+    "story_point": 354,
+    "enemies": [
+      2218
+    ],
+    "level": 70
+  },
+  {
+    "name": "Yaldabaoth",
+    "area": "Mechonis Core",
+    "map": "Mechonis Core",
+    "story_point": 356,
+    "enemies": [
+      2501
+    ],
+    "level": 72
+  },
+  {
+    "name": "Zanza",
+    "area": "Mechonis Core",
+    "map": "Mechonis Core",
+    "story_point": 358,
+    "enemies": [
+      2505
+    ],
+    "level": 50
+  },
+  {
+    "name": "Sureny Telethia",
+    "area": null,
+    "map": "Junks",
+    "story_point": 365,
+    "enemies": [
+      2601
+    ],
+    "level": 70
+  },
+  {
+    "name": "Sureny Telethia",
+    "area": "Colony 6",
+    "map": "Colony 6",
+    "story_point": 376,
+    "enemies": [
+      338
+    ],
+    "level": 70
+  },
+  {
+    "name": "Sani Telethia",
+    "area": "Colony 6",
+    "map": "Colony 6",
+    "story_point": 377,
+    "enemies": [
+      339
+    ],
+    "level": 72
+  },
+  {
+    "name": "Disciple Lorithia",
+    "area": "Bionis' Interior",
+    "map": "Bionis' Interior",
+    "story_point": 385,
+    "enemies": [
+      2309
+    ],
+    "level": 75
+  },
+  {
+    "name": "Demon Pavlovsk",
+    "area": "Prison Island",
+    "map": "Prison Island",
+    "story_point": 389,
+    "enemies": [
+      1328
+    ],
+    "level": 78
+  },
+  {
+    "name": "Obelis Obart",
+    "area": "Prison Island",
+    "map": "Prison Island",
+    "story_point": 389,
+    "enemies": [
+      1326
+    ],
+    "level": 75
+  },
+  {
+    "name": "Disciple Dickson",
+    "area": "Prison Island",
+    "map": "Prison Island",
+    "story_point": 394,
+    "enemies": [
+      1316
+    ],
+    "level": 80
+  },
+  {
+    "name": "Disciple Dickson",
+    "area": "Prison Island",
+    "map": "Prison Island",
+    "story_point": 395,
+    "enemies": [
+      1317
+    ],
+    "level": 80
+  },
+  {
+    "name": "Satorl Guardian",
+    "area": "Satorl Marsh",
+    "map": "Satorl Marsh",
+    "story_point": null,
+    "enemies": [
+      534
+    ],
+    "level": 28
+  },
+  {
+    "name": "Mysterious Telethia",
+    "area": "Makna Forest",
+    "map": "Makna Forest",
+    "story_point": null,
+    "enemies": [
+      650
+    ],
+    "level": 80
+  },
+  {
+    "name": "Dragon King Alcar",
+    "area": "Prison Island",
+    "map": "Prison Island",
+    "story_point": null,
+    "enemies": [
+      1315
+    ],
+    "level": 79
+  },
+  {
+    "name": "Master Obart",
+    "area": "Prison Island",
+    "map": "Prison Island",
+    "story_point": null,
+    "enemies": [
+      1327
+    ],
+    "level": 78
+  }
+]

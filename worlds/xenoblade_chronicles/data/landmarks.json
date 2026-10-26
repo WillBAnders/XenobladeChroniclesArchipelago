@@ -1,0 +1,1118 @@
+[
+  {
+    "id": 1,
+    "name": "Gem Man's Stall",
+    "map": 2,
+    "kind": "landmark"
+  },
+  {
+    "id": 2,
+    "name": "Mechon Wreckage Site",
+    "map": 2,
+    "kind": "landmark"
+  },
+  {
+    "id": 3,
+    "name": "Main Entrance",
+    "map": 2,
+    "kind": "landmark"
+  },
+  {
+    "id": 4,
+    "name": "Ether Light",
+    "map": 2,
+    "kind": "landmark"
+  },
+  {
+    "id": 5,
+    "name": "Central Plaza",
+    "map": 2,
+    "kind": "landmark"
+  },
+  {
+    "id": 6,
+    "name": "Fortress Entrance",
+    "map": 2,
+    "kind": "landmark"
+  },
+  {
+    "id": 7,
+    "name": "Tranquil Square",
+    "map": 2,
+    "kind": "landmark"
+  },
+  {
+    "id": 8,
+    "name": "Outlook Park",
+    "map": 2,
+    "kind": "landmark"
+  },
+  {
+    "id": 9,
+    "name": "Tephra Cave Entrance",
+    "map": 2,
+    "kind": "landmark"
+  },
+  {
+    "id": 10,
+    "name": "Cylinder Hangar",
+    "map": 2,
+    "kind": "landmark"
+  },
+  {
+    "id": 23,
+    "name": "Tephra Path",
+    "map": 3,
+    "kind": "landmark"
+  },
+  {
+    "id": 24,
+    "name": "Mag Mell Ruins",
+    "map": 3,
+    "kind": "landmark"
+  },
+  {
+    "id": 25,
+    "name": "Rear Entrance",
+    "map": 3,
+    "kind": "landmark"
+  },
+  {
+    "id": 26,
+    "name": "Spring of Grief",
+    "map": 3,
+    "kind": "landmark"
+  },
+  {
+    "id": 27,
+    "name": "Vilia Lake",
+    "map": 3,
+    "kind": "landmark"
+  },
+  {
+    "id": 28,
+    "name": "Leg Pass",
+    "map": 3,
+    "kind": "landmark"
+  },
+  {
+    "id": 29,
+    "name": "Bafalgar Tomb",
+    "map": 3,
+    "kind": "secret"
+  },
+  {
+    "id": 30,
+    "name": "Heavenly Window",
+    "map": 3,
+    "kind": "secret"
+  },
+  {
+    "id": 46,
+    "name": "Ragrinar Canyon Path",
+    "map": 4,
+    "kind": "landmark"
+  },
+  {
+    "id": 47,
+    "name": "Jabos Rock Rest Area",
+    "map": 4,
+    "kind": "landmark"
+  },
+  {
+    "id": 48,
+    "name": "Kamos Guidepost",
+    "map": 4,
+    "kind": "landmark"
+  },
+  {
+    "id": 49,
+    "name": "Refugee Camp",
+    "map": 4,
+    "kind": "landmark"
+  },
+  {
+    "id": 50,
+    "name": "Raguel Bridge - South",
+    "map": 4,
+    "kind": "landmark"
+  },
+  {
+    "id": 51,
+    "name": "Raguel Bridge - North",
+    "map": 4,
+    "kind": "landmark"
+  },
+  {
+    "id": 52,
+    "name": "Spiral Valley",
+    "map": 4,
+    "kind": "landmark"
+  },
+  {
+    "id": 53,
+    "name": "Zax Guidepost",
+    "map": 4,
+    "kind": "landmark"
+  },
+  {
+    "id": 54,
+    "name": "Bask Cave Passage",
+    "map": 4,
+    "kind": "landmark"
+  },
+  {
+    "id": 55,
+    "name": "Observation Platform",
+    "map": 4,
+    "kind": "secret"
+  },
+  {
+    "id": 56,
+    "name": "Believer's Paradise",
+    "map": 4,
+    "kind": "secret"
+  },
+  {
+    "id": 72,
+    "name": "Reconstruction HQ",
+    "map": 5,
+    "kind": "landmark"
+  },
+  {
+    "id": 73,
+    "name": "Supply Road",
+    "map": 5,
+    "kind": "landmark"
+  },
+  {
+    "id": 74,
+    "name": "Watchpoint Junction",
+    "map": 5,
+    "kind": "landmark"
+  },
+  {
+    "id": 75,
+    "name": "Drainage Outlet",
+    "map": 5,
+    "kind": "landmark"
+  },
+  {
+    "id": 76,
+    "name": "Freight Road",
+    "map": 5,
+    "kind": "landmark"
+  },
+  {
+    "id": 77,
+    "name": "Misty Path",
+    "map": 5,
+    "kind": "landmark"
+  },
+  {
+    "id": 78,
+    "name": "Main Entrance",
+    "map": 5,
+    "kind": "landmark"
+  },
+  {
+    "id": 83,
+    "name": "Drainage Tunnel",
+    "map": 6,
+    "kind": "landmark"
+  },
+  {
+    "id": 84,
+    "name": "Drainage Control Room",
+    "map": 6,
+    "kind": "landmark"
+  },
+  {
+    "id": 85,
+    "name": "Mining Base",
+    "map": 6,
+    "kind": "landmark"
+  },
+  {
+    "id": 86,
+    "name": "Central Pit - Entrance",
+    "map": 6,
+    "kind": "landmark"
+  },
+  {
+    "id": 87,
+    "name": "Personnel Lift 2",
+    "map": 6,
+    "kind": "landmark"
+  },
+  {
+    "id": 88,
+    "name": "Regulation Piston",
+    "map": 6,
+    "kind": "landmark"
+  },
+  {
+    "id": 89,
+    "name": "Personnel Lift 3",
+    "map": 6,
+    "kind": "landmark"
+  },
+  {
+    "id": 90,
+    "name": "Central Pit - Base Level",
+    "map": 6,
+    "kind": "landmark"
+  },
+  {
+    "id": 91,
+    "name": "Freight Elevator",
+    "map": 6,
+    "kind": "landmark"
+  },
+  {
+    "id": 92,
+    "name": "Glowmoss Lake",
+    "map": 6,
+    "kind": "secret"
+  },
+  {
+    "id": 104,
+    "name": "Kelsher Wetland",
+    "map": 7,
+    "kind": "landmark"
+  },
+  {
+    "id": 105,
+    "name": "Nopon Merchant Camp",
+    "map": 7,
+    "kind": "landmark"
+  },
+  {
+    "id": 106,
+    "name": "Crown Tree",
+    "map": 7,
+    "kind": "landmark"
+  },
+  {
+    "id": 107,
+    "name": "Silent Obelisk",
+    "map": 7,
+    "kind": "landmark"
+  },
+  {
+    "id": 108,
+    "name": "Glowing Obelisk",
+    "map": 7,
+    "kind": "landmark"
+  },
+  {
+    "id": 109,
+    "name": "Sororal Statues",
+    "map": 7,
+    "kind": "landmark"
+  },
+  {
+    "id": 110,
+    "name": "Statue Summit",
+    "map": 7,
+    "kind": "landmark"
+  },
+  {
+    "id": 111,
+    "name": "Shining Pond",
+    "map": 7,
+    "kind": "secret"
+  },
+  {
+    "id": 126,
+    "name": "Makna Path",
+    "map": 8,
+    "kind": "landmark"
+  },
+  {
+    "id": 127,
+    "name": "Agni Tablet",
+    "map": 8,
+    "kind": "landmark"
+  },
+  {
+    "id": 128,
+    "name": "Waypoint Beacon",
+    "map": 8,
+    "kind": "landmark"
+  },
+  {
+    "id": 129,
+    "name": "Lakeside",
+    "map": 8,
+    "kind": "landmark"
+  },
+  {
+    "id": 130,
+    "name": "Nopon Arch",
+    "map": 8,
+    "kind": "landmark"
+  },
+  {
+    "id": 131,
+    "name": "Twisted Tree Gate",
+    "map": 8,
+    "kind": "landmark"
+  },
+  {
+    "id": 132,
+    "name": "Village Entrance",
+    "map": 8,
+    "kind": "landmark"
+  },
+  {
+    "id": 133,
+    "name": "Windmill Pavilion",
+    "map": 8,
+    "kind": "landmark"
+  },
+  {
+    "id": 134,
+    "name": "Glowmoss Trihenge",
+    "map": 8,
+    "kind": "landmark"
+  },
+  {
+    "id": 135,
+    "name": "Pod Landing Site",
+    "map": 8,
+    "kind": "landmark"
+  },
+  {
+    "id": 136,
+    "name": "Valak Pass",
+    "map": 8,
+    "kind": "landmark"
+  },
+  {
+    "id": 137,
+    "name": "Divine Sanctuary",
+    "map": 8,
+    "kind": "secret"
+  },
+  {
+    "id": 138,
+    "name": "Seahorse Islet",
+    "map": 8,
+    "kind": "secret"
+  },
+  {
+    "id": 139,
+    "name": "Sparkling Pool",
+    "map": 8,
+    "kind": "secret"
+  },
+  {
+    "id": 140,
+    "name": "King Agni's Tomb",
+    "map": 8,
+    "kind": "secret"
+  },
+  {
+    "id": 155,
+    "name": "Entry Bridge",
+    "map": 9,
+    "kind": "landmark"
+  },
+  {
+    "id": 156,
+    "name": "Nopon Tower",
+    "map": 9,
+    "kind": "landmark"
+  },
+  {
+    "id": 157,
+    "name": "Sacred Altar",
+    "map": 9,
+    "kind": "landmark"
+  },
+  {
+    "id": 158,
+    "name": "Pollen Works",
+    "map": 9,
+    "kind": "landmark"
+  },
+  {
+    "id": 159,
+    "name": "Riki's House",
+    "map": 9,
+    "kind": "landmark"
+  },
+  {
+    "id": 160,
+    "name": "Chief's Residence",
+    "map": 9,
+    "kind": "landmark"
+  },
+  {
+    "id": 161,
+    "name": "Prophecy Hut",
+    "map": 9,
+    "kind": "landmark"
+  },
+  {
+    "id": 162,
+    "name": "Contemplation Terrace",
+    "map": 9,
+    "kind": "landmark"
+  },
+  {
+    "id": 177,
+    "name": "Tomb Approach",
+    "map": 11,
+    "kind": "landmark"
+  },
+  {
+    "id": 178,
+    "name": "Sealed Chamber",
+    "map": 11,
+    "kind": "landmark"
+  },
+  {
+    "id": 179,
+    "name": "Ceremony Hall",
+    "map": 11,
+    "kind": "landmark"
+  },
+  {
+    "id": 180,
+    "name": "Tomb Robber Pool",
+    "map": 11,
+    "kind": "landmark"
+  },
+  {
+    "id": 181,
+    "name": "Valley of Emperors",
+    "map": 11,
+    "kind": "landmark"
+  },
+  {
+    "id": 182,
+    "name": "Tower of Trials - Bridge",
+    "map": 11,
+    "kind": "landmark"
+  },
+  {
+    "id": 188,
+    "name": "Latael Shore",
+    "map": 12,
+    "kind": "landmark"
+  },
+  {
+    "id": 189,
+    "name": "Centre Gate",
+    "map": 12,
+    "kind": "landmark"
+  },
+  {
+    "id": 190,
+    "name": "High Entia Tomb",
+    "map": 12,
+    "kind": "landmark"
+  },
+  {
+    "id": 191,
+    "name": "Syrath Lighthouse",
+    "map": 12,
+    "kind": "landmark"
+  },
+  {
+    "id": 192,
+    "name": "Central Seal Island",
+    "map": 12,
+    "kind": "landmark"
+  },
+  {
+    "id": 193,
+    "name": "Soltnar Seal Island",
+    "map": 12,
+    "kind": "landmark"
+  },
+  {
+    "id": 194,
+    "name": "Khatorl Seal Island",
+    "map": 12,
+    "kind": "landmark"
+  },
+  {
+    "id": 195,
+    "name": "Ether Plant",
+    "map": 12,
+    "kind": "landmark"
+  },
+  {
+    "id": 196,
+    "name": "Faras Cave",
+    "map": 12,
+    "kind": "secret"
+  },
+  {
+    "id": 215,
+    "name": "Main Entrance",
+    "map": 13,
+    "kind": "landmark"
+  },
+  {
+    "id": 216,
+    "name": "Imperial Palace",
+    "map": 13,
+    "kind": "landmark"
+  },
+  {
+    "id": 217,
+    "name": "Fountain of Hope",
+    "map": 13,
+    "kind": "landmark"
+  },
+  {
+    "id": 218,
+    "name": "Fountain of Eternity",
+    "map": 13,
+    "kind": "landmark"
+  },
+  {
+    "id": 219,
+    "name": "Ascension Hall",
+    "map": 13,
+    "kind": "landmark"
+  },
+  {
+    "id": 220,
+    "name": "Whitewing Palace",
+    "map": 13,
+    "kind": "landmark"
+  },
+  {
+    "id": 221,
+    "name": "Imperial Villa",
+    "map": 13,
+    "kind": "landmark"
+  },
+  {
+    "id": 227,
+    "name": "High Entia Transporter",
+    "map": 14,
+    "kind": "landmark"
+  },
+  {
+    "id": 228,
+    "name": "Prison Gate",
+    "map": 14,
+    "kind": "landmark"
+  },
+  {
+    "id": 229,
+    "name": "Prison Terrace",
+    "map": 14,
+    "kind": "landmark"
+  },
+  {
+    "id": 232,
+    "name": "Bridge of Grief",
+    "map": 15,
+    "kind": "landmark"
+  },
+  {
+    "id": 233,
+    "name": "Prison Gate",
+    "map": 15,
+    "kind": "landmark"
+  },
+  {
+    "id": 234,
+    "name": "Empty Throne",
+    "map": 15,
+    "kind": "landmark"
+  },
+  {
+    "id": 235,
+    "name": "Gondorl Cathedral",
+    "map": 15,
+    "kind": "landmark"
+  },
+  {
+    "id": 236,
+    "name": "Prison Terrace",
+    "map": 15,
+    "kind": "landmark"
+  },
+  {
+    "id": 251,
+    "name": "Zokhed Pass",
+    "map": 16,
+    "kind": "landmark"
+  },
+  {
+    "id": 252,
+    "name": "Mechonis Wound",
+    "map": 16,
+    "kind": "landmark"
+  },
+  {
+    "id": 253,
+    "name": "Hollow Bone",
+    "map": 16,
+    "kind": "landmark"
+  },
+  {
+    "id": 254,
+    "name": "Nopon Camp",
+    "map": 16,
+    "kind": "landmark"
+  },
+  {
+    "id": 255,
+    "name": "Harict Chapel",
+    "map": 16,
+    "kind": "landmark"
+  },
+  {
+    "id": 256,
+    "name": "Lava Cave",
+    "map": 16,
+    "kind": "landmark"
+  },
+  {
+    "id": 257,
+    "name": "La Luz Church",
+    "map": 16,
+    "kind": "landmark"
+  },
+  {
+    "id": 258,
+    "name": "Nofol Tower",
+    "map": 16,
+    "kind": "landmark"
+  },
+  {
+    "id": 259,
+    "name": "Bionis' Wrist",
+    "map": 16,
+    "kind": "landmark"
+  },
+  {
+    "id": 260,
+    "name": "Befalgar Pedestal",
+    "map": 16,
+    "kind": "secret"
+  },
+  {
+    "id": 261,
+    "name": "Three Sage Summit",
+    "map": 16,
+    "kind": "secret"
+  },
+  {
+    "id": 277,
+    "name": "Bionis' Thumb",
+    "map": 17,
+    "kind": "landmark"
+  },
+  {
+    "id": 278,
+    "name": "Supply Convoy",
+    "map": 17,
+    "kind": "landmark"
+  },
+  {
+    "id": 279,
+    "name": "Ged Fortress",
+    "map": 17,
+    "kind": "landmark"
+  },
+  {
+    "id": 280,
+    "name": "Dolgan Outpost",
+    "map": 17,
+    "kind": "landmark"
+  },
+  {
+    "id": 281,
+    "name": "Enalda Control Base",
+    "map": 17,
+    "kind": "landmark"
+  },
+  {
+    "id": 282,
+    "name": "Heavy Machine Depot",
+    "map": 17,
+    "kind": "landmark"
+  },
+  {
+    "id": 283,
+    "name": "Control Tower",
+    "map": 17,
+    "kind": "landmark"
+  },
+  {
+    "id": 284,
+    "name": "Radio Tower",
+    "map": 17,
+    "kind": "landmark"
+  },
+  {
+    "id": 285,
+    "name": "Fortress Rear Entrance",
+    "map": 17,
+    "kind": "landmark"
+  },
+  {
+    "id": 286,
+    "name": "Monado Wound",
+    "map": 17,
+    "kind": "secret"
+  },
+  {
+    "id": 294,
+    "name": "Ether Influx Conduit",
+    "map": 18,
+    "kind": "landmark"
+  },
+  {
+    "id": 295,
+    "name": "Main Control Room",
+    "map": 18,
+    "kind": "landmark"
+  },
+  {
+    "id": 296,
+    "name": "Ether Blast Furnace",
+    "map": 18,
+    "kind": "landmark"
+  },
+  {
+    "id": 297,
+    "name": "Preparation Bay",
+    "map": 18,
+    "kind": "landmark"
+  },
+  {
+    "id": 298,
+    "name": "Fortress Depths",
+    "map": 18,
+    "kind": "landmark"
+  },
+  {
+    "id": 309,
+    "name": "Wreckage Beach",
+    "map": 19,
+    "kind": "landmark"
+  },
+  {
+    "id": 310,
+    "name": "Ulna Passage",
+    "map": 19,
+    "kind": "landmark"
+  },
+  {
+    "id": 311,
+    "name": "Radiocarpea",
+    "map": 19,
+    "kind": "landmark"
+  },
+  {
+    "id": 312,
+    "name": "Inlet Beach",
+    "map": 19,
+    "kind": "landmark"
+  },
+  {
+    "id": 313,
+    "name": "Junks",
+    "map": 19,
+    "kind": "landmark"
+  },
+  {
+    "id": 314,
+    "name": "Giant Mechon Debris",
+    "map": 19,
+    "kind": "landmark"
+  },
+  {
+    "id": 315,
+    "name": "Black Wreckage",
+    "map": 19,
+    "kind": "landmark"
+  },
+  {
+    "id": 316,
+    "name": "Connecting Bridge",
+    "map": 19,
+    "kind": "landmark"
+  },
+  {
+    "id": 317,
+    "name": "Digit 2 Plain",
+    "map": 19,
+    "kind": "landmark"
+  },
+  {
+    "id": 318,
+    "name": "Rotating Bulkhead",
+    "map": 19,
+    "kind": "landmark"
+  },
+  {
+    "id": 319,
+    "name": "Distant Fingertip",
+    "map": 19,
+    "kind": "secret"
+  },
+  {
+    "id": 337,
+    "name": "Left Leg Cooling Outlet",
+    "map": 21,
+    "kind": "landmark"
+  },
+  {
+    "id": 338,
+    "name": "GF Main Power Switch",
+    "map": 21,
+    "kind": "landmark"
+  },
+  {
+    "id": 339,
+    "name": "1F Main Power Switch",
+    "map": 21,
+    "kind": "landmark"
+  },
+  {
+    "id": 340,
+    "name": "3F Main Power Switch",
+    "map": 21,
+    "kind": "landmark"
+  },
+  {
+    "id": 341,
+    "name": "Lower Bulkhead Bridge",
+    "map": 21,
+    "kind": "landmark"
+  },
+  {
+    "id": 342,
+    "name": "Upper Bulkhead Bridge",
+    "map": 21,
+    "kind": "landmark"
+  },
+  {
+    "id": 343,
+    "name": "4F Main Power Switch",
+    "map": 21,
+    "kind": "landmark"
+  },
+  {
+    "id": 344,
+    "name": "1st Zebrai Bulkhead",
+    "map": 21,
+    "kind": "landmark"
+  },
+  {
+    "id": 345,
+    "name": "2nd Gamalt Bulkhead",
+    "map": 21,
+    "kind": "landmark"
+  },
+  {
+    "id": 346,
+    "name": "Great Battle Scar",
+    "map": 21,
+    "kind": "secret"
+  },
+  {
+    "id": 347,
+    "name": "Machina Refuge",
+    "map": 21,
+    "kind": "secret"
+  },
+  {
+    "id": 363,
+    "name": "Factory Transporter",
+    "map": 23,
+    "kind": "landmark"
+  },
+  {
+    "id": 364,
+    "name": "Central Tower",
+    "map": 23,
+    "kind": "landmark"
+  },
+  {
+    "id": 365,
+    "name": "1st Control Platform",
+    "map": 23,
+    "kind": "landmark"
+  },
+  {
+    "id": 366,
+    "name": "2nd Control Platform",
+    "map": 23,
+    "kind": "landmark"
+  },
+  {
+    "id": 367,
+    "name": "3rd Control Platform",
+    "map": 23,
+    "kind": "landmark"
+  },
+  {
+    "id": 368,
+    "name": "4th Control Platform",
+    "map": 23,
+    "kind": "landmark"
+  },
+  {
+    "id": 369,
+    "name": "Meyneth Statue",
+    "map": 23,
+    "kind": "landmark"
+  },
+  {
+    "id": 370,
+    "name": "Shrine Transporter",
+    "map": 23,
+    "kind": "landmark"
+  },
+  {
+    "id": 371,
+    "name": "Meyneth Shrine",
+    "map": 23,
+    "kind": "landmark"
+  },
+  {
+    "id": 372,
+    "name": "Seven Sage Cloister",
+    "map": 23,
+    "kind": "secret"
+  },
+  {
+    "id": 386,
+    "name": "Port Terminal",
+    "map": 24,
+    "kind": "landmark"
+  },
+  {
+    "id": 387,
+    "name": "Control Tower",
+    "map": 24,
+    "kind": "landmark"
+  },
+  {
+    "id": 388,
+    "name": "Central Warehouse Lift",
+    "map": 24,
+    "kind": "landmark"
+  },
+  {
+    "id": 389,
+    "name": "Factory Vent",
+    "map": 24,
+    "kind": "landmark"
+  },
+  {
+    "id": 390,
+    "name": "Tower Boarding Gate",
+    "map": 24,
+    "kind": "landmark"
+  },
+  {
+    "id": 391,
+    "name": "Agniratha Transporter",
+    "map": 24,
+    "kind": "landmark"
+  },
+  {
+    "id": 392,
+    "name": "Regeneration Control",
+    "map": 24,
+    "kind": "landmark"
+  },
+  {
+    "id": 393,
+    "name": "Ventilation Conduit",
+    "map": 24,
+    "kind": "landmark"
+  },
+  {
+    "id": 394,
+    "name": "Bridge to Apocrypha",
+    "map": 24,
+    "kind": "landmark"
+  },
+  {
+    "id": 410,
+    "name": "Terminal Trachea",
+    "map": 25,
+    "kind": "landmark"
+  },
+  {
+    "id": 411,
+    "name": "Upper Trachea",
+    "map": 25,
+    "kind": "landmark"
+  },
+  {
+    "id": 412,
+    "name": "Interior Landing Site",
+    "map": 25,
+    "kind": "landmark"
+  },
+  {
+    "id": 413,
+    "name": "Spinal Nerve Tower",
+    "map": 25,
+    "kind": "landmark"
+  },
+  {
+    "id": 414,
+    "name": "Pars Sympathica Tower",
+    "map": 25,
+    "kind": "landmark"
+  },
+  {
+    "id": 415,
+    "name": "Terminal Nerve Tower",
+    "map": 25,
+    "kind": "landmark"
+  },
+  {
+    "id": 416,
+    "name": "Heart Entrance",
+    "map": 25,
+    "kind": "landmark"
+  },
+  {
+    "id": 425,
+    "name": "Saturn",
+    "map": 26,
+    "kind": "landmark"
+  },
+  {
+    "id": 426,
+    "name": "Jupiter",
+    "map": 26,
+    "kind": "landmark"
+  },
+  {
+    "id": 427,
+    "name": "Mars",
+    "map": 26,
+    "kind": "landmark"
+  },
+  {
+    "id": 428,
+    "name": "Moon",
+    "map": 26,
+    "kind": "landmark"
+  },
+  {
+    "id": 429,
+    "name": "Sentient Genesis",
+    "map": 26,
+    "kind": "landmark"
+  }
+]

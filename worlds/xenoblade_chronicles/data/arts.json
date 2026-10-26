@@ -1,0 +1,1450 @@
+[
+  {
+    "id": 3,
+    "character": "Shulk",
+    "name": "Monado Buster",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2912,
+      3008
+    ]
+  },
+  {
+    "id": 4,
+    "character": "Shulk",
+    "name": "Monado Enchant",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2913,
+      3009
+    ]
+  },
+  {
+    "id": 5,
+    "character": "Shulk",
+    "name": "Monado Shield",
+    "learn_level": null,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2914,
+      3010
+    ]
+  },
+  {
+    "id": 6,
+    "character": "Shulk",
+    "name": "Monado Speed",
+    "learn_level": null,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2915,
+      3011
+    ]
+  },
+  {
+    "id": 7,
+    "character": "Shulk",
+    "name": "Monado Purge",
+    "learn_level": null,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2916,
+      3012
+    ]
+  },
+  {
+    "id": 8,
+    "character": "Shulk",
+    "name": "Monado Eater",
+    "learn_level": null,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2917,
+      3013
+    ]
+  },
+  {
+    "id": 9,
+    "character": "Shulk",
+    "name": "Monado Armour",
+    "learn_level": null,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2918,
+      3014
+    ]
+  },
+  {
+    "id": 10,
+    "character": "Shulk",
+    "name": "Monado Cyclone",
+    "learn_level": null,
+    "starter": false,
+    "inflicts": "Topple",
+    "manuals": [
+      2919,
+      3015
+    ]
+  },
+  {
+    "id": 11,
+    "character": "Shulk",
+    "name": "Slit Edge",
+    "learn_level": 3,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2920,
+      3016,
+      4102
+    ]
+  },
+  {
+    "id": 12,
+    "character": "Shulk",
+    "name": "Back Slash",
+    "learn_level": 0,
+    "starter": true,
+    "inflicts": null,
+    "manuals": [
+      2921,
+      3017,
+      4103
+    ]
+  },
+  {
+    "id": 13,
+    "character": "Shulk",
+    "name": "Light Heal",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2922,
+      3018,
+      4104
+    ]
+  },
+  {
+    "id": 14,
+    "character": "Shulk",
+    "name": "Shaker Edge",
+    "learn_level": 23,
+    "starter": false,
+    "inflicts": "Daze",
+    "manuals": [
+      2923,
+      3019,
+      4105
+    ]
+  },
+  {
+    "id": 15,
+    "character": "Shulk",
+    "name": "Air Slash",
+    "learn_level": 14,
+    "starter": false,
+    "inflicts": "Break",
+    "manuals": [
+      2924,
+      3020,
+      4106
+    ]
+  },
+  {
+    "id": 16,
+    "character": "Shulk",
+    "name": "Shadow Eye",
+    "learn_level": 10,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2925,
+      3021,
+      4107
+    ]
+  },
+  {
+    "id": 17,
+    "character": "Shulk",
+    "name": "Battle Soul",
+    "learn_level": 32,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2926,
+      3022,
+      4108
+    ]
+  },
+  {
+    "id": 18,
+    "character": "Shulk",
+    "name": "Stream Edge",
+    "learn_level": 5,
+    "starter": false,
+    "inflicts": "Break",
+    "manuals": [
+      2927,
+      3023,
+      4109
+    ]
+  },
+  {
+    "id": 20,
+    "character": "Reyn",
+    "name": "Hammer Beat",
+    "learn_level": 0,
+    "starter": true,
+    "inflicts": null,
+    "manuals": [
+      2928,
+      3024,
+      4110
+    ]
+  },
+  {
+    "id": 21,
+    "character": "Reyn",
+    "name": "Wild Down",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": "Topple",
+    "manuals": [
+      2929,
+      3025,
+      4111
+    ]
+  },
+  {
+    "id": 22,
+    "character": "Reyn",
+    "name": "Guard Shift",
+    "learn_level": 9,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2930,
+      3026,
+      4112
+    ]
+  },
+  {
+    "id": 23,
+    "character": "Reyn",
+    "name": "War Swing",
+    "learn_level": 7,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2931,
+      3027,
+      4113
+    ]
+  },
+  {
+    "id": 24,
+    "character": "Reyn",
+    "name": "Sword Drive",
+    "learn_level": 16,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2932,
+      3028,
+      4114
+    ]
+  },
+  {
+    "id": 25,
+    "character": "Reyn",
+    "name": "Berserker",
+    "learn_level": 19,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2933,
+      3029,
+      4115
+    ]
+  },
+  {
+    "id": 26,
+    "character": "Reyn",
+    "name": "Shield Bash",
+    "learn_level": 27,
+    "starter": false,
+    "inflicts": "Daze",
+    "manuals": [
+      2934,
+      3030,
+      4116
+    ]
+  },
+  {
+    "id": 27,
+    "character": "Reyn",
+    "name": "Engage",
+    "learn_level": 11,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2935,
+      3031,
+      4117
+    ]
+  },
+  {
+    "id": 28,
+    "character": "Reyn",
+    "name": "Last Stand",
+    "learn_level": 23,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2936,
+      3032,
+      4118
+    ]
+  },
+  {
+    "id": 29,
+    "character": "Reyn",
+    "name": "Rage",
+    "learn_level": 3,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2937,
+      3033,
+      4119
+    ]
+  },
+  {
+    "id": 30,
+    "character": "Reyn",
+    "name": "Magnum Charge",
+    "learn_level": 35,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2938,
+      3034,
+      4120
+    ]
+  },
+  {
+    "id": 31,
+    "character": "Reyn",
+    "name": "Bone Upper",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2939,
+      3035,
+      4121
+    ]
+  },
+  {
+    "id": 32,
+    "character": "Reyn",
+    "name": "Dive Sobat",
+    "learn_level": 31,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2940,
+      3036,
+      4122
+    ]
+  },
+  {
+    "id": 33,
+    "character": "Reyn",
+    "name": "Aura Burst",
+    "learn_level": 5,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2941,
+      3037,
+      4123
+    ]
+  },
+  {
+    "id": 34,
+    "character": "Reyn",
+    "name": "Anchor Chain",
+    "learn_level": 39,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2942,
+      3038,
+      4124
+    ]
+  },
+  {
+    "id": 35,
+    "character": "Reyn",
+    "name": "Lariat",
+    "learn_level": 43,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2943,
+      3039,
+      4125
+    ]
+  },
+  {
+    "id": 45,
+    "character": "Dunban",
+    "name": "Gale Slash",
+    "learn_level": 0,
+    "starter": true,
+    "inflicts": null,
+    "manuals": [
+      2944,
+      3040,
+      4126
+    ]
+  },
+  {
+    "id": 46,
+    "character": "Dunban",
+    "name": "Electric Gutbuster",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2945,
+      3041,
+      4127
+    ]
+  },
+  {
+    "id": 47,
+    "character": "Dunban",
+    "name": "Peerless",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2946,
+      3042,
+      4128
+    ]
+  },
+  {
+    "id": 48,
+    "character": "Dunban",
+    "name": "Worldly Slash",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2947,
+      3043,
+      4129
+    ]
+  },
+  {
+    "id": 49,
+    "character": "Dunban",
+    "name": "Battle Eye",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2948,
+      3044,
+      4130
+    ]
+  },
+  {
+    "id": 50,
+    "character": "Dunban",
+    "name": "Steel Strike",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": "Topple",
+    "manuals": [
+      2949,
+      3045,
+      4131
+    ]
+  },
+  {
+    "id": 51,
+    "character": "Dunban",
+    "name": "Serene Heart",
+    "learn_level": 28,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2950,
+      3046,
+      4132
+    ]
+  },
+  {
+    "id": 52,
+    "character": "Dunban",
+    "name": "Final Flicker",
+    "learn_level": 52,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2951,
+      3047,
+      4133
+    ]
+  },
+  {
+    "id": 53,
+    "character": "Dunban",
+    "name": "Jaws of Death",
+    "learn_level": 48,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2952,
+      3048,
+      4134
+    ]
+  },
+  {
+    "id": 54,
+    "character": "Dunban",
+    "name": "Tempest Kick",
+    "learn_level": 32,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2953,
+      3049,
+      4135
+    ]
+  },
+  {
+    "id": 55,
+    "character": "Dunban",
+    "name": "Heat Haze",
+    "learn_level": 36,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2954,
+      3050,
+      4136
+    ]
+  },
+  {
+    "id": 56,
+    "character": "Dunban",
+    "name": "Spirit Breath",
+    "learn_level": 22,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2955,
+      3051,
+      4137
+    ]
+  },
+  {
+    "id": 57,
+    "character": "Dunban",
+    "name": "Soaring Tempest",
+    "learn_level": 44,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2956,
+      3052,
+      4138
+    ]
+  },
+  {
+    "id": 58,
+    "character": "Dunban",
+    "name": "Thunder",
+    "learn_level": 40,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2957,
+      3053,
+      4139
+    ]
+  },
+  {
+    "id": 59,
+    "character": "Dunban",
+    "name": "Demon Slayer",
+    "learn_level": 56,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2958,
+      3054,
+      4140
+    ]
+  },
+  {
+    "id": 60,
+    "character": "Dunban",
+    "name": "Blinding Blossom",
+    "learn_level": 24,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2959,
+      3055,
+      4141
+    ]
+  },
+  {
+    "id": 63,
+    "character": "Sharla",
+    "name": "Heal Bullet",
+    "learn_level": 0,
+    "starter": true,
+    "inflicts": null,
+    "manuals": [
+      2960,
+      3056,
+      4142
+    ]
+  },
+  {
+    "id": 64,
+    "character": "Sharla",
+    "name": "Thunder Bullet",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2961,
+      3057,
+      4143
+    ]
+  },
+  {
+    "id": 65,
+    "character": "Sharla",
+    "name": "Shield Bullet",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2962,
+      3058,
+      4144
+    ]
+  },
+  {
+    "id": 66,
+    "character": "Sharla",
+    "name": "Cure Bullet",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2963,
+      3059,
+      4145
+    ]
+  },
+  {
+    "id": 67,
+    "character": "Sharla",
+    "name": "Drive Boost",
+    "learn_level": 50,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2964,
+      3060,
+      4146
+    ]
+  },
+  {
+    "id": 68,
+    "character": "Sharla",
+    "name": "Heal Blast",
+    "learn_level": 14,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2965,
+      3061,
+      4147
+    ]
+  },
+  {
+    "id": 69,
+    "character": "Sharla",
+    "name": "Heal Round",
+    "learn_level": 18,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2966,
+      3062,
+      4148
+    ]
+  },
+  {
+    "id": 70,
+    "character": "Sharla",
+    "name": "Head Shot",
+    "learn_level": 42,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2967,
+      3063,
+      4149
+    ]
+  },
+  {
+    "id": 71,
+    "character": "Sharla",
+    "name": "Metal Blast",
+    "learn_level": 16,
+    "starter": false,
+    "inflicts": "Break",
+    "manuals": [
+      2968,
+      3064,
+      4150
+    ]
+  },
+  {
+    "id": 72,
+    "character": "Sharla",
+    "name": "Aura Bullet",
+    "learn_level": 34,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2969,
+      3065,
+      4151
+    ]
+  },
+  {
+    "id": 73,
+    "character": "Sharla",
+    "name": "Heat Bullet",
+    "learn_level": 22,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2970,
+      3066,
+      4152
+    ]
+  },
+  {
+    "id": 74,
+    "character": "Sharla",
+    "name": "Head Shaker",
+    "learn_level": 30,
+    "starter": false,
+    "inflicts": "Daze",
+    "manuals": [
+      2971,
+      3067,
+      4153
+    ]
+  },
+  {
+    "id": 75,
+    "character": "Sharla",
+    "name": "Covert Stance",
+    "learn_level": 26,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2972,
+      3068,
+      4154
+    ]
+  },
+  {
+    "id": 76,
+    "character": "Sharla",
+    "name": "Heal Counter",
+    "learn_level": 38,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2973,
+      3069,
+      4155
+    ]
+  },
+  {
+    "id": 77,
+    "character": "Sharla",
+    "name": "Tranquilliser",
+    "learn_level": 12,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2974,
+      3070,
+      4156
+    ]
+  },
+  {
+    "id": 78,
+    "character": "Sharla",
+    "name": "Cure Round",
+    "learn_level": 46,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2975,
+      3071,
+      4157
+    ]
+  },
+  {
+    "id": 80,
+    "character": "Riki",
+    "name": "Happy Happy",
+    "learn_level": 0,
+    "starter": true,
+    "inflicts": null,
+    "manuals": [
+      2976,
+      3072,
+      4158
+    ]
+  },
+  {
+    "id": 81,
+    "character": "Riki",
+    "name": "Bitey Bitey",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2977,
+      3073,
+      4159
+    ]
+  },
+  {
+    "id": 82,
+    "character": "Riki",
+    "name": "Sneaky",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2978,
+      3074,
+      4160
+    ]
+  },
+  {
+    "id": 83,
+    "character": "Riki",
+    "name": "Play Dead",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2979,
+      3075,
+      4161
+    ]
+  },
+  {
+    "id": 84,
+    "character": "Riki",
+    "name": "Lurgy",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2980,
+      3076,
+      4162
+    ]
+  },
+  {
+    "id": 85,
+    "character": "Riki",
+    "name": "Hero Time",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2981,
+      3077,
+      4163
+    ]
+  },
+  {
+    "id": 86,
+    "character": "Riki",
+    "name": "Roly-Poly",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2982,
+      3078,
+      4164
+    ]
+  },
+  {
+    "id": 87,
+    "character": "Riki",
+    "name": "Behave",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2983,
+      3079,
+      4165
+    ]
+  },
+  {
+    "id": 88,
+    "character": "Riki",
+    "name": "Riki is Angry",
+    "learn_level": 47,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2984,
+      3080,
+      4166
+    ]
+  },
+  {
+    "id": 89,
+    "character": "Riki",
+    "name": "Bedtime",
+    "learn_level": 35,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2985,
+      3081,
+      4167
+    ]
+  },
+  {
+    "id": 90,
+    "character": "Riki",
+    "name": "You Can Do It",
+    "learn_level": 27,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2986,
+      3082,
+      4168
+    ]
+  },
+  {
+    "id": 91,
+    "character": "Riki",
+    "name": "Peekaboo",
+    "learn_level": 51,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2987,
+      3083,
+      4169
+    ]
+  },
+  {
+    "id": 92,
+    "character": "Riki",
+    "name": "Say Sorry",
+    "learn_level": 55,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2988,
+      3084,
+      4170
+    ]
+  },
+  {
+    "id": 93,
+    "character": "Riki",
+    "name": "Burninate",
+    "learn_level": 43,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2989,
+      3085,
+      4171
+    ]
+  },
+  {
+    "id": 94,
+    "character": "Riki",
+    "name": "Freezinate",
+    "learn_level": 31,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2990,
+      3086,
+      4172
+    ]
+  },
+  {
+    "id": 95,
+    "character": "Riki",
+    "name": "Tantrum",
+    "learn_level": 40,
+    "starter": false,
+    "inflicts": "Break",
+    "manuals": [
+      2991,
+      3087,
+      4173
+    ]
+  },
+  {
+    "id": 103,
+    "character": "Melia",
+    "name": "Summon Bolt",
+    "learn_level": 0,
+    "starter": true,
+    "inflicts": null,
+    "manuals": [
+      2992,
+      3088,
+      4174
+    ]
+  },
+  {
+    "id": 104,
+    "character": "Melia",
+    "name": "Summon Flare",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2993,
+      3089,
+      4175
+    ]
+  },
+  {
+    "id": 105,
+    "character": "Melia",
+    "name": "Summon Ice",
+    "learn_level": 56,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2994,
+      3090,
+      4176
+    ]
+  },
+  {
+    "id": 106,
+    "character": "Melia",
+    "name": "Hypnotise",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2995,
+      3091,
+      4177
+    ]
+  },
+  {
+    "id": 107,
+    "character": "Melia",
+    "name": "Spear Break",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2996,
+      3092,
+      4178
+    ]
+  },
+  {
+    "id": 108,
+    "character": "Melia",
+    "name": "Shadow Stitch",
+    "learn_level": 29,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2997,
+      3093,
+      4179
+    ]
+  },
+  {
+    "id": 109,
+    "character": "Melia",
+    "name": "Summon Copy",
+    "learn_level": 38,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2998,
+      3094,
+      4180
+    ]
+  },
+  {
+    "id": 110,
+    "character": "Melia",
+    "name": "Reflection",
+    "learn_level": 50,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2999,
+      3095,
+      4181
+    ]
+  },
+  {
+    "id": 111,
+    "character": "Melia",
+    "name": "Summon Wind",
+    "learn_level": 41,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      3000,
+      3096,
+      4182
+    ]
+  },
+  {
+    "id": 112,
+    "character": "Melia",
+    "name": "Summon Earth",
+    "learn_level": 47,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      3001,
+      3097,
+      4183
+    ]
+  },
+  {
+    "id": 113,
+    "character": "Melia",
+    "name": "Summon Aqua",
+    "learn_level": 32,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      3002,
+      3098,
+      4184
+    ]
+  },
+  {
+    "id": 114,
+    "character": "Melia",
+    "name": "Healing Gift",
+    "learn_level": 35,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      3003,
+      3099,
+      4185
+    ]
+  },
+  {
+    "id": 115,
+    "character": "Melia",
+    "name": "Starlight Kick",
+    "learn_level": 44,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      3004,
+      3100,
+      4186
+    ]
+  },
+  {
+    "id": 116,
+    "character": "Melia",
+    "name": "Power Effect",
+    "learn_level": 53,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      3005,
+      3101,
+      4187
+    ]
+  },
+  {
+    "id": 117,
+    "character": "Melia",
+    "name": "Burst End",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      3006,
+      3102,
+      4188
+    ]
+  },
+  {
+    "id": 118,
+    "character": "Melia",
+    "name": "Mind Blast",
+    "learn_level": null,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      3007,
+      3103,
+      4189
+    ]
+  },
+  {
+    "id": 128,
+    "character": "Fiora",
+    "name": "Double Blade",
+    "learn_level": 0,
+    "starter": true,
+    "inflicts": null,
+    "manuals": [
+      2880,
+      2896,
+      4551
+    ]
+  },
+  {
+    "id": 129,
+    "character": "Fiora",
+    "name": "Healing Energy",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2881,
+      2897,
+      4552
+    ]
+  },
+  {
+    "id": 130,
+    "character": "Fiora",
+    "name": "Spear Blade",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2882,
+      2898,
+      4553
+    ]
+  },
+  {
+    "id": 131,
+    "character": "Fiora",
+    "name": "Cross Impact",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": "Daze",
+    "manuals": [
+      2883,
+      2899,
+      4554
+    ]
+  },
+  {
+    "id": 132,
+    "character": "Fiora",
+    "name": "Speed Shift",
+    "learn_level": 61,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2884,
+      2900,
+      4555
+    ]
+  },
+  {
+    "id": 133,
+    "character": "Fiora",
+    "name": "Zero Gravity",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2885,
+      2901,
+      4556
+    ]
+  },
+  {
+    "id": 134,
+    "character": "Fiora",
+    "name": "Lock-On",
+    "learn_level": 46,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2886,
+      2902,
+      4557
+    ]
+  },
+  {
+    "id": 135,
+    "character": "Fiora",
+    "name": "Ether Drain",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2887,
+      2903,
+      4558
+    ]
+  },
+  {
+    "id": 136,
+    "character": "Fiora",
+    "name": "Double Wind",
+    "learn_level": 42,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2888,
+      2904,
+      4559
+    ]
+  },
+  {
+    "id": 137,
+    "character": "Fiora",
+    "name": "Mag Storm",
+    "learn_level": 49,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2889,
+      2905,
+      4560
+    ]
+  },
+  {
+    "id": 138,
+    "character": "Fiora",
+    "name": "Shutdown",
+    "learn_level": 52,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2890,
+      2906,
+      4561
+    ]
+  },
+  {
+    "id": 139,
+    "character": "Fiora",
+    "name": "Air Fang",
+    "learn_level": 0,
+    "starter": false,
+    "inflicts": "Break",
+    "manuals": [
+      2891,
+      2907,
+      4562
+    ]
+  },
+  {
+    "id": 140,
+    "character": "Fiora",
+    "name": "Power Drain",
+    "learn_level": 58,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2892,
+      2908,
+      4563
+    ]
+  },
+  {
+    "id": 141,
+    "character": "Fiora",
+    "name": "Guard Shift",
+    "learn_level": 55,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2893,
+      2909,
+      4564
+    ]
+  },
+  {
+    "id": 142,
+    "character": "Fiora",
+    "name": "Second Gear",
+    "learn_level": 43,
+    "starter": false,
+    "inflicts": null,
+    "manuals": [
+      2894,
+      2910,
+      4565
+    ]
+  },
+  {
+    "id": 143,
+    "character": "Fiora",
+    "name": "Final Cross",
+    "learn_level": null,
+    "starter": false,
+    "inflicts": "Topple",
+    "manuals": [
+      2895,
+      2911,
+      4566
+    ]
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Colony 9",
+    "maps": [
+      2
+    ],
+    "variants": [
+      31
+    ],
+    "variant_label": "Mechon Attack",
+    "level": 1,
+    "entry_landmark": 1
+  },
+  {
+    "name": "Tephra Cave",
+    "maps": [
+      3
+    ],
+    "variants": [],
+    "level": 5,
+    "entry_landmark": 23
+  },
+  {
+    "name": "Bionis' Leg",
+    "maps": [
+      4
+    ],
+    "variants": [],
+    "level": 9,
+    "entry_landmark": 46
+  },
+  {
+    "name": "Colony 6",
+    "maps": [
+      5
+    ],
+    "variants": [],
+    "level": 17,
+    "entry_landmark": 72
+  },
+  {
+    "name": "Ether Mine",
+    "maps": [
+      6
+    ],
+    "variants": [],
+    "level": 19,
+    "entry_landmark": 83
+  },
+  {
+    "name": "Satorl Marsh",
+    "maps": [
+      7
+    ],
+    "variants": [],
+    "level": 22,
+    "entry_landmark": 104
+  },
+  {
+    "name": "Makna Forest",
+    "maps": [
+      8
+    ],
+    "variants": [],
+    "level": 29,
+    "entry_landmark": 126
+  },
+  {
+    "name": "Frontier Village",
+    "maps": [
+      9
+    ],
+    "variants": [],
+    "level": 31,
+    "entry_landmark": 155
+  },
+  {
+    "name": "High Entia Tomb",
+    "maps": [
+      11
+    ],
+    "variants": [],
+    "level": 41,
+    "entry_landmark": 177
+  },
+  {
+    "name": "Eryth Sea",
+    "maps": [
+      12
+    ],
+    "variants": [],
+    "level": 35,
+    "entry_landmark": 188
+  },
+  {
+    "name": "Alcamoth",
+    "maps": [
+      13
+    ],
+    "variants": [],
+    "level": 39,
+    "entry_landmark": 215
+  },
+  {
+    "name": "Prison Island",
+    "maps": [
+      14
+    ],
+    "variants": [
+      15
+    ],
+    "variant_label": "Sunken",
+    "level": 46,
+    "entry_landmark": 227
+  },
+  {
+    "name": "Valak Mountain",
+    "maps": [
+      16
+    ],
+    "variants": [],
+    "level": 49,
+    "entry_landmark": 251
+  },
+  {
+    "name": "Sword Valley",
+    "maps": [
+      17
+    ],
+    "variants": [],
+    "level": 52,
+    "entry_landmark": 277
+  },
+  {
+    "name": "Galahad Fortress",
+    "maps": [
+      18
+    ],
+    "variants": [],
+    "level": 55,
+    "entry_landmark": 294
+  },
+  {
+    "name": "Fallen Arm",
+    "maps": [
+      19
+    ],
+    "variants": [],
+    "level": 58,
+    "entry_landmark": 309
+  },
+  {
+    "name": "Mechonis Field",
+    "maps": [
+      21
+    ],
+    "variants": [],
+    "level": 60,
+    "entry_landmark": 337
+  },
+  {
+    "name": "Agniratha",
+    "maps": [
+      23
+    ],
+    "variants": [],
+    "level": 65,
+    "entry_landmark": 363
+  },
+  {
+    "name": "Central Factory",
+    "maps": [
+      24
+    ],
+    "variants": [],
+    "level": 62,
+    "entry_landmark": 386
+  },
+  {
+    "name": "Bionis' Interior",
+    "maps": [
+      25
+    ],
+    "variants": [],
+    "level": 27,
+    "entry_landmark": 412
+  },
+  {
+    "name": "Memory Space",
+    "maps": [
+      26
+    ],
+    "variants": [],
+    "level": 72,
+    "entry_landmark": 425
+  },
+  {
+    "name": "Mechonis Core",
+    "maps": [
+      27
+    ],
+    "variants": [],
+    "level": 68,
+    "entry_landmark": null
+  }
+]

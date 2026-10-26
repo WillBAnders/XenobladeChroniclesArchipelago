@@ -1,0 +1,998 @@
+[
+  {
+    "id": 34,
+    "name": "Evil Rhangrot",
+    "area": "Colony 9",
+    "level": 6
+  },
+  {
+    "id": 36,
+    "name": "Itinerant Dorothea",
+    "area": "Colony 9",
+    "level": 6
+  },
+  {
+    "id": 37,
+    "name": "Impenetrable Redrob",
+    "area": "Colony 9",
+    "level": 38
+  },
+  {
+    "id": 38,
+    "name": "Verdant Bluchal",
+    "area": "Colony 9",
+    "level": 5
+  },
+  {
+    "id": 40,
+    "name": "Lake Magdalena",
+    "area": "Colony 9",
+    "level": 6
+  },
+  {
+    "id": 42,
+    "name": "Gentle Mother Armu",
+    "area": "Colony 9",
+    "level": 37
+  },
+  {
+    "id": 44,
+    "name": "Gentle Rodriguez",
+    "area": "Colony 9",
+    "level": 40
+  },
+  {
+    "id": 45,
+    "name": "Flailing Bracken",
+    "area": "Colony 9",
+    "level": 73
+  },
+  {
+    "id": 46,
+    "name": "Roguish Frengel",
+    "area": "Colony 9",
+    "level": 39
+  },
+  {
+    "id": 47,
+    "name": "Dark Murakmor",
+    "area": "Colony 9",
+    "level": 18
+  },
+  {
+    "id": 48,
+    "name": "Lakebed Orthlus",
+    "area": "Colony 9",
+    "level": 40
+  },
+  {
+    "id": 49,
+    "name": "Enchanting Grune",
+    "area": "Colony 9",
+    "level": 13
+  },
+  {
+    "id": 50,
+    "name": "Speedy Ramshyde",
+    "area": "Colony 9",
+    "level": 10
+  },
+  {
+    "id": 51,
+    "name": "Shadeless Matrix",
+    "area": "Colony 9",
+    "level": 44
+  },
+  {
+    "id": 111,
+    "name": "Cellar Bugworm",
+    "area": "Tephra Cave",
+    "level": 10
+  },
+  {
+    "id": 112,
+    "name": "Wallslide Gwynry",
+    "area": "Tephra Cave",
+    "level": 9
+  },
+  {
+    "id": 113,
+    "name": "Mining Patrichev",
+    "area": "Tephra Cave",
+    "level": 8
+  },
+  {
+    "id": 154,
+    "name": "Gluttonous Eugen",
+    "area": "Tephra Cave",
+    "level": 11
+  },
+  {
+    "id": 155,
+    "name": "Musical Vanflare",
+    "area": "Tephra Cave",
+    "level": 93
+  },
+  {
+    "id": 156,
+    "name": "Solid Konev",
+    "area": "Tephra Cave",
+    "level": 10
+  },
+  {
+    "id": 157,
+    "name": "Reckless Galdon",
+    "area": "Tephra Cave",
+    "level": 95
+  },
+  {
+    "id": 158,
+    "name": "Plump Sprahda",
+    "area": "Tephra Cave",
+    "level": 92
+  },
+  {
+    "id": 159,
+    "name": "Dazzling Tolosnia",
+    "area": "Tephra Cave",
+    "level": 97
+  },
+  {
+    "id": 160,
+    "name": "Protective Torquidon",
+    "area": "Tephra Cave",
+    "level": 96
+  },
+  {
+    "id": 161,
+    "name": "Judicious Bunnitzol",
+    "area": "Tephra Cave",
+    "level": 94
+  },
+  {
+    "id": 162,
+    "name": "Erratic Goliante",
+    "area": "Tephra Cave",
+    "level": 97
+  },
+  {
+    "id": 163,
+    "name": "Reckless Zanden",
+    "area": "Tephra Cave",
+    "level": 98
+  },
+  {
+    "id": 164,
+    "name": "Firework Geldesia",
+    "area": "Tephra Cave",
+    "level": 98
+  },
+  {
+    "id": 172,
+    "name": "172",
+    "area": "Tephra Cave",
+    "level": 3
+  },
+  {
+    "id": 270,
+    "name": "Napping Volfen",
+    "area": "Bionis' Leg",
+    "level": 17
+  },
+  {
+    "id": 271,
+    "name": "Vagrant Alfead",
+    "area": "Bionis' Leg",
+    "level": 16
+  },
+  {
+    "id": 272,
+    "name": "Armoured Rockwell",
+    "area": "Bionis' Leg",
+    "level": 82
+  },
+  {
+    "id": 273,
+    "name": "Violent Andante",
+    "area": "Bionis' Leg",
+    "level": 16
+  },
+  {
+    "id": 274,
+    "name": "White Eduardo",
+    "area": "Bionis' Leg",
+    "level": 17
+  },
+  {
+    "id": 275,
+    "name": "Clifftop Bayern",
+    "area": "Bionis' Leg",
+    "level": 32
+  },
+  {
+    "id": 276,
+    "name": "Canyon Valencia",
+    "area": "Bionis' Leg",
+    "level": 78
+  },
+  {
+    "id": 277,
+    "name": "Night Cardamon",
+    "area": "Bionis' Leg",
+    "level": 18
+  },
+  {
+    "id": 278,
+    "name": "Mysterious Barnaby",
+    "area": "Bionis' Leg",
+    "level": 75
+  },
+  {
+    "id": 279,
+    "name": "Trainer Harmelon",
+    "area": "Bionis' Leg",
+    "level": 15
+  },
+  {
+    "id": 281,
+    "name": "Sniper Paramecia",
+    "area": "Bionis' Leg",
+    "level": 15
+  },
+  {
+    "id": 282,
+    "name": "Territorial Rotbart",
+    "area": "Bionis' Leg",
+    "level": 81
+  },
+  {
+    "id": 283,
+    "name": "Field Altrich",
+    "area": "Bionis' Leg",
+    "level": 76
+  },
+  {
+    "id": 284,
+    "name": "Immovable Gonzalez",
+    "area": "Bionis' Leg",
+    "level": 90
+  },
+  {
+    "id": 317,
+    "name": "Graceful Holand",
+    "area": "Colony 6",
+    "level": 19
+  },
+  {
+    "id": 318,
+    "name": "Drifter Jutard",
+    "area": "Colony 6",
+    "level": 25
+  },
+  {
+    "id": 423,
+    "name": "Elegant Marin",
+    "area": "Ether Mine",
+    "level": 29
+  },
+  {
+    "id": 424,
+    "name": "Vengeful Daulton",
+    "area": "Ether Mine",
+    "level": 22
+  },
+  {
+    "id": 425,
+    "name": "Dark Kisling",
+    "area": "Ether Mine",
+    "level": 20
+  },
+  {
+    "id": 446,
+    "name": "446",
+    "area": "Ether Mine",
+    "level": 19
+  },
+  {
+    "id": 447,
+    "name": "447",
+    "area": "Ether Mine",
+    "level": 18
+  },
+  {
+    "id": 448,
+    "name": "448",
+    "area": "Ether Mine",
+    "level": 16
+  },
+  {
+    "id": 470,
+    "name": "470",
+    "area": "Ether Mine",
+    "level": 19
+  },
+  {
+    "id": 471,
+    "name": "471",
+    "area": "Ether Mine",
+    "level": 18
+  },
+  {
+    "id": 472,
+    "name": "472",
+    "area": "Ether Mine",
+    "level": 16
+  },
+  {
+    "id": 494,
+    "name": "494",
+    "area": "Ether Mine",
+    "level": 19
+  },
+  {
+    "id": 495,
+    "name": "495",
+    "area": "Ether Mine",
+    "level": 18
+  },
+  {
+    "id": 496,
+    "name": "496",
+    "area": "Ether Mine",
+    "level": 16
+  },
+  {
+    "id": 537,
+    "name": "Eternal Palsadia",
+    "area": "Satorl Marsh",
+    "level": 91
+  },
+  {
+    "id": 538,
+    "name": "Cautious Balteid",
+    "area": "Satorl Marsh",
+    "level": 26
+  },
+  {
+    "id": 539,
+    "name": "Amber Fischer",
+    "area": "Satorl Marsh",
+    "level": 27
+  },
+  {
+    "id": 540,
+    "name": "Swift Zektol",
+    "area": "Satorl Marsh",
+    "level": 28
+  },
+  {
+    "id": 541,
+    "name": "Indomitable Daulton",
+    "area": "Satorl Marsh",
+    "level": 85
+  },
+  {
+    "id": 542,
+    "name": "Stormy Widardun",
+    "area": "Satorl Marsh",
+    "level": 25
+  },
+  {
+    "id": 543,
+    "name": "Reckless Godwin",
+    "area": "Satorl Marsh",
+    "level": 31
+  },
+  {
+    "id": 544,
+    "name": "Tumultuous Felix",
+    "area": "Satorl Marsh",
+    "level": 27
+  },
+  {
+    "id": 545,
+    "name": "Aggressive Cornelius",
+    "area": "Satorl Marsh",
+    "level": 28
+  },
+  {
+    "id": 546,
+    "name": "Veteran Yozel",
+    "area": "Satorl Marsh",
+    "level": 83
+  },
+  {
+    "id": 547,
+    "name": "Sunlight Schvaik",
+    "area": "Satorl Marsh",
+    "level": 30
+  },
+  {
+    "id": 548,
+    "name": "Despotic Arsene",
+    "area": "Satorl Marsh",
+    "level": 108
+  },
+  {
+    "id": 639,
+    "name": "Agile Albatro",
+    "area": "Makna Forest",
+    "level": 33
+  },
+  {
+    "id": 640,
+    "name": "Lazy Bluco",
+    "area": "Makna Forest",
+    "level": 34
+  },
+  {
+    "id": 641,
+    "name": "Shimmering Forte",
+    "area": "Makna Forest",
+    "level": 33
+  },
+  {
+    "id": 642,
+    "name": "Obsessive Galgaron",
+    "area": "Makna Forest",
+    "level": 35
+  },
+  {
+    "id": 643,
+    "name": "Breezy Zolos",
+    "area": "Makna Forest",
+    "level": 37
+  },
+  {
+    "id": 644,
+    "name": "Magnificent Digalus",
+    "area": "Makna Forest",
+    "level": 99
+  },
+  {
+    "id": 645,
+    "name": "Illustrious Golteus",
+    "area": "Makna Forest",
+    "level": 98
+  },
+  {
+    "id": 646,
+    "name": "Unreliable Rezno",
+    "area": "Makna Forest",
+    "level": 96
+  },
+  {
+    "id": 647,
+    "name": "Brutal Gravar",
+    "area": "Makna Forest",
+    "level": 46
+  },
+  {
+    "id": 648,
+    "name": "Elder Gragus",
+    "area": "Makna Forest",
+    "level": 34
+  },
+  {
+    "id": 910,
+    "name": "Calm Anzabi",
+    "area": "High Entia Tomb",
+    "level": 38
+  },
+  {
+    "id": 911,
+    "name": "Furious Jozan",
+    "area": "High Entia Tomb",
+    "level": 96
+  },
+  {
+    "id": 1040,
+    "name": "Cumulus Danaemos",
+    "area": "Eryth Sea",
+    "level": 41
+  },
+  {
+    "id": 1041,
+    "name": "Turbulent Belmo",
+    "area": "Eryth Sea",
+    "level": 36
+  },
+  {
+    "id": 1042,
+    "name": "Clamorous Dablon",
+    "area": "Eryth Sea",
+    "level": 92
+  },
+  {
+    "id": 1043,
+    "name": "Sacred Zagamei",
+    "area": "Eryth Sea",
+    "level": 89
+  },
+  {
+    "id": 1044,
+    "name": "Subterranean Zomar",
+    "area": "Eryth Sea",
+    "level": 40
+  },
+  {
+    "id": 1045,
+    "name": "Peeling Kircheis",
+    "area": "Eryth Sea",
+    "level": 38
+  },
+  {
+    "id": 1046,
+    "name": "Proper Bandaz",
+    "area": "Eryth Sea",
+    "level": 39
+  },
+  {
+    "id": 1047,
+    "name": "Stormy Belagon",
+    "area": "Eryth Sea",
+    "level": 87
+  },
+  {
+    "id": 1048,
+    "name": "Bizarre Ragoel",
+    "area": "Eryth Sea",
+    "level": 88
+  },
+  {
+    "id": 1049,
+    "name": "Funeral Gozra",
+    "area": "Eryth Sea",
+    "level": 42
+  },
+  {
+    "id": 1050,
+    "name": "Flabbergasted Jerome",
+    "area": "Eryth Sea",
+    "level": 38
+  },
+  {
+    "id": 1051,
+    "name": "Tempestuous Edegia",
+    "area": "Eryth Sea",
+    "level": 39
+  },
+  {
+    "id": 1052,
+    "name": "Lightspeed Sonid",
+    "area": "Eryth Sea",
+    "level": 44
+  },
+  {
+    "id": 1053,
+    "name": "Deadly Medorlo",
+    "area": "Eryth Sea",
+    "level": 93
+  },
+  {
+    "id": 1318,
+    "name": "Abnormal Clone Barg",
+    "area": "Prison Island",
+    "level": 77
+  },
+  {
+    "id": 1319,
+    "name": "Majestic Clone Barg",
+    "area": "Prison Island",
+    "level": 77
+  },
+  {
+    "id": 1320,
+    "name": "Ageless Moabit",
+    "area": "Prison Island",
+    "level": 75
+  },
+  {
+    "id": 1321,
+    "name": "Serene Imlaly",
+    "area": "Prison Island",
+    "level": 76
+  },
+  {
+    "id": 1322,
+    "name": "Cold Ageshu",
+    "area": "Prison Island",
+    "level": 77
+  },
+  {
+    "id": 1323,
+    "name": "Fiendish Auburn",
+    "area": "Prison Island",
+    "level": 78
+  },
+  {
+    "id": 1324,
+    "name": "Masterful Gigapur",
+    "area": "Prison Island",
+    "level": 77
+  },
+  {
+    "id": 1325,
+    "name": "Inferno Heinrich",
+    "area": "Prison Island",
+    "level": 76
+  },
+  {
+    "id": 1437,
+    "name": "Agile Barbatos",
+    "area": "Valak Mountain",
+    "level": 47
+  },
+  {
+    "id": 1438,
+    "name": "Final Marcus",
+    "area": "Valak Mountain",
+    "level": 100
+  },
+  {
+    "id": 1439,
+    "name": "Banquet Vassago",
+    "area": "Valak Mountain",
+    "level": 48
+  },
+  {
+    "id": 1440,
+    "name": "Hidden Gamigin",
+    "area": "Valak Mountain",
+    "level": 49
+  },
+  {
+    "id": 1441,
+    "name": "Vague Barbas",
+    "area": "Valak Mountain",
+    "level": 46
+  },
+  {
+    "id": 1442,
+    "name": "Exposure Wolfol",
+    "area": "Valak Mountain",
+    "level": 97
+  },
+  {
+    "id": 1443,
+    "name": "Wandering Amon",
+    "area": "Valak Mountain",
+    "level": 98
+  },
+  {
+    "id": 1444,
+    "name": "Moonlight Paimon",
+    "area": "Valak Mountain",
+    "level": 46
+  },
+  {
+    "id": 1445,
+    "name": "Glorious Buer",
+    "area": "Valak Mountain",
+    "level": 45
+  },
+  {
+    "id": 1446,
+    "name": "North Star Gusion",
+    "area": "Valak Mountain",
+    "level": 50
+  },
+  {
+    "id": 1447,
+    "name": "Barbaric Sitri",
+    "area": "Valak Mountain",
+    "level": 47
+  },
+  {
+    "id": 1448,
+    "name": "Avalanche Abaasy",
+    "area": "Valak Mountain",
+    "level": 120
+  },
+  {
+    "id": 1449,
+    "name": "Blizzard Belgazas",
+    "area": "Valak Mountain",
+    "level": 114
+  },
+  {
+    "id": 1452,
+    "name": "Conflagrant Raxeal",
+    "area": "Valak Mountain",
+    "level": 45
+  },
+  {
+    "id": 1539,
+    "name": "Prudent Purson",
+    "area": "Sword Valley",
+    "level": 49
+  },
+  {
+    "id": 1540,
+    "name": "Tranquil Morax",
+    "area": "Sword Valley",
+    "level": 50
+  },
+  {
+    "id": 1541,
+    "name": "Defective Ipos",
+    "area": "Sword Valley",
+    "level": 50
+  },
+  {
+    "id": 1542,
+    "name": "Benevolent Aim",
+    "area": "Sword Valley",
+    "level": 51
+  },
+  {
+    "id": 1543,
+    "name": "Mischievious Naberius",
+    "area": "Sword Valley",
+    "level": 57
+  },
+  {
+    "id": 1544,
+    "name": "Fate Labolas",
+    "area": "Sword Valley",
+    "level": 51
+  },
+  {
+    "id": 1545,
+    "name": "Kamikaze Bune",
+    "area": "Sword Valley",
+    "level": 53
+  },
+  {
+    "id": 1546,
+    "name": "Lightning Ronove",
+    "area": "Sword Valley",
+    "level": 55
+  },
+  {
+    "id": 1614,
+    "name": "Precious Retrato",
+    "area": "Galahad Fortress",
+    "level": 53
+  },
+  {
+    "id": 1615,
+    "name": "Glacier Acon",
+    "area": "Galahad Fortress",
+    "level": 52
+  },
+  {
+    "id": 1616,
+    "name": "Glorious Jurom",
+    "area": "Galahad Fortress",
+    "level": 55
+  },
+  {
+    "id": 1726,
+    "name": "Prosperous Zepar",
+    "area": "Fallen Arm",
+    "level": 56
+  },
+  {
+    "id": 1727,
+    "name": "Affluent Beleth",
+    "area": "Fallen Arm",
+    "level": 57
+  },
+  {
+    "id": 1728,
+    "name": "Aged Leraje",
+    "area": "Fallen Arm",
+    "level": 56
+  },
+  {
+    "id": 1729,
+    "name": "Powerful Eligos",
+    "area": "Fallen Arm",
+    "level": 80
+  },
+  {
+    "id": 1730,
+    "name": "Splendid Botis",
+    "area": "Fallen Arm",
+    "level": 58
+  },
+  {
+    "id": 1731,
+    "name": "Evil Bathin",
+    "area": "Fallen Arm",
+    "level": 54
+  },
+  {
+    "id": 1732,
+    "name": "Wicked Sallos",
+    "area": "Fallen Arm",
+    "level": 95
+  },
+  {
+    "id": 1733,
+    "name": "Ancient Daedala",
+    "area": "Fallen Arm",
+    "level": 105
+  },
+  {
+    "id": 1920,
+    "name": "Commander Oracion",
+    "area": "Mechonis Field",
+    "level": 61
+  },
+  {
+    "id": 1921,
+    "name": "Destroyer Salvacion",
+    "area": "Mechonis Field",
+    "level": 59
+  },
+  {
+    "id": 1922,
+    "name": "Amorous Arca",
+    "area": "Mechonis Field",
+    "level": 57
+  },
+  {
+    "id": 1923,
+    "name": "Revolutionary Bifrons",
+    "area": "Mechonis Field",
+    "level": 60
+  },
+  {
+    "id": 1924,
+    "name": "Infernal Crocell",
+    "area": "Mechonis Field",
+    "level": 58
+  },
+  {
+    "id": 2124,
+    "name": "Vagabond Allocer",
+    "area": "Agniratha",
+    "level": 63
+  },
+  {
+    "id": 2125,
+    "name": "Experienced Tristan",
+    "area": "Agniratha",
+    "level": 64
+  },
+  {
+    "id": 2126,
+    "name": "Wise Gremory",
+    "area": "Agniratha",
+    "level": 68
+  },
+  {
+    "id": 2127,
+    "name": "Meditative Varla",
+    "area": "Agniratha",
+    "level": 65
+  },
+  {
+    "id": 2128,
+    "name": "Destructive Bors",
+    "area": "Agniratha",
+    "level": 64
+  },
+  {
+    "id": 2129,
+    "name": "Wrathful Orobas",
+    "area": "Agniratha",
+    "level": 67
+  },
+  {
+    "id": 2130,
+    "name": "Soothed Aglovale",
+    "area": "Agniratha",
+    "level": 65
+  },
+  {
+    "id": 2131,
+    "name": "Sentimental Flamral",
+    "area": "Agniratha",
+    "level": 66
+  },
+  {
+    "id": 2219,
+    "name": "Mild Florence",
+    "area": "Central Factory",
+    "level": 58
+  },
+  {
+    "id": 2220,
+    "name": "Temporal Gawain",
+    "area": "Central Factory",
+    "level": 65
+  },
+  {
+    "id": 2221,
+    "name": "Faithful Lancelot",
+    "area": "Central Factory",
+    "level": 59
+  },
+  {
+    "id": 2222,
+    "name": "Beautiful Vagul",
+    "area": "Central Factory",
+    "level": 60
+  },
+  {
+    "id": 2223,
+    "name": "Venerable Focalor",
+    "area": "Central Factory",
+    "level": 64
+  },
+  {
+    "id": 2224,
+    "name": "Sinful Lamorak",
+    "area": "Central Factory",
+    "level": 63
+  },
+  {
+    "id": 2225,
+    "name": "Balanced Palamedes",
+    "area": "Central Factory",
+    "level": 62
+  },
+  {
+    "id": 2226,
+    "name": "Synchronised Gaheris",
+    "area": "Central Factory",
+    "level": 61
+  },
+  {
+    "id": 2227,
+    "name": "Magestic Mordred",
+    "area": "Central Factory",
+    "level": 70
+  },
+  {
+    "id": 2316,
+    "name": "Clandestine Apety",
+    "area": "Bionis' Interior",
+    "level": 74
+  },
+  {
+    "id": 2317,
+    "name": "Active Impulso",
+    "area": "Bionis' Interior",
+    "level": 72
+  },
+  {
+    "id": 2318,
+    "name": "Vivid Anstan",
+    "area": "Bionis' Interior",
+    "level": 75
+  },
+  {
+    "id": 2319,
+    "name": "Mystical Klesida",
+    "area": "Bionis' Interior",
+    "level": 72
+  },
+  {
+    "id": 2320,
+    "name": "Victorious Gross",
+    "area": "Bionis' Interior",
+    "level": 73
+  },
+  {
+    "id": 2321,
+    "name": "Officer Robusto",
+    "area": "Bionis' Interior",
+    "level": 75
+  },
+  {
+    "id": 2322,
+    "name": "Ghostly Mahatos",
+    "area": "Bionis' Interior",
+    "level": 76
+  },
+  {
+    "id": 2323,
+    "name": "Dark King Barbarus",
+    "area": "Bionis' Interior",
+    "level": 77
+  }
+]

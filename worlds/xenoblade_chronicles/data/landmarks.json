@@ -13,7 +13,7 @@
   },
   {
     "id": 3,
-    "name": "Main Entrance",
+    "name": "Main Entrance (Colony 9)",
     "map": 2,
     "kind": "landmark"
   },
@@ -211,7 +211,7 @@
   },
   {
     "id": 78,
-    "name": "Main Entrance",
+    "name": "Main Entrance (Colony 6)",
     "map": 5,
     "kind": "landmark"
   },
@@ -553,7 +553,7 @@
   },
   {
     "id": 215,
-    "name": "Main Entrance",
+    "name": "Main Entrance (Alcamoth)",
     "map": 13,
     "kind": "landmark"
   },
@@ -619,7 +619,7 @@
   },
   {
     "id": 233,
-    "name": "Prison Gate",
+    "name": "Prison Gate (Sunken Prison Island)",
     "map": 15,
     "kind": "landmark"
   },
@@ -637,7 +637,7 @@
   },
   {
     "id": 236,
-    "name": "Prison Terrace",
+    "name": "Prison Terrace (Sunken Prison Island)",
     "map": 15,
     "kind": "landmark"
   },
@@ -745,7 +745,7 @@
   },
   {
     "id": 283,
-    "name": "Control Tower",
+    "name": "Control Tower (Sword Valley)",
     "map": 17,
     "kind": "landmark"
   },
@@ -997,7 +997,7 @@
   },
   {
     "id": 387,
-    "name": "Control Tower",
+    "name": "Control Tower (Central Factory)",
     "map": 24,
     "kind": "landmark"
   },

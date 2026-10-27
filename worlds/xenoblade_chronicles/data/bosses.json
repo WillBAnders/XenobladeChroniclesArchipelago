@@ -21,17 +21,7 @@
     "level": 6
   },
   {
-    "name": "Metal Face",
-    "area": "Colony 9",
-    "map": "Colony 9",
-    "story_point": 34,
-    "enemies": [
-      61
-    ],
-    "level": 10
-  },
-  {
-    "name": "Metal Face",
+    "name": "Metal Face (Colony 9)",
     "area": "Colony 9",
     "map": "Colony 9",
     "story_point": 35,
@@ -49,16 +39,6 @@
       134
     ],
     "level": 12
-  },
-  {
-    "name": "Mechon M71",
-    "area": "Bionis' Leg",
-    "map": "Bionis' Leg",
-    "story_point": 77,
-    "enemies": [
-      265
-    ],
-    "level": 18
   },
   {
     "name": "Mechon M71",
@@ -84,16 +64,6 @@
     "name": "Xord",
     "area": "Ether Mine",
     "map": "Ether Mine",
-    "story_point": 96,
-    "enemies": [
-      416
-    ],
-    "level": 25
-  },
-  {
-    "name": "Xord",
-    "area": "Ether Mine",
-    "map": "Ether Mine",
     "story_point": 99,
     "enemies": [
       417
@@ -109,16 +79,6 @@
       636
     ],
     "level": 28
-  },
-  {
-    "name": "Leone Telethia",
-    "area": "Makna Forest",
-    "map": "Makna Forest",
-    "story_point": 140,
-    "enemies": [
-      637
-    ],
-    "level": 36
   },
   {
     "name": "Leone Telethia",
@@ -171,7 +131,7 @@
     "level": 40
   },
   {
-    "name": "Metal Face",
+    "name": "Metal Face (Prison Island)",
     "area": "Prison Island",
     "map": "Prison Island",
     "story_point": 213,
@@ -181,7 +141,7 @@
     "level": 42
   },
   {
-    "name": "Mumkhar",
+    "name": "Mumkhar (Valak Mountain)",
     "area": "Valak Mountain",
     "map": "Valak Mountain",
     "story_point": 239,
@@ -191,7 +151,7 @@
     "level": 48
   },
   {
-    "name": "Mumkhar",
+    "name": "Mumkhar (Sword Valley)",
     "area": "Sword Valley",
     "map": "Sword Valley",
     "story_point": 251,
@@ -201,16 +161,6 @@
       1537
     ],
     "level": 52
-  },
-  {
-    "name": "Face Nemesis",
-    "area": "Galahad Fortress",
-    "map": "Galahad Fortress",
-    "story_point": 263,
-    "enemies": [
-      1618
-    ],
-    "level": 55
   },
   {
     "name": "Face Nemesis",
@@ -246,16 +196,6 @@
     "name": "Gadolt",
     "area": "Agniratha",
     "map": "Agniratha",
-    "story_point": 330,
-    "enemies": [
-      2115
-    ],
-    "level": 68
-  },
-  {
-    "name": "Gadolt",
-    "area": "Agniratha",
-    "map": "Agniratha",
     "story_point": 332,
     "enemies": [
       2116
@@ -273,7 +213,7 @@
     "level": 70
   },
   {
-    "name": "Yaldabaoth",
+    "name": "Yaldabaoth (Agniratha)",
     "area": "Agniratha",
     "map": "Agniratha",
     "story_point": 338,
@@ -293,7 +233,7 @@
     "level": 70
   },
   {
-    "name": "Yaldabaoth",
+    "name": "Yaldabaoth (Mechonis Core)",
     "area": "Mechonis Core",
     "map": "Mechonis Core",
     "story_point": 356,
@@ -303,7 +243,7 @@
     "level": 72
   },
   {
-    "name": "Zanza",
+    "name": "Zanza (Mechonis Core)",
     "area": "Mechonis Core",
     "map": "Mechonis Core",
     "story_point": 358,
@@ -313,9 +253,9 @@
     "level": 50
   },
   {
-    "name": "Sureny Telethia",
-    "area": null,
-    "map": "Junks",
+    "name": "Sureny Telethia (Mechonis Core)",
+    "area": "Mechonis Core",
+    "map": "Mechonis Core",
     "story_point": 365,
     "enemies": [
       2601
@@ -323,7 +263,7 @@
     "level": 70
   },
   {
-    "name": "Sureny Telethia",
+    "name": "Sureny Telethia (Colony 6)",
     "area": "Colony 6",
     "map": "Colony 6",
     "story_point": 376,
@@ -376,21 +316,21 @@
     "name": "Disciple Dickson",
     "area": "Prison Island",
     "map": "Prison Island",
-    "story_point": 394,
-    "enemies": [
-      1316
-    ],
-    "level": 80
-  },
-  {
-    "name": "Disciple Dickson",
-    "area": "Prison Island",
-    "map": "Prison Island",
     "story_point": 395,
     "enemies": [
       1317
     ],
     "level": 80
+  },
+  {
+    "name": "Zanza (Memory Space)",
+    "area": "Memory Space",
+    "map": "Memory Space",
+    "story_point": 401,
+    "enemies": [
+      2408
+    ],
+    "level": 82
   },
   {
     "name": "Satorl Guardian",

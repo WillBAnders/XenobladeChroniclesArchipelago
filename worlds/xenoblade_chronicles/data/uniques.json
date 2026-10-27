@@ -168,12 +168,6 @@
     "level": 98
   },
   {
-    "id": 172,
-    "name": "172",
-    "area": "Tephra Cave",
-    "level": 3
-  },
-  {
     "id": 270,
     "name": "Napping Volfen",
     "area": "Bionis' Leg",
@@ -286,60 +280,6 @@
     "name": "Dark Kisling",
     "area": "Ether Mine",
     "level": 20
-  },
-  {
-    "id": 446,
-    "name": "446",
-    "area": "Ether Mine",
-    "level": 19
-  },
-  {
-    "id": 447,
-    "name": "447",
-    "area": "Ether Mine",
-    "level": 18
-  },
-  {
-    "id": 448,
-    "name": "448",
-    "area": "Ether Mine",
-    "level": 16
-  },
-  {
-    "id": 470,
-    "name": "470",
-    "area": "Ether Mine",
-    "level": 19
-  },
-  {
-    "id": 471,
-    "name": "471",
-    "area": "Ether Mine",
-    "level": 18
-  },
-  {
-    "id": 472,
-    "name": "472",
-    "area": "Ether Mine",
-    "level": 16
-  },
-  {
-    "id": 494,
-    "name": "494",
-    "area": "Ether Mine",
-    "level": 19
-  },
-  {
-    "id": 495,
-    "name": "495",
-    "area": "Ether Mine",
-    "level": 18
-  },
-  {
-    "id": 496,
-    "name": "496",
-    "area": "Ether Mine",
-    "level": 16
   },
   {
     "id": 537,

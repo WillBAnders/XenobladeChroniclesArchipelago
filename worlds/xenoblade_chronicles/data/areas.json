@@ -57,6 +57,15 @@
     "entry_landmark": 104
   },
   {
+    "name": "Bionis' Interior",
+    "maps": [
+      25
+    ],
+    "variants": [],
+    "level": 27,
+    "entry_landmark": 412
+  },
+  {
     "name": "Makna Forest",
     "maps": [
       8
@@ -75,15 +84,6 @@
     "entry_landmark": 155
   },
   {
-    "name": "High Entia Tomb",
-    "maps": [
-      11
-    ],
-    "variants": [],
-    "level": 41,
-    "entry_landmark": 177
-  },
-  {
     "name": "Eryth Sea",
     "maps": [
       12
@@ -100,6 +100,15 @@
     "variants": [],
     "level": 39,
     "entry_landmark": 215
+  },
+  {
+    "name": "High Entia Tomb",
+    "maps": [
+      11
+    ],
+    "variants": [],
+    "level": 41,
+    "entry_landmark": 177
   },
   {
     "name": "Prison Island",
@@ -159,15 +168,6 @@
     "entry_landmark": 337
   },
   {
-    "name": "Agniratha",
-    "maps": [
-      23
-    ],
-    "variants": [],
-    "level": 65,
-    "entry_landmark": 363
-  },
-  {
     "name": "Central Factory",
     "maps": [
       24
@@ -177,22 +177,13 @@
     "entry_landmark": 386
   },
   {
-    "name": "Bionis' Interior",
+    "name": "Agniratha",
     "maps": [
-      25
+      23
     ],
     "variants": [],
-    "level": 27,
-    "entry_landmark": 412
-  },
-  {
-    "name": "Memory Space",
-    "maps": [
-      26
-    ],
-    "variants": [],
-    "level": 72,
-    "entry_landmark": 425
+    "level": 65,
+    "entry_landmark": 363
   },
   {
     "name": "Mechonis Core",
@@ -202,5 +193,14 @@
     "variants": [],
     "level": 68,
     "entry_landmark": null
+  },
+  {
+    "name": "Memory Space",
+    "maps": [
+      26
+    ],
+    "variants": [],
+    "level": 72,
+    "entry_landmark": 425
   }
 ]

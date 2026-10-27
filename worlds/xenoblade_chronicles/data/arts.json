@@ -228,7 +228,7 @@
   {
     "id": 22,
     "character": "Reyn",
-    "name": "Guard Shift",
+    "name": "Guard Shift (Reyn)",
     "learn_level": 9,
     "starter": false,
     "inflicts": null,
@@ -1411,7 +1411,7 @@
   {
     "id": 141,
     "character": "Fiora",
-    "name": "Guard Shift",
+    "name": "Guard Shift (Fiora)",
     "learn_level": 55,
     "starter": false,
     "inflicts": null,

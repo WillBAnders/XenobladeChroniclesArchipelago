@@ -1,0 +1,21 @@
+from worlds.AutoWorld import World
+from . import items, locations, regions, rules
+
+class XenobladeChroniclesWorld(World):
+    game = "Xenoblade Chronicles"
+    origin_region_name = "Menu"
+    location_name_to_id = locations.NAME_TO_ID
+    item_name_to_id = items.NAME_TO_ID
+
+    def create_regions(self) -> None:
+        regions.create(self)
+        locations.create(self)
+
+    def create_items(self) -> None:
+        items.create(self)
+
+    def create_item(self, name: str) -> items.Item:
+        return items.create_item(self, name)
+
+    def set_rules(self) -> None:
+        rules.set(self)

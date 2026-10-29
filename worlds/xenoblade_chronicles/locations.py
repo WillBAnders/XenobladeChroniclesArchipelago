@@ -1,21 +1,21 @@
 from BaseClasses import Location as ArchipelagoLocation
 from dataclasses import dataclass
-from .data import BOSSES, LANDMARKS, MAP_AREAS, UNIQUES
+from .data import BOSSES, LANDMARKS, UNIQUES
 from . import items
 
 @dataclass
 class Data:
-    area: str
+    region: str
     event: bool = False
 
 LOCATIONS = {}
 for name, boss in BOSSES.items():
-    LOCATIONS[name] = Data(boss["area"])
-    LOCATIONS[f"{name} Defeated"] = Data(boss["area"], event=True)
+    LOCATIONS[name] = Data(boss["region"])
+    LOCATIONS[f"{name} Defeated"] = Data(boss["region"], event=True)
 for name, landmark in LANDMARKS.items():
-    LOCATIONS[name] = Data(MAP_AREAS[landmark["map"]])
+    LOCATIONS[name] = Data(landmark["region"])
 for name, unique in UNIQUES.items():
-    LOCATIONS[name] = Data(unique["area"])
+    LOCATIONS[name] = Data(unique["region"])
 NAME_TO_ID = {name: index + 1 for index, (name, item) in enumerate(LOCATIONS.items()) if not item.event}
 
 class Location(ArchipelagoLocation):
@@ -23,7 +23,7 @@ class Location(ArchipelagoLocation):
 
 def create(world):
     for name, data in LOCATIONS.items():
-        region = world.get_region(data.area)
+        region = world.get_region(data.region)
         if data.event:
             region.add_event(name, name, location_type=Location, item_type=items.Item)
         else:

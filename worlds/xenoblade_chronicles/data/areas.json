@@ -1,206 +1,157 @@
-[
-  {
-    "name": "Colony 9",
-    "maps": [
-      2
-    ],
-    "variants": [
-      31
-    ],
-    "variant_label": "Mechon Attack",
-    "level": 1,
-    "entry_landmark": 1
+{
+  "Colony 9": {
+    "map": 2,
+    "regions": {
+      "Colony 9": {"connects": ["Tephra Cave (Mag Mell Ruins)"]},
+      "Colony 9 (Cylinder Hangar)": {"connects": ["Colony 9 (Mechon Attack)"]},
+      "Colony 9 (Mechon Attack)": {"connects": ["Tephra Cave"]}
+    }
   },
-  {
-    "name": "Tephra Cave",
-    "maps": [
-      3
-    ],
-    "variants": [],
-    "level": 5,
-    "entry_landmark": 23
+  "Tephra Cave": {
+    "map": 3,
+    "regions": {
+      "Tephra Cave (Mag Mell Ruins)": {"connects": ["Colony 9 (Cylinder Hangar)"]},
+      "Tephra Cave": {"connects": ["Tephra Cave (Kneecap Hill)"]},
+      "Tephra Cave (Kneecap Hill)": {"connects": ["Bionis' Leg"]},
+      "Tephra Cave (Bafalgar Tomb)": {"connects": []},
+      "Tephra Cave (Heavenly Window)": {"connects": []}
+    }
   },
-  {
-    "name": "Bionis' Leg",
-    "maps": [
-      4
-    ],
-    "variants": [],
-    "level": 9,
-    "entry_landmark": 46
+  "Bionis' Leg": {
+    "map": 4,
+    "regions": {
+      "Bionis' Leg": {"connects": ["Colony 6 (Splintered Path)"]}
+    }
   },
-  {
-    "name": "Colony 6",
-    "maps": [
-      5
-    ],
-    "variants": [],
-    "level": 17,
-    "entry_landmark": 72
+  "Colony 6": {
+    "map": 5,
+    "regions": {
+      "Colony 6 (Splintered Path)": {"connects": ["Ether Mine"]},
+      "Colony 6 (Pod Depot)": {"connects": ["Satorl Marsh", "Colony 6"]},
+      "Colony 6": {"connects": []}
+    }
   },
-  {
-    "name": "Ether Mine",
-    "maps": [
-      6
-    ],
-    "variants": [],
-    "level": 19,
-    "entry_landmark": 83
+  "Ether Mine": {
+    "map": 6,
+    "regions": {
+      "Ether Mine": {"connects": ["Colony 6 (Pod Depot)"]}
+    }
   },
-  {
-    "name": "Satorl Marsh",
-    "maps": [
-      7
-    ],
-    "variants": [],
-    "level": 22,
-    "entry_landmark": 104
+  "Satorl Marsh": {
+    "map": 7,
+    "regions": {
+      "Satorl Marsh": {"connects": ["Bionis' Interior (Third Lung)"]}
+    }
   },
-  {
-    "name": "Bionis' Interior",
-    "maps": [
-      25
-    ],
-    "variants": [],
-    "level": 27,
-    "entry_landmark": 412
+  "Bionis' Interior (Third Lung)": {
+    "map": 25,
+    "regions": {
+      "Bionis' Interior (Third Lung)": {"connects": ["Makna Forest"]}
+    }
   },
-  {
-    "name": "Makna Forest",
-    "maps": [
-      8
-    ],
-    "variants": [],
-    "level": 29,
-    "entry_landmark": 126
+  "Makna Forest": {
+    "map": 8,
+    "regions": {
+      "Makna Forest": {"connects": ["Frontier Village"]},
+      "Makna Forest (Pod Landing Site)": {"connects": ["Valak Mountain"]}
+    }
   },
-  {
-    "name": "Frontier Village",
-    "maps": [
-      9
-    ],
-    "variants": [],
-    "level": 31,
-    "entry_landmark": 155
+  "Frontier Village": {
+    "map": 9,
+    "regions": {
+      "Frontier Village": {"connects": ["Eryth Sea"]}
+    }
   },
-  {
-    "name": "Eryth Sea",
-    "maps": [
-      12
-    ],
-    "variants": [],
-    "level": 35,
-    "entry_landmark": 188
+  "Eryth Sea": {
+    "map": 12,
+    "//TODO": "Seal Islands?",
+    "regions": {
+      "Eryth Sea": {"connects": ["Alcamoth"]}
+    }
   },
-  {
-    "name": "Alcamoth",
-    "maps": [
-      13
-    ],
-    "variants": [],
-    "level": 39,
-    "entry_landmark": 215
+  "Alcamoth": {
+    "map": 13,
+    "regions": {
+      "Alcamoth": {"connects": ["High Entia Tomb"]}
+    }
   },
-  {
-    "name": "High Entia Tomb",
-    "maps": [
-      11
-    ],
-    "variants": [],
-    "level": 41,
-    "entry_landmark": 177
+  "High Entia Tomb": {
+    "map": 11,
+    "regions": {
+      "High Entia Tomb": {"connects": ["Prison Island"]}
+    }
   },
-  {
-    "name": "Prison Island",
-    "maps": [
-      14
-    ],
-    "variants": [
-      15
-    ],
-    "variant_label": "Sunken",
-    "level": 46,
-    "entry_landmark": 227
+  "Prison Island": {
+    "map": 14,
+    "regions": {
+      "Prison Island": {"connects": ["Makna Forest (Pod Landing Site)"]}
+    }
   },
-  {
-    "name": "Valak Mountain",
-    "maps": [
-      16
-    ],
-    "variants": [],
-    "level": 49,
-    "entry_landmark": 251
+  "Valak Mountain": {
+    "map": 16,
+    "regions": {
+      "Valak Mountain": {"connects": ["Sword Valley"]}
+    }
   },
-  {
-    "name": "Sword Valley",
-    "maps": [
-      17
-    ],
-    "variants": [],
-    "level": 52,
-    "entry_landmark": 277
+  "Sword Valley": {
+    "map": 17,
+    "regions": {
+      "Sword Valley": {"connects": ["Galahad Fortress"]}
+    }
   },
-  {
-    "name": "Galahad Fortress",
-    "maps": [
-      18
-    ],
-    "variants": [],
-    "level": 55,
-    "entry_landmark": 294
+  "Galahad Fortress": {
+    "map": 18,
+    "regions": {
+      "Galahad Fortress": {"connects": ["Fallen Arm"]}
+    }
   },
-  {
-    "name": "Fallen Arm",
-    "maps": [
-      19
-    ],
-    "variants": [],
-    "level": 58,
-    "entry_landmark": 309
+  "Fallen Arm": {
+    "map": 19,
+    "regions": {
+      "Fallen Arm": {"connects": ["Mechonis Field"]}
+    }
   },
-  {
-    "name": "Mechonis Field",
-    "maps": [
-      21
-    ],
-    "variants": [],
-    "level": 60,
-    "entry_landmark": 337
+  "Mechonis Field": {
+    "map": 21,
+    "regions": {
+      "Mechonis Field": {"connects": ["Central Factory"]}
+    }
   },
-  {
-    "name": "Central Factory",
-    "maps": [
-      24
-    ],
-    "variants": [],
-    "level": 62,
-    "entry_landmark": 386
+  "Central Factory": {
+    "map": 24,
+    "regions": {
+      "Central Factory": {"connects": ["Agniratha"]},
+      "Central Factory (Ventilation Conduit)": {"connects": ["Mechonis Core"]}
+    }
   },
-  {
-    "name": "Agniratha",
-    "maps": [
-      23
-    ],
-    "variants": [],
-    "level": 65,
-    "entry_landmark": 363
+  "Agniratha": {
+    "map": 23,
+    "regions": {
+      "Agniratha": {"connects": ["Central Factory (Ventilation Conduit)"]}
+    }
   },
-  {
-    "name": "Mechonis Core",
-    "maps": [
-      27
-    ],
-    "variants": [],
-    "level": 68,
-    "entry_landmark": null
+  "Mechonis Core": {
+    "map": 27,
+    "regions": {
+      "Mechonis Core": {"connects": ["Tephra Cave (Bafalgar Tomb)", "Tephra Cave (Heavenly Window)", "Bionis' Interior"]}
+    }
   },
-  {
-    "name": "Memory Space",
-    "maps": [
-      26
-    ],
-    "variants": [],
-    "level": 72,
-    "entry_landmark": 425
+  "Bionis' Interior": {
+    "map": 25,
+    "regions": {
+      "Bionis' Interior": {"connects": ["Prison Island (Sunken)"]}
+    }
+  },
+  "Prison Island (Sunken)": {
+    "map": 15,
+    "regions": {
+      "Prison Island (Sunken)": {"connects": ["Memory Space"]}
+    }
+  },
+  "Memory Space": {
+    "map": 26,
+    "regions": {
+      "Memory Space": {"connects": []}
+    }
   }
-]
+}

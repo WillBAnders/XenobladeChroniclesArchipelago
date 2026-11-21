@@ -1,0 +1,24 @@
+import asyncio
+from CommonClient import CommonContext, server_loop
+import logging
+from .commands import XenobladeChroniclesCommandProcessor
+
+class XenobladeChroniclesContext(CommonContext):
+    game = "Xenoblade Chronicles"
+    logger = logging.getLogger("Client")
+    items_handling = 0b111  # remote, local, starting
+    command_processor = XenobladeChroniclesCommandProcessor
+
+    def __init__(self, connect, username, password):
+        super().__init__(connect, password)
+        self.username = username
+        self.server_task = asyncio.create_task(server_loop(self), name="server loop")
+
+    async def server_auth(self, password_requested=False) -> None:
+        await self.get_username()
+        await super().server_auth(password_requested)
+        await self.send_connect()
+
+    def on_package(self, cmd, args) -> None:
+        match cmd:
+            case "Connected": self.logger.info("Connected!")

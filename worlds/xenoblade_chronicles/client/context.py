@@ -2,6 +2,7 @@ import asyncio
 from CommonClient import CommonContext, server_loop
 import logging
 from .commands import XenobladeChroniclesCommandProcessor
+from .dolphin import Dolphin
 
 class XenobladeChroniclesContext(CommonContext):
     game = "Xenoblade Chronicles"
@@ -13,6 +14,8 @@ class XenobladeChroniclesContext(CommonContext):
         super().__init__(connect, password)
         self.username = username
         self.server_task = asyncio.create_task(server_loop(self), name="server loop")
+        self.dolphin = Dolphin(self)
+        self.dolphin_task = asyncio.create_task(self.dolphin.loop(), name="dolphin loop")
 
     async def server_auth(self, password_requested=False) -> None:
         await self.get_username()
@@ -22,3 +25,7 @@ class XenobladeChroniclesContext(CommonContext):
     def on_package(self, cmd, args) -> None:
         match cmd:
             case "Connected": self.logger.info("Connected!")
+
+    async def shutdown(self):
+        await self.dolphin_task
+        await super().shutdown()

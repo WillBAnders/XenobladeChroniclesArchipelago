@@ -44,6 +44,7 @@ class Dolphin:
         self.state["current_map"] = dme.read_word(CURRENT_MAP_ADDRESS)
         self.state["scenario_flag"] = int.from_bytes(dme.read_bytes(SCENARIO_FLAG_ADDRESS, 2), "big")
         self.state["landmarks"] = bitflags(LANDMARK_FLAGS_ID, LANDMARK_FLAGS_COUNT)
+        self.state["uniques"] = bitflags(UNIQUE_FLAGS_ID, UNIQUE_FLAGS_COUNT)
         await self.ctx.check()
 
 # Flags are stored in blocks of 32 u32's, 512 u16's, 2048 u8's, and 11440 (?) u1's. Addressing a flag requires computing
@@ -53,12 +54,14 @@ BITFLAGS_ADDRESS = FLAGS_ADDRESS + 32 * 4 + 512 * 2 + 2048 * 1 # quantity * size
 BITFLAGS_ID_OFFSET = 32 + 512 + 2048 # quantity
 LANDMARK_FLAGS_ID = 8392 # flag_id of landmark id 0
 LANDMARK_FLAGS_COUNT = 432 # landmark id 0..431
+UNIQUE_FLAGS_ID = 7492 # flag_id of unique flag 0 (poplist NAMED_FLG)
+UNIQUE_FLAGS_COUNT = 242 # unique flag 0..241
 
 def bitflags(flag_id: int, count: int) -> list[bool]:
     bitflag_id = flag_id - BITFLAGS_ID_OFFSET
-    first_landmark_word = bitflag_id // 32
-    last_landmark_word = (bitflag_id + count - 1) // 32
-    total_words = last_landmark_word - first_landmark_word + 1
-    words = struct.unpack(f">{total_words}I", dme.read_bytes(BITFLAGS_ADDRESS + 4 * first_landmark_word, 4 * total_words))
+    first_word = bitflag_id // 32
+    last_word = (bitflag_id + count - 1) // 32
+    total_words = last_word - first_word + 1
+    words = struct.unpack(f">{total_words}I", dme.read_bytes(BITFLAGS_ADDRESS + 4 * first_word, 4 * total_words))
     bits = [bitflag_id % 32 + i for i in range(count)]
     return [bool(words[bit // 32] >> (bit % 32) & 1) for bit in bits]

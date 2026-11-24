@@ -1,781 +1,937 @@
 {
   "Evil Rhangrot": {
     "id": 34,
+    "flag": 2,
     "level": 6,
     "region": "Colony 9"
   },
   "Itinerant Dorothea": {
     "id": 36,
+    "flag": 4,
     "level": 6,
     "region": "Colony 9"
   },
   "Impenetrable Redrob": {
     "id": 37,
+    "flag": 6,
     "level": 38,
     "region": "Colony 9"
   },
   "Verdant Bluchal": {
     "id": 38,
+    "flag": 1,
     "level": 5,
     "region": "Colony 9"
   },
   "Lake Magdalena": {
     "id": 40,
+    "flag": 3,
     "level": 6,
     "region": "Colony 9"
   },
   "Gentle Mother Armu": {
     "id": 42,
+    "flag": 5,
     "level": 37,
     "region": "Colony 9"
   },
   "Gentle Rodriguez": {
     "id": 44,
+    "flag": 7,
     "level": 40,
     "region": "Colony 9"
   },
   "Flailing Bracken": {
     "id": 45,
+    "flag": 8,
     "level": 73,
     "region": "Colony 9"
   },
   "Roguish Frengel": {
     "id": 46,
+    "flag": 9,
     "level": 39,
     "region": "Colony 9"
   },
   "Dark Murakmor": {
     "id": 47,
+    "flag": 10,
     "level": 18,
     "region": "Colony 9"
   },
   "Lakebed Orthlus": {
     "id": 48,
+    "flag": 34,
     "level": 40,
     "region": "Colony 9"
   },
   "Enchanting Grune": {
     "id": 49,
+    "flag": 12,
     "level": 13,
     "region": "Colony 9"
   },
   "Speedy Ramshyde": {
     "id": 50,
+    "flag": 13,
     "level": 10,
     "region": "Colony 9"
   },
   "Shadeless Matrix": {
     "id": 51,
+    "flag": 14,
     "level": 44,
     "region": "Colony 9"
   },
   "Cellar Bugworm": {
     "id": 111,
+    "flag": 20,
     "level": 10,
     "region": "Tephra Cave (Mag Mell Ruins)"
   },
   "Wallslide Gwynry": {
     "id": 112,
+    "flag": 21,
     "level": 9,
     "region": "Tephra Cave (Mag Mell Ruins)"
   },
   "Mining Patrichev": {
     "id": 113,
+    "flag": 22,
     "level": 8,
     "region": "Tephra Cave (Mag Mell Ruins)"
   },
   "Solid Konev": {
     "id": 156,
+    "flag": 25,
     "level": 10,
     "region": "Tephra Cave (Mag Mell Ruins)"
   },
   "Gluttonous Eugen": {
     "id": 154,
+    "flag": 23,
     "level": 11,
     "region": "Tephra Cave"
   },
   "Musical Vanflare": {
     "id": 155,
+    "flag": 24,
     "level": 93,
     "region": "Tephra Cave (Heavenly Window)"
   },
   "Reckless Galdon": {
     "id": 157,
+    "flag": 26,
     "level": 95,
     "region": "Tephra Cave (Heavenly Window)"
   },
   "Plump Sprahda": {
     "id": 158,
+    "flag": 27,
     "level": 92,
     "region": "Tephra Cave (Heavenly Window)"
   },
   "Dazzling Tolosnia": {
     "id": 159,
+    "flag": 33,
     "level": 97,
     "region": "Tephra Cave (Heavenly Window)"
   },
   "Protective Torquidon": {
     "id": 160,
+    "flag": 28,
     "level": 96,
     "region": "Tephra Cave (Heavenly Window)"
   },
   "Judicious Bunnitzol": {
     "id": 161,
+    "flag": 29,
     "level": 94,
     "region": "Tephra Cave (Heavenly Window)"
   },
   "Erratic Goliante": {
     "id": 162,
+    "flag": 30,
     "level": 97,
     "region": "Tephra Cave (Heavenly Window)"
   },
   "Reckless Zanden": {
     "id": 163,
+    "flag": 31,
     "level": 98,
     "region": "Tephra Cave (Heavenly Window)"
   },
   "Firework Geldesia": {
     "id": 164,
+    "flag": 32,
     "level": 98,
     "region": "Tephra Cave (Heavenly Window)"
   },
   "Napping Volfen": {
     "id": 270,
+    "flag": 39,
     "level": 17,
     "region": "Bionis' Leg"
   },
   "Vagrant Alfead": {
     "id": 271,
+    "flag": 40,
     "level": 16,
     "region": "Bionis' Leg"
   },
   "Armoured Rockwell": {
     "id": 272,
+    "flag": 41,
     "level": 82,
     "region": "Bionis' Leg"
   },
   "Violent Andante": {
     "id": 273,
+    "flag": 42,
     "level": 16,
     "region": "Bionis' Leg"
   },
   "White Eduardo": {
     "id": 274,
+    "flag": 43,
     "level": 17,
     "region": "Bionis' Leg"
   },
   "Clifftop Bayern": {
     "id": 275,
+    "flag": 44,
     "level": 32,
     "region": "Bionis' Leg"
   },
   "Canyon Valencia": {
     "id": 276,
+    "flag": 45,
     "level": 78,
     "region": "Bionis' Leg"
   },
   "Night Cardamon": {
     "id": 277,
+    "flag": 46,
     "level": 18,
     "region": "Bionis' Leg"
   },
   "Mysterious Barnaby": {
     "id": 278,
+    "flag": 47,
     "level": 75,
     "region": "Bionis' Leg"
   },
   "Trainer Harmelon": {
     "id": 279,
+    "flag": 48,
     "level": 15,
     "region": "Bionis' Leg"
   },
   "Sniper Paramecia": {
     "id": 281,
+    "flag": 49,
     "level": 15,
     "region": "Bionis' Leg"
   },
   "Territorial Rotbart": {
     "id": 282,
+    "flag": 50,
     "level": 81,
     "region": "Bionis' Leg"
   },
   "Field Altrich": {
     "id": 283,
+    "flag": 51,
     "level": 76,
     "region": "Bionis' Leg"
   },
   "Immovable Gonzalez": {
     "id": 284,
+    "flag": 52,
     "level": 90,
     "region": "Bionis' Leg"
   },
   "Graceful Holand": {
     "id": 317,
+    "flag": 58,
     "level": 19,
     "region": "Colony 6 (Splintered Path)"
   },
   "Drifter Jutard": {
     "id": 318,
+    "flag": 59,
     "level": 25,
     "region": "Colony 6 (Pod Depot)"
   },
   "Elegant Marin": {
     "id": 423,
+    "flag": 63,
     "level": 29,
     "region": "Ether Mine"
   },
   "Vengeful Daulton": {
     "id": 424,
+    "flag": 65,
     "level": 22,
     "region": "Ether Mine"
   },
   "Dark Kisling": {
     "id": 425,
+    "flag": 64,
     "level": 20,
     "region": "Ether Mine"
   },
   "Eternal Palsadia": {
     "id": 537,
+    "flag": 77,
     "level": 91,
     "region": "Satorl Marsh"
   },
   "Cautious Balteid": {
     "id": 538,
+    "flag": 70,
     "level": 26,
     "region": "Satorl Marsh"
   },
   "Amber Fischer": {
     "id": 539,
+    "flag": 73,
     "level": 27,
     "region": "Satorl Marsh"
   },
   "Swift Zektol": {
     "id": 540,
+    "flag": 74,
     "level": 28,
     "region": "Satorl Marsh"
   },
   "Indomitable Daulton": {
     "id": 541,
+    "flag": 78,
     "level": 85,
     "region": "Satorl Marsh"
   },
   "Stormy Widardun": {
     "id": 542,
+    "flag": 69,
     "level": 25,
     "region": "Satorl Marsh"
   },
   "Reckless Godwin": {
     "id": 543,
+    "flag": 76,
     "level": 31,
     "region": "Satorl Marsh"
   },
   "Tumultuous Felix": {
     "id": 544,
+    "flag": 71,
     "level": 27,
     "region": "Satorl Marsh"
   },
   "Aggressive Cornelius": {
     "id": 545,
+    "flag": 75,
     "level": 28,
     "region": "Satorl Marsh"
   },
   "Veteran Yozel": {
     "id": 546,
+    "flag": 72,
     "level": 83,
     "region": "Satorl Marsh"
   },
   "Sunlight Schvaik": {
     "id": 547,
+    "flag": 79,
     "level": 30,
     "region": "Satorl Marsh"
   },
   "Despotic Arsene": {
     "id": 548,
+    "flag": 80,
     "level": 108,
     "region": "Satorl Marsh"
   },
   "Agile Albatro": {
     "id": 639,
+    "flag": 96,
     "level": 33,
     "region": "Makna Forest"
   },
   "Lazy Bluco": {
     "id": 640,
+    "flag": 94,
     "level": 34,
     "region": "Makna Forest"
   },
   "Shimmering Forte": {
     "id": 641,
+    "flag": 90,
     "level": 33,
     "region": "Makna Forest"
   },
   "Obsessive Galgaron": {
     "id": 642,
+    "flag": 92,
     "level": 35,
     "region": "Makna Forest"
   },
   "Breezy Zolos": {
     "id": 643,
+    "flag": 91,
     "level": 37,
     "region": "Makna Forest"
   },
   "Magnificent Digalus": {
     "id": 644,
+    "flag": 95,
     "level": 99,
     "region": "Makna Forest"
   },
   "Illustrious Golteus": {
     "id": 645,
+    "flag": 93,
     "level": 98,
     "region": "Makna Forest"
   },
   "Unreliable Rezno": {
     "id": 646,
+    "flag": 88,
     "level": 96,
     "region": "Makna Forest"
   },
   "Elder Gragus": {
     "id": 648,
+    "flag": 89,
     "level": 34,
     "region": "Makna Forest"
   },
   "Brutal Gravar": {
     "id": 647,
+    "flag": 97,
     "level": 46,
     "region": "Makna Forest (Pod Landing Site)"
   },
   "Cumulus Danaemos": {
     "id": 1040,
+    "flag": 121,
     "level": 41,
     "region": "Eryth Sea"
   },
   "Turbulent Belmo": {
     "id": 1041,
+    "flag": 113,
     "level": 36,
     "region": "Eryth Sea"
   },
   "Clamorous Dablon": {
     "id": 1042,
+    "flag": 116,
     "level": 92,
     "region": "Eryth Sea"
   },
   "Sacred Zagamei": {
     "id": 1043,
+    "flag": 120,
     "level": 89,
     "region": "Eryth Sea"
   },
   "Subterranean Zomar": {
     "id": 1044,
+    "flag": 119,
     "level": 40,
     "region": "Eryth Sea"
   },
   "Peeling Kircheis": {
     "id": 1045,
+    "flag": 118,
     "level": 38,
     "region": "Eryth Sea"
   },
   "Proper Bandaz": {
     "id": 1046,
+    "flag": 114,
     "level": 39,
     "region": "Eryth Sea"
   },
   "Stormy Belagon": {
     "id": 1047,
+    "flag": 115,
     "level": 87,
     "region": "Eryth Sea"
   },
   "Bizarre Ragoel": {
     "id": 1048,
+    "flag": 112,
     "level": 88,
     "region": "Eryth Sea"
   },
   "Funeral Gozra": {
     "id": 1049,
+    "flag": 117,
     "level": 42,
     "region": "Eryth Sea"
   },
   "Flabbergasted Jerome": {
     "id": 1050,
+    "flag": 123,
     "level": 38,
     "region": "Eryth Sea"
   },
   "Tempestuous Edegia": {
     "id": 1051,
+    "flag": 125,
     "level": 39,
     "region": "Eryth Sea"
   },
   "Lightspeed Sonid": {
     "id": 1052,
+    "flag": 122,
     "level": 44,
     "region": "Eryth Sea"
   },
   "Deadly Medorlo": {
     "id": 1053,
+    "flag": 124,
     "level": 93,
     "region": "Eryth Sea"
   },
   "Calm Anzabi": {
     "id": 910,
+    "flag": 107,
     "level": 38,
     "region": "High Entia Tomb"
   },
   "Furious Jozan": {
     "id": 911,
+    "flag": 108,
     "level": 96,
     "region": "High Entia Tomb"
   },
   "Agile Barbatos": {
     "id": 1437,
+    "flag": 151,
     "level": 47,
     "region": "Valak Mountain"
   },
   "Final Marcus": {
     "id": 1438,
+    "flag": 153,
     "level": 100,
     "region": "Valak Mountain"
   },
   "Banquet Vassago": {
     "id": 1439,
+    "flag": 152,
     "level": 48,
     "region": "Valak Mountain"
   },
   "Hidden Gamigin": {
     "id": 1440,
+    "flag": 150,
     "level": 49,
     "region": "Valak Mountain"
   },
   "Vague Barbas": {
     "id": 1441,
+    "flag": 154,
     "level": 46,
     "region": "Valak Mountain"
   },
   "Exposure Wolfol": {
     "id": 1442,
+    "flag": 148,
     "level": 97,
     "region": "Valak Mountain"
   },
   "Wandering Amon": {
     "id": 1443,
+    "flag": 155,
     "level": 98,
     "region": "Valak Mountain"
   },
   "Moonlight Paimon": {
     "id": 1444,
+    "flag": 147,
     "level": 46,
     "region": "Valak Mountain"
   },
   "Glorious Buer": {
     "id": 1445,
+    "flag": 149,
     "level": 45,
     "region": "Valak Mountain"
   },
   "North Star Gusion": {
     "id": 1446,
+    "flag": 146,
     "level": 50,
     "region": "Valak Mountain"
   },
   "Barbaric Sitri": {
     "id": 1447,
+    "flag": 156,
     "level": 47,
     "region": "Valak Mountain"
   },
   "Avalanche Abaasy": {
     "id": 1448,
+    "flag": 157,
     "level": 120,
     "region": "Valak Mountain"
   },
   "Blizzard Belgazas": {
     "id": 1449,
+    "flag": 158,
     "level": 114,
     "region": "Valak Mountain"
   },
   "Conflagrant Raxeal": {
     "id": 1452,
+    "flag": 159,
     "level": 45,
     "region": "Valak Mountain"
   },
   "Prudent Purson": {
     "id": 1539,
+    "flag": 165,
     "level": 49,
     "region": "Sword Valley"
   },
   "Tranquil Morax": {
     "id": 1540,
+    "flag": 167,
     "level": 50,
     "region": "Sword Valley"
   },
   "Defective Ipos": {
     "id": 1541,
+    "flag": 166,
     "level": 50,
     "region": "Sword Valley"
   },
   "Benevolent Aim": {
     "id": 1542,
+    "flag": 168,
     "level": 51,
     "region": "Sword Valley"
   },
   "Mischievious Naberius": {
     "id": 1543,
+    "flag": 169,
     "level": 57,
     "region": "Sword Valley"
   },
   "Fate Labolas": {
     "id": 1544,
+    "flag": 170,
     "level": 51,
     "region": "Sword Valley"
   },
   "Kamikaze Bune": {
     "id": 1545,
+    "flag": 171,
     "level": 53,
     "region": "Sword Valley"
   },
   "Lightning Ronove": {
     "id": 1546,
+    "flag": 172,
     "level": 55,
     "region": "Sword Valley"
   },
   "Precious Retrato": {
     "id": 1614,
+    "flag": 177,
     "level": 53,
     "region": "Galahad Fortress"
   },
   "Glacier Acon": {
     "id": 1615,
+    "flag": 178,
     "level": 52,
     "region": "Galahad Fortress"
   },
   "Glorious Jurom": {
     "id": 1616,
+    "flag": 179,
     "level": 55,
     "region": "Galahad Fortress"
   },
   "Prosperous Zepar": {
     "id": 1726,
+    "flag": 183,
     "level": 56,
     "region": "Fallen Arm"
   },
   "Affluent Beleth": {
     "id": 1727,
+    "flag": 184,
     "level": 57,
     "region": "Fallen Arm"
   },
   "Aged Leraje": {
     "id": 1728,
+    "flag": 185,
     "level": 56,
     "region": "Fallen Arm"
   },
   "Powerful Eligos": {
     "id": 1729,
+    "flag": 186,
     "level": 80,
     "region": "Fallen Arm"
   },
   "Splendid Botis": {
     "id": 1730,
+    "flag": 187,
     "level": 58,
     "region": "Fallen Arm"
   },
   "Evil Bathin": {
     "id": 1731,
+    "flag": 188,
     "level": 54,
     "region": "Fallen Arm"
   },
   "Wicked Sallos": {
     "id": 1732,
+    "flag": 189,
     "level": 95,
     "region": "Fallen Arm"
   },
   "Ancient Daedala": {
     "id": 1733,
+    "flag": 190,
     "level": 105,
     "region": "Fallen Arm"
   },
   "Commander Oracion": {
     "id": 1920,
+    "flag": 198,
     "level": 61,
     "region": "Mechonis Field"
   },
   "Destroyer Salvacion": {
     "id": 1921,
+    "flag": 199,
     "level": 59,
     "region": "Mechonis Field"
   },
   "Amorous Arca": {
     "id": 1922,
+    "flag": 200,
     "level": 57,
     "region": "Mechonis Field"
   },
   "Revolutionary Bifrons": {
     "id": 1923,
+    "flag": 201,
     "level": 60,
     "region": "Mechonis Field"
   },
   "Infernal Crocell": {
     "id": 1924,
+    "flag": 202,
     "level": 58,
     "region": "Mechonis Field"
   },
   "Mild Florence": {
     "id": 2219,
+    "flag": 218,
     "level": 58,
     "region": "Central Factory"
   },
   "Temporal Gawain": {
     "id": 2220,
+    "flag": 219,
     "level": 65,
     "region": "Central Factory"
   },
   "Faithful Lancelot": {
     "id": 2221,
+    "flag": 220,
     "level": 59,
     "region": "Central Factory"
   },
   "Beautiful Vagul": {
     "id": 2222,
+    "flag": 221,
     "level": 60,
     "region": "Central Factory"
   },
   "Venerable Focalor": {
     "id": 2223,
+    "flag": 222,
     "level": 64,
     "region": "Central Factory"
   },
   "Sinful Lamorak": {
     "id": 2224,
+    "flag": 223,
     "level": 63,
     "region": "Central Factory"
   },
   "Balanced Palamedes": {
     "id": 2225,
+    "flag": 224,
     "level": 62,
     "region": "Central Factory"
   },
   "Synchronised Gaheris": {
     "id": 2226,
+    "flag": 225,
     "level": 61,
     "region": "Central Factory"
   },
   "Magestic Mordred": {
     "id": 2227,
+    "flag": 226,
     "level": 70,
     "region": "Central Factory"
   },
   "Vagabond Allocer": {
     "id": 2124,
+    "flag": 206,
     "level": 63,
     "region": "Agniratha"
   },
   "Experienced Tristan": {
     "id": 2125,
+    "flag": 207,
     "level": 64,
     "region": "Agniratha"
   },
   "Wise Gremory": {
     "id": 2126,
+    "flag": 208,
     "level": 68,
     "region": "Agniratha"
   },
   "Meditative Varla": {
     "id": 2127,
+    "flag": 209,
     "level": 65,
     "region": "Agniratha"
   },
   "Destructive Bors": {
     "id": 2128,
+    "flag": 210,
     "level": 64,
     "region": "Agniratha"
   },
   "Wrathful Orobas": {
     "id": 2129,
+    "flag": 211,
     "level": 67,
     "region": "Agniratha"
   },
   "Soothed Aglovale": {
     "id": 2130,
+    "flag": 212,
     "level": 65,
     "region": "Agniratha"
   },
   "Sentimental Flamral": {
     "id": 2131,
+    "flag": 213,
     "level": 66,
     "region": "Agniratha"
   },
   "Clandestine Apety": {
     "id": 2316,
+    "flag": 234,
     "level": 74,
     "region": "Bionis' Interior"
   },
   "Active Impulso": {
     "id": 2317,
+    "flag": 235,
     "level": 72,
     "region": "Bionis' Interior"
   },
   "Vivid Anstan": {
     "id": 2318,
+    "flag": 236,
     "level": 75,
     "region": "Bionis' Interior"
   },
   "Mystical Klesida": {
     "id": 2319,
+    "flag": 237,
     "level": 72,
     "region": "Bionis' Interior"
   },
   "Victorious Gross": {
     "id": 2320,
+    "flag": 238,
     "level": 73,
     "region": "Bionis' Interior"
   },
   "Officer Robusto": {
     "id": 2321,
+    "flag": 239,
     "level": 75,
     "region": "Bionis' Interior"
   },
   "Ghostly Mahatos": {
     "id": 2322,
+    "flag": 240,
     "level": 76,
     "region": "Bionis' Interior"
   },
   "Dark King Barbarus": {
     "id": 2323,
+    "flag": 241,
     "level": 77,
     "region": "Bionis' Interior"
   },
   "Abnormal Clone Barg": {
     "id": 1318,
+    "flag": 131,
     "level": 77,
     "region": "Prison Island (Sunken)"
   },
   "Majestic Clone Barg": {
     "id": 1319,
+    "flag": 132,
     "level": 77,
     "region": "Prison Island (Sunken)"
   },
   "Ageless Moabit": {
     "id": 1320,
+    "flag": 133,
     "level": 75,
     "region": "Prison Island (Sunken)"
   },
   "Serene Imlaly": {
     "id": 1321,
+    "flag": 134,
     "level": 76,
     "region": "Prison Island (Sunken)"
   },
   "Cold Ageshu": {
     "id": 1322,
+    "flag": 135,
     "level": 77,
     "region": "Prison Island (Sunken)"
   },
   "Fiendish Auburn": {
     "id": 1323,
+    "flag": 136,
     "level": 78,
     "region": "Prison Island (Sunken)"
   },
   "Masterful Gigapur": {
     "id": 1324,
+    "flag": 137,
     "level": 77,
     "region": "Prison Island (Sunken)"
   },
   "Inferno Heinrich": {
     "id": 1325,
+    "flag": 138,
     "level": 76,
     "region": "Prison Island (Sunken)"
   }

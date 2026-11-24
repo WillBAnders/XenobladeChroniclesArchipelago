@@ -1,5 +1,5 @@
 from CommonClient import ClientCommandProcessor
-from ..data import AREAS, LANDMARKS
+from ..data import AREAS, LANDMARKS, UNIQUES
 
 class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
     ctx: "XenobladeChroniclesContext"
@@ -15,7 +15,7 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
             return False
         self.output("Dolphin State:")
         for key, value in self.ctx.dolphin.state.items():
-            if key == "landmarks":
+            if key in ["landmarks", "uniques"]:
                 for i in range(0, len(value), 128):
                     bits = "".join(str(int(flag)) for flag in value[i:i + 128]).ljust(128, "0")
                     self.output(f" - {key}[{i:03}:{i + 128}]: 0x{int(bits, 2):032X}")
@@ -25,6 +25,13 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
 
     def _cmd_xc_debug_landmarks(self, filter: str = None) -> bool:
         """Display landmark state filtered by area/map (default = current map)."""
+        return self._debug_flags("Landmarks", LANDMARKS, "landmarks", "id", filter)
+
+    def _cmd_xc_debug_uniques(self, filter: str = None) -> bool:
+        """Display unique monster state filtered by area/map (default = current map)."""
+        return self._debug_flags("Unique Monsters", UNIQUES, "uniques", "flag", filter)
+
+    def _debug_flags(self, title: str, data: dict, state_key: str, data_key: str, filter: str | None) -> bool:
         if not self.ctx.dolphin.state:
             self.output("Dolphin state is not available (is it connected?).")
             return False
@@ -33,8 +40,8 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
         if not regions:
             self.output(f"Invalid area/map filter: {filter}.")
             return False
-        self.output("Landmarks:")
-        for name, landmark in LANDMARKS.items():
-            if landmark["region"] in regions:
-                self.output(f" - {name}: {self.ctx.dolphin.state["landmarks"][landmark["id"]]}")
+        self.output(f"{title}:")
+        for name, value in data.items():
+            if value["region"] in regions:
+                self.output(f" - {name}: {self.ctx.dolphin.state[state_key][value[data_key]]}")
         return True

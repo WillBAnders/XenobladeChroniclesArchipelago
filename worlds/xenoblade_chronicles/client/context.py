@@ -2,7 +2,7 @@ import asyncio
 from CommonClient import CommonContext, server_loop
 import logging
 from .commands import XenobladeChroniclesCommandProcessor
-from ..data import LANDMARKS
+from ..data import LANDMARKS, UNIQUES
 from .dolphin import Dolphin
 from ..locations import NAME_TO_ID
 
@@ -31,6 +31,7 @@ class XenobladeChroniclesContext(CommonContext):
     async def check(self):
         locations = set()
         locations |= {NAME_TO_ID[name] for name, landmark in LANDMARKS.items() if self.dolphin.state["landmarks"][landmark["id"]]}
+        locations |= {NAME_TO_ID[name] for name, unique in UNIQUES.items() if self.dolphin.state["uniques"][unique["flag"]]}
         await self.check_locations(locations)
 
     async def shutdown(self):

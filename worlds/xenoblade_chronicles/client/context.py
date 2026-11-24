@@ -1,8 +1,9 @@
 import asyncio
 from CommonClient import CommonContext, server_loop
 import logging
+from NetUtils import ClientStatus
 from .commands import XenobladeChroniclesCommandProcessor
-from ..data import LANDMARKS, UNIQUES
+from ..data import BOSSES, LANDMARKS, UNIQUES
 from .dolphin import Dolphin
 from ..locations import NAME_TO_ID
 
@@ -30,9 +31,14 @@ class XenobladeChroniclesContext(CommonContext):
 
     async def check(self):
         locations = set()
+        # TODO: Alternative implementation approach for bosses without scenarios (or disable in logic)
+        locations |= {NAME_TO_ID[name] for name, boss in BOSSES.items() if boss["scenario"] is not None and self.dolphin.state["scenario_flag"] > boss["scenario"]}
         locations |= {NAME_TO_ID[name] for name, landmark in LANDMARKS.items() if self.dolphin.state["landmarks"][landmark["id"]]}
         locations |= {NAME_TO_ID[name] for name, unique in UNIQUES.items() if self.dolphin.state["uniques"][unique["flag"]]}
         await self.check_locations(locations)
+        if NAME_TO_ID["Zanza (Memory Space)"] in locations and not self.finished_game:
+            self.finished_game = True # debounces update & resends on reconnect
+            await self.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
 
     async def shutdown(self):
         await self.dolphin_task

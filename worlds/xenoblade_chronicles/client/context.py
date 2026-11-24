@@ -2,7 +2,9 @@ import asyncio
 from CommonClient import CommonContext, server_loop
 import logging
 from .commands import XenobladeChroniclesCommandProcessor
+from ..data import LANDMARKS
 from .dolphin import Dolphin
+from ..locations import NAME_TO_ID
 
 class XenobladeChroniclesContext(CommonContext):
     game = "Xenoblade Chronicles"
@@ -25,6 +27,11 @@ class XenobladeChroniclesContext(CommonContext):
     def on_package(self, cmd, args) -> None:
         match cmd:
             case "Connected": self.logger.info("Connected!")
+
+    async def check(self):
+        locations = set()
+        locations |= {NAME_TO_ID[name] for name, landmark in LANDMARKS.items() if self.dolphin.state["landmarks"][landmark["id"]]}
+        await self.check_locations(locations)
 
     async def shutdown(self):
         await self.dolphin_task

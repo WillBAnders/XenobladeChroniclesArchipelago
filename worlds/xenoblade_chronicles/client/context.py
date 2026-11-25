@@ -31,8 +31,8 @@ class XenobladeChroniclesContext(CommonContext):
 
     async def check(self):
         locations = set()
-        # TODO: Alternative implementation approach for bosses without scenarios (or disable in logic)
-        locations |= {NAME_TO_ID[name] for name, boss in BOSSES.items() if boss["scenario"] is not None and self.dolphin.state["scenario_flag"] > boss["scenario"]}
+        # TODO: Consider hooking into on enemy defeat to avoid delays waiting for the next scenario flag change.
+        locations |= {NAME_TO_ID[name] for name, boss in BOSSES.items() if self.dolphin.state["scenario_flag"] > boss["scenario"]}
         locations |= {NAME_TO_ID[name] for name, landmark in LANDMARKS.items() if self.dolphin.state["landmarks"][landmark["id"]]}
         locations |= {NAME_TO_ID[name] for name, unique in UNIQUES.items() if self.dolphin.state["uniques"][unique["flag"]]}
         await self.check_locations(locations)

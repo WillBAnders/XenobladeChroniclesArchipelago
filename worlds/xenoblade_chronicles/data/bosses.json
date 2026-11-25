@@ -44,7 +44,7 @@
   "Satorl Guardian": {
     "ids": [534],
     "level": 28,
-    "scenario": null,
+    "scenario": 111,
     "region": "Satorl Marsh"
   },
   "Puera Telethia": {
@@ -173,23 +173,11 @@
     "scenario": 377,
     "region": "Colony 6"
   },
-  "Mysterious Telethia": {
-    "ids": [650],
-    "level": 80,
-    "scenario": null,
-    "region": "Makna Forest"
-  },
   "Disciple Lorithia": {
     "ids": [2309],
     "level": 75,
     "scenario": 385,
     "region": "Bionis' Interior"
-  },
-  "Demon Pavlovsk": {
-    "ids": [1328],
-    "level": 78,
-    "scenario": 389,
-    "region": "Prison Island (Sunken)"
   },
   "Obelis Obart": {
     "ids": [1326],
@@ -197,22 +185,28 @@
     "scenario": 389,
     "region": "Prison Island (Sunken)"
   },
-  "Disciple Dickson": {
-    "ids": [1317],
-    "level": 80,
-    "scenario": 395,
+  "Demon Pavlovsk": {
+    "ids": [1328],
+    "level": 78,
+    "scenario": 389,
     "region": "Prison Island (Sunken)"
   },
   "Master Obart": {
     "ids": [1327],
     "level": 78,
-    "scenario": null,
+    "scenario": 389,
     "region": "Prison Island (Sunken)"
   },
   "Dragon King Alcar": {
     "ids": [1315],
     "level": 79,
-    "scenario": null,
+    "scenario": 390,
+    "region": "Prison Island (Sunken)"
+  },
+  "Disciple Dickson": {
+    "ids": [1317],
+    "level": 80,
+    "scenario": 395,
     "region": "Prison Island (Sunken)"
   },
   "Zanza (Memory Space)": {

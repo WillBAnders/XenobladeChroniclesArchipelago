@@ -23,7 +23,6 @@ def set(world):
             case "Mysterious Face": rule &= Has("Mechon M71 Defeated")
             case "Sureny Telethia (Colony 6)" | "Sani Telethia": rule &= Has("Zanza (Mechonis Core) Defeated")
             case "Leone Telethia": rule &= Has("Puera Telethia Defeated")
-            case "Mysterious Telethia": rule &= Has("Zanza (Mechonis Core) Defeated")
         match name:
             # Defeating Ancient Machines triggers Colony 9 Invasion, which
             # requires Shulk and Reyn to have Break and Topple. In theory Turn

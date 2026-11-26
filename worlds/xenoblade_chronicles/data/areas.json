@@ -1,6 +1,7 @@
 {
   "Colony 9": {
     "map": 2,
+    "mapcode": "0101",
     "regions": {
       "Colony 9": {"connects": ["Tephra Cave (Mag Mell Ruins)"]},
       "Colony 9 (Cylinder Hangar)": {"connects": ["Colony 9 (Mechon Attack)"]},
@@ -9,6 +10,7 @@
   },
   "Tephra Cave": {
     "map": 3,
+    "mapcode": "0201",
     "regions": {
       "Tephra Cave (Mag Mell Ruins)": {"connects": ["Colony 9 (Cylinder Hangar)"]},
       "Tephra Cave": {"connects": ["Tephra Cave (Kneecap Hill)"]},
@@ -19,12 +21,14 @@
   },
   "Bionis' Leg": {
     "map": 4,
+    "mapcode": "0301",
     "regions": {
       "Bionis' Leg": {"connects": ["Colony 6 (Splintered Path)"]}
     }
   },
   "Colony 6": {
     "map": 5,
+    "mapcode": "0401",
     "regions": {
       "Colony 6 (Splintered Path)": {"connects": ["Ether Mine"]},
       "Colony 6 (Pod Depot)": {"connects": ["Satorl Marsh", "Colony 6"]},
@@ -33,24 +37,28 @@
   },
   "Ether Mine": {
     "map": 6,
+    "mapcode": "0402",
     "regions": {
       "Ether Mine": {"connects": ["Colony 6 (Pod Depot)"]}
     }
   },
   "Satorl Marsh": {
     "map": 7,
+    "mapcode": "0501",
     "regions": {
       "Satorl Marsh": {"connects": ["Bionis' Interior (Third Lung)"]}
     }
   },
   "Bionis' Interior (Third Lung)": {
     "map": 25,
+    "mapcode": "2101",
     "regions": {
       "Bionis' Interior (Third Lung)": {"connects": ["Makna Forest"]}
     }
   },
   "Makna Forest": {
     "map": 8,
+    "mapcode": "0601",
     "regions": {
       "Makna Forest": {"connects": ["Frontier Village"]},
       "Makna Forest (Pod Landing Site)": {"connects": ["Valak Mountain"]}
@@ -58,12 +66,14 @@
   },
   "Frontier Village": {
     "map": 9,
+    "mapcode": "0701",
     "regions": {
       "Frontier Village": {"connects": ["Eryth Sea"]}
     }
   },
   "Eryth Sea": {
     "map": 12,
+    "mapcode": "1001",
     "//TODO": "Seal Islands?",
     "regions": {
       "Eryth Sea": {"connects": ["Alcamoth"]}
@@ -71,54 +81,63 @@
   },
   "Alcamoth": {
     "map": 13,
+    "mapcode": "1101",
     "regions": {
       "Alcamoth": {"connects": ["High Entia Tomb"]}
     }
   },
   "High Entia Tomb": {
     "map": 11,
+    "mapcode": "0901",
     "regions": {
       "High Entia Tomb": {"connects": ["Prison Island"]}
     }
   },
   "Prison Island": {
     "map": 14,
+    "mapcode": "1201",
     "regions": {
       "Prison Island": {"connects": ["Makna Forest (Pod Landing Site)"]}
     }
   },
   "Valak Mountain": {
     "map": 16,
+    "mapcode": "1301",
     "regions": {
       "Valak Mountain": {"connects": ["Sword Valley"]}
     }
   },
   "Sword Valley": {
     "map": 17,
+    "mapcode": "1401",
     "regions": {
       "Sword Valley": {"connects": ["Galahad Fortress"]}
     }
   },
   "Galahad Fortress": {
     "map": 18,
+    "mapcode": "1501",
     "regions": {
       "Galahad Fortress": {"connects": ["Fallen Arm"]}
     }
   },
   "Fallen Arm": {
     "map": 19,
+    "mapcode": "1601",
     "regions": {
       "Fallen Arm": {"connects": ["Mechonis Field"]}
     }
   },
   "Mechonis Field": {
     "map": 21,
+    "mapcode": "1701",
     "regions": {
       "Mechonis Field": {"connects": ["Central Factory"]}
     }
   },
   "Central Factory": {
     "map": 24,
+    "mapcode": "2001",
     "regions": {
       "Central Factory": {"connects": ["Agniratha"]},
       "Central Factory (Ventilation Conduit)": {"connects": ["Mechonis Core"]}
@@ -126,30 +145,35 @@
   },
   "Agniratha": {
     "map": 23,
+    "mapcode": "1901",
     "regions": {
       "Agniratha": {"connects": ["Central Factory (Ventilation Conduit)"]}
     }
   },
   "Mechonis Core": {
     "map": 27,
+    "mapcode": "2301",
     "regions": {
       "Mechonis Core": {"connects": ["Tephra Cave (Bafalgar Tomb)", "Tephra Cave (Heavenly Window)", "Bionis' Interior"]}
     }
   },
   "Bionis' Interior": {
     "map": 25,
+    "mapcode": "2101",
     "regions": {
       "Bionis' Interior": {"connects": ["Prison Island (Sunken)"]}
     }
   },
   "Prison Island (Sunken)": {
     "map": 15,
+    "mapcode": "1202",
     "regions": {
       "Prison Island (Sunken)": {"connects": ["Memory Space"]}
     }
   },
   "Memory Space": {
     "map": 26,
+    "mapcode": "2201",
     "regions": {
       "Memory Space": {"connects": []}
     }

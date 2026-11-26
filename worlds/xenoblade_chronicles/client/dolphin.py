@@ -1,11 +1,11 @@
 import asyncio
 import dolphin_memory_engine as dme
 import struct
+from ..data import AREAS
 
-GAME_ID = b"SX4E01"
-GAME_ID_ADDRESS = 0x80000000 # must be GAME_ID
-CURRENT_MAP_ADDRESS = 0x80664184 # u32: current map id in FLD_maplist (area)
-SCENARIO_FLAG_ADDRESS = 0x805718CA # u16: current scenario (story progress)
+# Exclude Bionis' Interior as it uses the same map as Bionis' Interior (Third Lung) and can be locked via NPCs.
+MAP_TO_AREA =  {area["map"]: name for name, area in AREAS.items() if name != "Bionis' Interior"}
+MAPCODE_TO_AREA =  {area["mapcode"]: name for name, area in AREAS.items() if name != "Bionis' Interior"}
 
 class Dolphin:
 
@@ -42,10 +42,41 @@ class Dolphin:
 
     async def tick(self):
         self.state["current_map"] = dme.read_word(CURRENT_MAP_ADDRESS)
+        self.tick_map_locks()
         self.state["scenario_flag"] = int.from_bytes(dme.read_bytes(SCENARIO_FLAG_ADDRESS, 2), "big")
         self.state["landmarks"] = bitflags(LANDMARK_FLAGS_ID, LANDMARK_FLAGS_COUNT)
         self.state["uniques"] = bitflags(UNIQUE_FLAGS_ID, UNIQUE_FLAGS_COUNT)
         await self.ctx.check()
+
+    def tick_map_locks(self):
+        locked_areas = self.ctx.locked_areas()
+        for zone_address in linked_list(MAP_ZONES_ADDRESS):
+            target_area = None
+            zone_type = dme.read_word(zone_address + MAP_ZONE_TYPE_OFFSET)
+            if zone_type == MAP_ZONE_TYPES["exit"] or zone_type == MAP_ZONE_TYPES["warp"]:
+                # Note: Bionis' Interior map has two Areas; exits lock the first and NPCs lock the second.
+                exit_area = MAPCODE_TO_AREA.get(dme.read_bytes(zone_address + MAP_EXIT_MAPCODE_OFFSET, 4).decode())
+                target_area = MAP_LOCKS.get(("exit", MAP_TO_AREA.get(self.state["current_map"]), exit_area), exit_area)
+            elif zone_type == MAP_ZONE_TYPES["script"]:
+                x, _, z = struct.unpack(">3f", dme.read_bytes(zone_address + MAP_SCRIPT_POSITION_OFFSET, 12))
+                target_area = MAP_LOCKS.get(("script", MAP_TO_AREA.get(self.state["current_map"]), int(x), int(z)))
+            if target_area is not None:
+                flags = dme.read_word(zone_address + MAP_ZONE_FLAGS_OFFSET)
+                flags = flags | MAP_ZONE_FLAG_DISABLED if target_area in locked_areas else flags & ~MAP_ZONE_FLAG_DISABLED
+                dme.write_word(zone_address + MAP_ZONE_FLAGS_OFFSET, flags)
+        if any(type == "npc" and area == MAP_TO_AREA.get(self.state["current_map"]) for type, area, *_ in MAP_LOCKS):
+            for npc_address in linked_list(MAP_NPCS_ADDRESS):
+                npc_id, = struct.unpack(">H", dme.read_bytes(npc_address + MAP_NPC_ID_OFFSET, 2))
+                target_area = MAP_LOCKS.get(("npc", MAP_TO_AREA.get(self.state["current_map"]), npc_id))
+                if target_area is not None:
+                    flags = dme.read_word(npc_address + MAP_NPC_FLAGS_OFFSET)
+                    flags = flags | MAP_NPC_FLAG_HIDDEN if target_area in locked_areas else flags & ~MAP_NPC_FLAG_HIDDEN
+                    dme.write_word(npc_address + MAP_NPC_FLAGS_OFFSET, flags)
+
+GAME_ID = b"SX4E01"
+GAME_ID_ADDRESS = 0x80000000 # must be GAME_ID
+CURRENT_MAP_ADDRESS = 0x80664184 # u32: current map id in FLD_maplist (~area, see MAP_TO_AREA)
+SCENARIO_FLAG_ADDRESS = 0x805718CA # u16: current scenario (story progress)
 
 # Flags are stored in blocks of 32 u32's, 512 u16's, 2048 u8's, and 11440 (?) u1's. Addressing a flag requires computing
 # the block address (quantity * size of flags) and the block ID offset (just quantity of flags).
@@ -65,3 +96,44 @@ def bitflags(flag_id: int, count: int) -> list[bool]:
     words = struct.unpack(f">{total_words}I", dme.read_bytes(BITFLAGS_ADDRESS + 4 * first_word, 4 * total_words))
     bits = [bitflag_id % 32 + i for i in range(count)]
     return [bool(words[bit // 32] >> (bit % 32) & 1) for bit in bits]
+
+MAP_ZONES_ADDRESS = 0x8057389C # linked_list: see linked_list(...)
+MAP_ZONE_FLAGS_OFFSET = 0x68 # u32
+MAP_ZONE_FLAG_DISABLED = 0x40000 # disables collision checks
+MAP_ZONE_TYPE_OFFSET = 0x94 # u32
+MAP_ZONE_TYPES = {"generic": 0, "exit": 1, "event": 2, "town": 3, "location": 4, "script": 5, "warp": 6}
+MAP_EXIT_MAPCODE_OFFSET = 0x120 # char[4]: string <chapter><location> of BDAT ma<mapcode> (e.g. 0101)
+MAP_SCRIPT_POSITION_OFFSET = 0x3C # f32[3]: xyz
+MAP_NPCS_ADDRESS = 0x8057383C # linked_list: see linked_list(...)
+MAP_NPC_FLAGS_OFFSET = 0x68 # u32
+MAP_NPC_FLAG_HIDDEN = 0x4000 # hides the NPC, effectively preventing talking (hacky but sufficient)
+MAP_NPC_ID_OFFSET = 0x8C # u16: NPC id in FLD_npclist
+MAP_LOCKS = {
+    # (type, current_area, *key): target_area, # scenario at time of trigger -> scenario at time of final map jump
+    # exit locks default to the exit_map, but some have cutscenes in non-standard maps and need overrides.
+    ("exit", "Bionis' Interior (Third Lung)", "Sword Valley"): "Makna Forest", # scenario 114 -> 115
+    ("exit", "Makna Forest", "Sword Valley"): "Valak Mountain", # scenario 229 -> 230
+    ("exit", "Central Factory", "Sword Valley"): "Agniratha", # scenario 321 -> 324
+    # scripts can trigger at a position; any that force a map change must be locked
+    ("script", "Makna Forest", 1230, -281): "Frontier Village", # scenario 129 -> 130
+    # ("script", "Makna Forest", 2327, 266): "Frontier Village", # scenario 138 -> 143, only reachable after Frontier Village
+    ("script", "Eryth Sea", 1834, -2): "Alcamoth", # scenario 150 -> 153
+    ("script", "Eryth Sea", 2953, -2): "High Entia Tomb", # scenario 170 -> 171
+    # ("script", "Prison Island", -562, 28): "Alcamoth", # scenario 206 -> 216, only reachable after Alcamoth
+    ("script", "Galahad Fortress", -195, 0): "Fallen Arm", # scenario 264 -> 268
+    # ("script", "Agniratha", -1428, 0): "Fallen Arm", # scenario 335 -> 340, only reachable after Fallen Arm
+    # npcs can have yes/no prompts that advance the story; any that force a map change must be locked.
+    ("npc", "Frontier Village", 533): "Eryth Sea", # scenario 146 -> 148
+    # ("npc", "Eryth Sea", 808): "Makna Forest", # scenario 227 -> 228, only reachable after Makna Forest
+    ("npc", "Colony 6", 37): "Bionis' Interior", # scenario 380 -> 381
+}
+
+def linked_list(address: int) -> list[int]:
+    # cyclical linked list, with a sentinel start at address + 4, node.next at offset 0, and node.value at offset 8.
+    sentinel = dme.read_word(address + 4)
+    values = []
+    node = dme.read_word(sentinel)
+    while node != sentinel and len(values) < 128: # defensive iteration limit, real lengths <100 from testing
+        values.append(dme.read_word(node + 8))
+        node = dme.read_word(node)
+    return values

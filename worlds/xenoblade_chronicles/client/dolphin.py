@@ -1,6 +1,7 @@
 import asyncio
 import dolphin_memory_engine as dme
 import struct
+from . import patch
 from ..data import AREAS
 
 # Exclude Bionis' Interior as it uses the same map as Bionis' Interior (Third Lung) and can be locked via NPCs.
@@ -16,20 +17,19 @@ class Dolphin:
     async def loop(self) -> None:
         while not self.ctx.exit_event.is_set():
             try:
-                connecting = not dme.is_hooked()
                 if not dme.is_hooked():
                     dme.hook()
                     if not dme.is_hooked():
                         self.ctx.logger.info(f"Dolphin connection could not be established (status={dme.get_status()}).")
+                    elif (game_id := dme.read_bytes(GAME_ID_ADDRESS, len(GAME_ID)).decode()) != GAME_ID:
+                        self.ctx.logger.info(f"Dolphin game ID did not match Xenoblade Chronicles (expected={GAME_ID}, received={game_id}).")
                         dme.un_hook()
-                if dme.is_hooked():
-                    game_id = dme.read_bytes(GAME_ID_ADDRESS, len(GAME_ID))
-                    if game_id != GAME_ID:
-                        self.ctx.logger.info(f"Dolphin game_id did not match Xenoblade Chronicles (expected={GAME_ID}, received={game_id}).")
+                    elif (hooks_hash := dme.read_word(patch.HOOKS_HASH_ADDRESS)) != patch.HOOKS_HASH:
+                        self.ctx.logger.info(f"Dolphin patch missing/outdated, run /xc_patch to update (expected={patch.HOOKS_HASH}, received={hooks_hash}).")
                         dme.un_hook()
+                    else:
+                        self.ctx.logger.info(f"Dolphin connected successfully.")
                 if dme.is_hooked():
-                    if connecting:
-                        self.ctx.logger.info(f"Dolphin connection established.")
                     await self.tick()
             except Exception as e:
                 self.ctx.logger.exception(e)
@@ -42,10 +42,10 @@ class Dolphin:
 
     async def tick(self):
         self.state["current_map"] = dme.read_word(CURRENT_MAP_ADDRESS)
-        self.tick_map_locks()
         self.state["scenario_flag"] = int.from_bytes(dme.read_bytes(SCENARIO_FLAG_ADDRESS, 2), "big")
         self.state["landmarks"] = bitflags(LANDMARK_FLAGS_ID, LANDMARK_FLAGS_COUNT)
         self.state["uniques"] = bitflags(UNIQUE_FLAGS_ID, UNIQUE_FLAGS_COUNT)
+        self.tick_map_locks()
         await self.ctx.check()
 
     def tick_map_locks(self):
@@ -73,7 +73,10 @@ class Dolphin:
                     flags = flags | MAP_NPC_FLAG_HIDDEN if target_area in locked_areas else flags & ~MAP_NPC_FLAG_HIDDEN
                     dme.write_word(npc_address + MAP_NPC_FLAGS_OFFSET, flags)
 
-GAME_ID = b"SX4E01"
+    def give_xpapsp(self, xp: int, ap: int, sp: int):
+        dme.write_bytes(patch.GIVE_XPAPSP_DATA_ADDRESS, struct.pack(">IHH", xp, ap, sp))
+
+GAME_ID = "SX4E01"
 GAME_ID_ADDRESS = 0x80000000 # must be GAME_ID
 CURRENT_MAP_ADDRESS = 0x80664184 # u32: current map id in FLD_maplist (~area, see MAP_TO_AREA)
 SCENARIO_FLAG_ADDRESS = 0x805718CA # u16: current scenario (story progress)

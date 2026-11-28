@@ -13,6 +13,7 @@ class Dolphin:
     def __init__(self, ctx: "XenobladeChroniclesContext"):
         self.ctx = ctx
         self.state = {}
+        self.call_queue = []
 
     async def loop(self) -> None:
         while not self.ctx.exit_event.is_set():
@@ -46,6 +47,7 @@ class Dolphin:
         self.state["landmarks"] = bitflags(LANDMARK_FLAGS_ID, LANDMARK_FLAGS_COUNT)
         self.state["uniques"] = bitflags(UNIQUE_FLAGS_ID, UNIQUE_FLAGS_COUNT)
         self.tick_map_locks()
+        self.tick_call_queue()
         await self.ctx.check()
 
     def tick_map_locks(self):
@@ -73,13 +75,26 @@ class Dolphin:
                     flags = flags | MAP_NPC_FLAG_HIDDEN if target_area in locked_areas else flags & ~MAP_NPC_FLAG_HIDDEN
                     dme.write_word(npc_address + MAP_NPC_FLAGS_OFFSET, flags)
 
+    def tick_call_queue(self):
+        if self.call_queue and dme.read_word(patch.CALL_QUEUE_COUNT_ADDRESS) == 0:
+            enqueue, self.call_queue = self.call_queue[:patch.CALL_QUEUE_DATA_CAPACITY], self.call_queue[patch.CALL_QUEUE_DATA_CAPACITY:]
+            dme.write_bytes(patch.CALL_QUEUE_DATA_ADDRESS, b"".join(enqueue))
+            dme.write_word(patch.CALL_QUEUE_COUNT_ADDRESS, len(enqueue)) # write count last to ensure data is ready
+
     def give_xpapsp(self, xp: int, ap: int, sp: int):
-        dme.write_bytes(patch.GIVE_XPAPSP_DATA_ADDRESS, struct.pack(">IHH", xp, ap, sp))
+        save_characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + SAVE_CHARACTERS_OFFSET
+        for character_id in range(1, 1 + 8): # Homs Fiora=3 makes 8 characters not 7; see also related note in patch.give_xpapsp_call_data
+            character_address = save_characters_address + character_id * SAVE_CHARACTER_SIZE
+            self.call_queue.append(patch.give_xpapsp_call_data(character_address, xp, ap, sp))
 
 GAME_ID = "SX4E01"
 GAME_ID_ADDRESS = 0x80000000 # must be GAME_ID
 CURRENT_MAP_ADDRESS = 0x80664184 # u32: current map id in FLD_maplist (~area, see MAP_TO_AREA)
 SCENARIO_FLAG_ADDRESS = 0x805718CA # u16: current scenario (story progress)
+
+SAVE_POINTER_ADDRESS = 0x80663E88 # u32
+SAVE_CHARACTERS_OFFSET = 0x41F0 # character data by id, SAVE_CHARACTER_SIZE each
+SAVE_CHARACTER_SIZE = 0x3DD4
 
 # Flags are stored in blocks of 32 u32's, 512 u16's, 2048 u8's, and 11440 (?) u1's. Addressing a flag requires computing
 # the block address (quantity * size of flags) and the block ID offset (just quantity of flags).

@@ -9,46 +9,49 @@ NAME = "Xenoblade Chronicles Archipelago"
 # Addresses 0x80001900-0x80002FFF appear free for modding, data starts at 0x80001900 and code at 0x80002000.
 # Dolphin's Gecko cheat codes use this as well, which is a good sign but also means this is incompatible with Gecko.
 HOOKS_HASH_ADDRESS = 0x80001900 # u32: must be HOOKS_HASH (see below)
-GIVE_XPAPSP_DATA_ADDRESS = 0x80001908 # u32 XP, u16 AP, u16 SP: triggers GIVE_XPAPSP_HOOK when nonzero
+CALL_QUEUE_COUNT_ADDRESS = 0x80001908 # u32: count of calls in CALL_QUEUE_DATA_ADDRESS, nonzero triggers CALL_QUEUE_HOOK
+CALL_QUEUE_DATA_ADDRESS = 0x8000190C # CALL_DATA_SIZE[CALL_QUEUE_DATA_CAPACITY]
+CALL_QUEUE_DATA_CAPACITY = 16
+CALL_DATA_SIZE = 0x14 # u32[1] function address, u32[4] r3-r6 arguments
 
-# Gives XP/AP/SP values stored in GIVE_XPAPSP_DATA_ADDRESS, which are all controlled by a single function.
-# Hooks into a part of the message queue after an initial guard for game state (e.g. paused).
-GIVE_XPAPSP_HOOK = {
+# Executes functions in CALL_QUEUE_DATA_ADDRESS (see *call_data functions below). Functions that can be called with only
+# r3-r6 arguments can utilize this hook instead of requiring a new custom one.
+# Hooks into the game message queue after an initial guard for game state (e.g. paused).
+CALL_QUEUE_HOOK = {
     "hook_address": 0x80191FAC,
     "hook_instruction": 0x4BE70054, # b 0x80002000
     "hook_original": 0x3FE08053, # lis r31, -0x7fad
     "code_address": 0x80002000,
     "code_instructions": [
-        # run when GIVE_XPAPSP_DATA_ADDRESS is nonzero
+        # run when CALL_QUEUE_COUNT_ADDRESS is nonzero
         # r0/r12/r31/cr0 are safe to overwrite, allowing this check before work to save/restore registers
         0x3FE08000, # lis r31, 0x8000
         0x801F1908, # lwz r0, 0x1908(r31)
-        0x819F190C, # lwz r12, 0x190c(r31)
-        0x7C006379, # or. r0, r0, r12
-        0x41820058, # beq original
+        0x2C000000, # cmpwi r0, 0
+        0x4182005C, # beq original
         # push stack frame & save message queue registers (lr, r3-31)
         0x9421FF80, # stwu r1, -0x80(r1)
         0x7C0802A6, # mflr r0
         0x90010084, # stw r0, 0x84(r1)
         0xBC610008, # stmw r3, 8(r1)
-        # initialize loop variable to 1 (character id 1-8)
-        0x3BC00001, # li r30, 1
-        # loop: for each character, giveXpApSp
-        0x7FC3F378, # mr r3, r30
-        0x4809D649, # bl 0x8009f674 getCharacter(id)
-        0x809F1908, # lwz r4, 0x1908(r31)
-        0xA0BF190C, # lhz r5, 0x190c(r31)
-        0xA0DF190E, # lhz r6, 0x190e(r31)
-        # Note: Homs Fiora (id 3) receives double SP and is skipped when scenario >= 29
-        0x480A0B95, # bl 0x800a2bd0: giveXpApSp(character, xp, ap, sp)
-        # continue/break loop (character id 1-8)
-        0x3BDE0001, # addi r30, r30, 1
-        0x2C1E0008, # cmpwi r30, 8
-        0x4081FFE0, # ble loop
-        # clear GIVE_XPAPSP_DATA_ADDRESS
+        # initialize loop variables to CALL_QUEUE_COUNT_ADDRESS value and CALL_QUEUE_DATA_ADDRESS address
+        0x83BF1908, # lwz r29, 0x1908(r31)
+        0x3BDF190C, # addi r30, r31, 0x190c
+        # loop: iterate calls and call function(r3, r4, r5, r6)
+        0x819E0000, # lwz r12, 0(r30)
+        0x7D8903A6, # mtctr r12
+        0x807E0004, # lwz r3, 4(r30)
+        0x809E0008, # lwz r4, 8(r30)
+        0x80BE000C, # lwz r5, 0xc(r30)
+        0x80DE0010, # lwz r6, 0x10(r30)
+        0x4E800421, # bctrl
+        # continue/break loop at CALL_QUEUE_COUNT_ADDRESS value
+        0x3BDE0014, # addi r30, r30, 0x14
+        0x37BDFFFF, # subic. r29, r29, 1
+        0x4082FFDC, # bne loop
+        # clear CALL_QUEUE_COUNT_ADDRESS
         0x38000000, # li r0, 0
         0x901F1908, # stw r0, 0x1908(r31)
-        0x901F190C, # stw r0, 0x190c(r31)
         # restore message queue registers (lr, r3-31) & pop stack frame
         0xB8610008, # lmw r3, 8(r1)
         0x80010084, # lwz r0, 0x84(r1)
@@ -60,7 +63,7 @@ GIVE_XPAPSP_HOOK = {
     ],
 }
 
-HOOKS = [GIVE_XPAPSP_HOOK]
+HOOKS = [CALL_QUEUE_HOOK]
 HOOKS_HASH = zlib.crc32(json.dumps(HOOKS).encode())
 
 def install(dolphin_user_path: Path):
@@ -89,3 +92,8 @@ def install(dolphin_user_path: Path):
     path = dolphin_user_path / "Load" / "Riivolution" / "riivolution" / f"{NAME}.xml"
     path.parent.mkdir(exist_ok=True)
     path.write_text(patch, encoding="utf-8")
+
+GIVE_XPAPSP_ADDRESS = 0x800A2BD0 # giveXpApSp(character, u32 xp, u16 ap, u16 sp)
+# Note: Homs Fiora (character_id 3) receives double SP and is skipped when scenario >= 29
+def give_xpapsp_call_data(character_address: int, xp: int, ap: int, sp: int) -> bytes:
+    return struct.pack(">IIIxxHxxH", GIVE_XPAPSP_ADDRESS, character_address, xp, ap, sp)

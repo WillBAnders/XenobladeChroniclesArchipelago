@@ -3,7 +3,7 @@ from CommonClient import CommonContext, server_loop
 import logging
 from NetUtils import ClientStatus
 from .commands import XenobladeChroniclesCommandProcessor
-from ..data import AREAS, BOSSES, LANDMARKS, UNIQUES
+from ..data import AREAS, ARTS, BOSSES, LANDMARKS, UNIQUES
 from .dolphin import Dolphin
 from ..items import NAME_TO_ID as ITEM_NAME_TO_ID
 from ..locations import NAME_TO_ID as LOCATION_NAME_TO_ID
@@ -47,6 +47,13 @@ class XenobladeChroniclesContext(CommonContext):
             areas_received = sum(1 for item in self.items_received if item.item == ITEM_NAME_TO_ID["Area"])
             locked_areas |= {name for index, name in enumerate(AREAS) if index + 1 > areas_received}
         return locked_areas
+
+    def locked_arts(self) -> set[str]:
+        locked_arts = set()
+        if self.slot is not None:
+            items_received = {item.item for item in self.items_received}
+            locked_arts |= {name for name, art in ARTS.items() if not art["starter"] and ITEM_NAME_TO_ID[name] not in items_received}
+        return locked_arts
 
     async def shutdown(self):
         await self.dolphin_task

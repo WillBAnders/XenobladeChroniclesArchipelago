@@ -2,11 +2,11 @@ import asyncio
 import dolphin_memory_engine as dme
 import struct
 from . import patch
-from ..data import AREAS
+from ..data import AREAS, ARTS
 
 # Exclude Bionis' Interior as it uses the same map as Bionis' Interior (Third Lung) and can be locked via NPCs.
-MAP_TO_AREA =  {area["map"]: name for name, area in AREAS.items() if name != "Bionis' Interior"}
-MAPCODE_TO_AREA =  {area["mapcode"]: name for name, area in AREAS.items() if name != "Bionis' Interior"}
+MAP_TO_AREA = {area["map"]: name for name, area in AREAS.items() if name != "Bionis' Interior"}
+MAPCODE_TO_AREA = {area["mapcode"]: name for name, area in AREAS.items() if name != "Bionis' Interior"}
 
 class Dolphin:
 
@@ -47,6 +47,7 @@ class Dolphin:
         self.state["landmarks"] = bitflags(LANDMARK_FLAGS_ID, LANDMARK_FLAGS_COUNT)
         self.state["uniques"] = bitflags(UNIQUE_FLAGS_ID, UNIQUE_FLAGS_COUNT)
         self.tick_map_locks()
+        self.tick_art_locks()
         self.tick_call_queue()
         await self.ctx.check()
 
@@ -75,6 +76,63 @@ class Dolphin:
                     flags = flags | MAP_NPC_FLAG_HIDDEN if target_area in locked_areas else flags & ~MAP_NPC_FLAG_HIDDEN
                     dme.write_word(npc_address + MAP_NPC_FLAGS_OFFSET, flags)
 
+    def tick_art_locks(self):
+        if not self.ctx.slot:
+            return # do not modify arts before server connected
+        locked_arts = self.ctx.locked_arts()
+        # The game's syncArts (patch.SYNC_ARTS_ADDRESS) function is called if art learned/palette state may change (such
+        # as on level up, equipment changes, or changing set arts) and has the following behavior:
+        #  1. Learns all arts with get_type=1 (level) and get_lv <= character level.
+        #  2. Adds newly learned arts to the weapon art set palette.
+        #     Possible to reimplement in RAM, but has some complexity and edge cases (position, forced add).
+        #  3. Calls rebuildArts to rebuild the Battle Palette if the character is in the party.
+        #     Unfeasible to reimplement in RAM (loads art data), but can be called directly.
+        # Step 1 must be changed to avoid learning locked arts, otherwise the level up caller adds an Art Learnt notice
+        # and the Battle Palette flashes the art until the next tick. This can be done via BDAT pc_arts, which can also
+        # be used to allow Step 1 to learn unlocked arts using get_type=level and get_lv=0 (100 for locked arts). Once
+        # Step 1 learns unlocked arts, Steps 2 & 3 work to handle all art learning updates (but no Art Learnt notice).
+        # Note a single-art function exists, but has many subtle differences and the client must call it per art.
+        bdat_pc_arts = bytearray(dme.read_bytes(BDAT_PC_ARTS_ADDRESS, BDAT_PC_ARTS_COUNT * BDAT_PC_ARTS_ROW_SIZE))
+        art_updated_characters = set()
+        for name, art in ARTS.items():
+            art_offset = (art["id"] - 1) * BDAT_PC_ARTS_ROW_SIZE
+            if bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_TYPE_OFFSET] != BDAT_PC_ARTS_GET_TYPES["level"]:
+                bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_TYPE_OFFSET] = BDAT_PC_ARTS_GET_TYPES["level"]
+                art_updated_characters.add(CHARACTER_IDS[art["character"]])
+            unlock_lv = 0 if name not in locked_arts else 100
+            if bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_LV_OFFSET] != unlock_lv:
+                bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_LV_OFFSET] = unlock_lv
+                art_updated_characters.add(CHARACTER_IDS[art["character"]])
+        if len(art_updated_characters) > 0:
+            dme.write_bytes(BDAT_PC_ARTS_ADDRESS, bytes(bdat_pc_arts))
+        # Locked arts that are learned must be unlearned. This can occur if arts are learned prior to client setup or
+        # the game calls a learnArt function for that specific art, e.g. story arts or read manuals. Only locked arts
+        # should be removed as syncArts will only update the set arts palette if not already learned.
+        characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + CHARACTERS_OFFSET
+        for character, character_id in CHARACTER_IDS.items():
+            character_address = characters_address + character_id * CHARACTER_SIZE
+            # Art set index 1 is used by Shulk (pre-Monado) and Dunban (Monado). Dunban's Monado arts use incompatible
+            # id/idx values, but as they are (intentionally) not randomized always using art set index 0 is fine.
+            art_set_index = dme.read_byte(character_address + CHARACTER_ACTIVE_ART_SET_OFFSET) if character == "Shulk" else 0
+            art_set_address = character_address + CHARACTER_ART_SETS_OFFSET + art_set_index * ART_SET_SIZE
+            art_set = bytearray(dme.read_bytes(art_set_address, ART_SET_SIZE))
+            art_unlearned = False
+            for name, art in ARTS.items():
+                if art["character"] == character and name in locked_arts:
+                    art_bdat_idx = bdat_pc_arts[(art["id"] - 1) * BDAT_PC_ARTS_ROW_SIZE + BDAT_PC_ARTS_IDX_OFFSET]
+                    if art_set[art_bdat_idx * ART_SET_LEARNED_SIZE] != 0:
+                        art_set[art_bdat_idx * ART_SET_LEARNED_SIZE] = 0
+                        art_palette_index = art_set.find(art["id"], ART_SET_PALETTE_OFFSET, ART_SET_PALETTE_OFFSET + ART_SET_PALETTE_COUNT)
+                        if art_palette_index >= 0:
+                            art_set[art_palette_index] = 0
+                        art_unlearned = True
+            if art_unlearned:
+                dme.write_bytes(art_set_address, bytes(art_set))
+                art_updated_characters.add(character_id)
+        # TODO: Send Art Learnt notices (requires debouncing and patch support for stable addresses)
+        for character_id in art_updated_characters:
+            self.call_queue.append(patch.sync_arts_call_data(characters_address + character_id * CHARACTER_SIZE))
+
     def tick_call_queue(self):
         if self.call_queue and dme.read_word(patch.CALL_QUEUE_COUNT_ADDRESS) == 0:
             enqueue, self.call_queue = self.call_queue[:patch.CALL_QUEUE_DATA_CAPACITY], self.call_queue[patch.CALL_QUEUE_DATA_CAPACITY:]
@@ -82,19 +140,14 @@ class Dolphin:
             dme.write_word(patch.CALL_QUEUE_COUNT_ADDRESS, len(enqueue)) # write count last to ensure data is ready
 
     def give_xpapsp(self, xp: int, ap: int, sp: int):
-        save_characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + SAVE_CHARACTERS_OFFSET
-        for character_id in range(1, 1 + 8): # Homs Fiora=3 makes 8 characters not 7; see also related note in patch.give_xpapsp_call_data
-            character_address = save_characters_address + character_id * SAVE_CHARACTER_SIZE
-            self.call_queue.append(patch.give_xpapsp_call_data(character_address, xp, ap, sp))
+        characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + CHARACTERS_OFFSET
+        for character_id in CHARACTER_IDS.values():
+            self.call_queue.append(patch.give_xpapsp_call_data(characters_address + character_id * CHARACTER_SIZE, xp, ap, sp))
 
 GAME_ID = "SX4E01"
 GAME_ID_ADDRESS = 0x80000000 # must be GAME_ID
 CURRENT_MAP_ADDRESS = 0x80664184 # u32: current map id in FLD_maplist (~area, see MAP_TO_AREA)
 SCENARIO_FLAG_ADDRESS = 0x805718CA # u16: current scenario (story progress)
-
-SAVE_POINTER_ADDRESS = 0x80663E88 # u32
-SAVE_CHARACTERS_OFFSET = 0x41F0 # character data by id, SAVE_CHARACTER_SIZE each
-SAVE_CHARACTER_SIZE = 0x3DD4
 
 # Flags are stored in blocks of 32 u32's, 512 u16's, 2048 u8's, and 11440 (?) u1's. Addressing a flag requires computing
 # the block address (quantity * size of flags) and the block ID offset (just quantity of flags).
@@ -145,6 +198,25 @@ MAP_LOCKS = {
     # ("npc", "Eryth Sea", 808): "Makna Forest", # scenario 227 -> 228, only reachable after Makna Forest
     ("npc", "Colony 6", 37): "Bionis' Interior", # scenario 380 -> 381
 }
+
+SAVE_POINTER_ADDRESS = 0x80663E88
+CHARACTERS_OFFSET = 0x41F0
+CHARACTER_IDS = {"Shulk": 1, "Reyn": 2, "Fiora (Homs)": 3, "Dunban": 4, "Sharla": 5, "Riki": 6, "Melia": 7, "Fiora": 8}
+CHARACTER_SIZE = 0x3DD4
+CHARACTER_ACTIVE_ART_SET_OFFSET = 0xE4 # u8: index of active art set determined by equipped weapon (notably, Monado)
+CHARACTER_ART_SETS_OFFSET = 0xE8
+ART_SET_SIZE = 0x49
+ART_SET_LEARNED_SIZE = 2 # u8[2]: learned, manuals
+ART_SET_PALETTE_OFFSET = 0x31 # u8[ART_SET_PALETTE_COUNT]: art id in pc_arts
+ART_SET_PALETTE_COUNT = 24 # 8 arts, 8 Monado arts (Shulk only), 1-8 Talent arts (e.g. Dunban's is multiple arts)
+
+BDAT_PC_ARTS_ADDRESS = 0x90285058 # first row of BDAT pc_arts (not header)
+BDAT_PC_ARTS_COUNT = 152
+BDAT_PC_ARTS_ROW_SIZE = 0x40
+BDAT_PC_ARTS_IDX_OFFSET = 0x36 # u8: index used in character art sets
+BDAT_PC_ARTS_GET_TYPE_OFFSET = 0x37 # u8
+BDAT_PC_ARTS_GET_TYPES = {"level": 1, "story": 2}
+BDAT_PC_ARTS_GET_LV_OFFSET = 0x38 # u8
 
 def linked_list(address: int) -> list[int]:
     # cyclical linked list, with a sentinel start at address + 4, node.next at offset 0, and node.value at offset 8.

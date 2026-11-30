@@ -97,3 +97,7 @@ GIVE_XPAPSP_ADDRESS = 0x800A2BD0 # giveXpApSp(character, u32 xp, u16 ap, u16 sp)
 # Note: Homs Fiora (character_id 3) receives double SP and is skipped when scenario >= 29
 def give_xpapsp_call_data(character_address: int, xp: int, ap: int, sp: int) -> bytes:
     return struct.pack(">IIIxxHxxH", GIVE_XPAPSP_ADDRESS, character_address, xp, ap, sp)
+
+SYNC_ARTS_ADDRESS = 0x800A1E34 # syncArts(character): see dolphin.tick_art_locks comments for behavior
+def sync_arts_call_data(character_address: int) -> bytes:
+    return struct.pack(">IIIII", SYNC_ARTS_ADDRESS, character_address, 0, 0, 0)

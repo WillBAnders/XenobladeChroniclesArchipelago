@@ -3,6 +3,7 @@ import dolphin_memory_engine as dme
 import struct
 from . import patch
 from ..data import AREAS, ARTS
+from ..items import ID_TO_NAME as ITEM_ID_TO_NAME
 
 # Exclude Bionis' Interior as it uses the same map as Bionis' Interior (Third Lung) and can be locked via NPCs.
 MAP_TO_AREA = {area["map"]: name for name, area in AREAS.items() if name != "Bionis' Interior"}
@@ -48,6 +49,7 @@ class Dolphin:
         self.state["uniques"] = bitflags(UNIQUE_FLAGS_ID, UNIQUE_FLAGS_COUNT)
         self.tick_map_locks()
         self.tick_art_locks()
+        self.tick_item_unlocks()
         self.tick_call_queue()
         await self.ctx.check()
 
@@ -93,17 +95,15 @@ class Dolphin:
         # Step 1 learns unlocked arts, Steps 2 & 3 work to handle all art learning updates (but no Art Learnt notice).
         # Note a single-art function exists, but has many subtle differences and the client must call it per art.
         bdat_pc_arts = bytearray(dme.read_bytes(BDAT_PC_ARTS_ADDRESS, BDAT_PC_ARTS_COUNT * BDAT_PC_ARTS_ROW_SIZE))
-        art_updated_characters = set()
+        bdat_pc_arts_updated = False
         for name, art in ARTS.items():
             art_offset = (art["id"] - 1) * BDAT_PC_ARTS_ROW_SIZE
-            if bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_TYPE_OFFSET] != BDAT_PC_ARTS_GET_TYPES["level"]:
-                bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_TYPE_OFFSET] = BDAT_PC_ARTS_GET_TYPES["level"]
-                art_updated_characters.add(CHARACTER_IDS[art["character"]])
             unlock_lv = 0 if name not in locked_arts else 100
-            if bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_LV_OFFSET] != unlock_lv:
+            if bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_TYPE_OFFSET] != BDAT_PC_ARTS_GET_TYPES["level"] or bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_LV_OFFSET] != unlock_lv:
+                bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_TYPE_OFFSET] = BDAT_PC_ARTS_GET_TYPES["level"]
                 bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_LV_OFFSET] = unlock_lv
-                art_updated_characters.add(CHARACTER_IDS[art["character"]])
-        if len(art_updated_characters) > 0:
+                bdat_pc_arts_updated = True
+        if bdat_pc_arts_updated:
             dme.write_bytes(BDAT_PC_ARTS_ADDRESS, bytes(bdat_pc_arts))
         # Locked arts that are learned must be unlearned. This can occur if arts are learned prior to client setup or
         # the game calls a learnArt function for that specific art, e.g. story arts or read manuals. Only locked arts
@@ -128,30 +128,66 @@ class Dolphin:
                         art_unlearned = True
             if art_unlearned:
                 dme.write_bytes(art_set_address, bytes(art_set))
-                art_updated_characters.add(character_id)
-        # TODO: Send Art Learnt notices (requires debouncing and patch support for stable addresses)
-        for character_id in art_updated_characters:
-            self.call_queue.append(patch.sync_arts_call_data(characters_address + character_id * CHARACTER_SIZE))
+                self.call_queue.append(patch.sync_arts_call_data(character_address))
+                # TODO: Send Art Learnt notices (requires debouncing and patch support for stable addresses)
+
+    def tick_item_unlocks(self):
+        # Archipelago makes the client responsible for debouncing consumable items, e.g. XP/AP/SP. The standard approach
+        # is to persist the index of the last processed item in self.ctx.items_received within the game save. See
+        # patch.CALL_QUEUE_HOOK for details on how this is handled atomically with paused/loading states.
+        if self.call_queue or dme.read_word(patch.CALL_QUEUE_COUNT_ADDRESS) > 0:
+            return # queue/items pending, wait for commit
+        persisted_index = dme.read_word(PERSISTED_ITEMS_RECEIVED_INDEX_ADDRESS)
+        if len(self.ctx.items_received) <= persisted_index:
+            return # no-op
+        # Given patch.CALL_QUEUE_DATA_CAPACITY >= 16, all items can currently be processed in one batch.
+        # TODO: support non-batchable items (e.g. game items) which require maintaining CALL_QUEUE_DATA_CAPACITY.
+        give_ap, give_sp = 0, 0 # 8 calls
+        art_learnt_characters = set() # <= 8 calls
+        for item in self.ctx.items_received[persisted_index:]:
+            name = ITEM_ID_TO_NAME[item.item]
+            if art := ARTS.get(name):
+                art_learnt_characters.add(CHARACTER_IDS[art["character"]])
+            elif name.endswith("AP Bonus"):
+                give_ap += {"Small": 250, "Medium": 500, "Large": 1000}[name.split(" ", 1)[0]]
+            elif name.endswith("SP Bonus"):
+                give_sp += {"Small": 100, "Medium": 200, "Large": 400}[name.split(" ", 1)[0]]
+        characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + CHARACTERS_OFFSET
+        if give_ap or give_sp:
+            self.call_queue += [patch.give_xpapsp_call_data(characters_address + character_id * CHARACTER_SIZE, 0, give_ap, give_sp) for character_id in CHARACTER_IDS.values()]
+        if art_learnt_characters:
+            self.call_queue += [patch.sync_arts_call_data(characters_address + character_id * CHARACTER_SIZE) for character_id in art_learnt_characters]
+        if not self.call_queue:
+            self.call_queue += [patch.sync_arts_call_data(characters_address + CHARACTER_IDS["Shulk"] * CHARACTER_SIZE)] # no-op call to commit index
+        self.write_call_queue(persisted_index, len(self.ctx.items_received))
 
     def tick_call_queue(self):
         if self.call_queue and dme.read_word(patch.CALL_QUEUE_COUNT_ADDRESS) == 0:
-            enqueue, self.call_queue = self.call_queue[:patch.CALL_QUEUE_DATA_CAPACITY], self.call_queue[patch.CALL_QUEUE_DATA_CAPACITY:]
-            dme.write_bytes(patch.CALL_QUEUE_DATA_ADDRESS, b"".join(enqueue))
-            dme.write_word(patch.CALL_QUEUE_COUNT_ADDRESS, len(enqueue)) # write count last to ensure data is ready
+            persistent_index = dme.read_word(PERSISTED_ITEMS_RECEIVED_INDEX_ADDRESS)
+            self.write_call_queue(persistent_index, persistent_index)
 
     def give_xpapsp(self, xp: int, ap: int, sp: int):
         characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + CHARACTERS_OFFSET
-        for character_id in CHARACTER_IDS.values():
-            self.call_queue.append(patch.give_xpapsp_call_data(characters_address + character_id * CHARACTER_SIZE, xp, ap, sp))
+        self.call_queue += [patch.give_xpapsp_call_data(characters_address + character_id * CHARACTER_SIZE, xp, ap, sp) for character_id in CHARACTER_IDS.values()]
+
+    def write_call_queue(self, expected_index, commit_index):
+        enqueue, self.call_queue = self.call_queue[:patch.CALL_QUEUE_DATA_CAPACITY], self.call_queue[patch.CALL_QUEUE_DATA_CAPACITY:]
+        dme.write_word(patch.CALL_QUEUE_EXPECTED_INDEX_ADDRESS, expected_index)
+        dme.write_word(patch.CALL_QUEUE_COMMIT_INDEX_ADDRESS, commit_index)
+        dme.write_bytes(patch.CALL_QUEUE_DATA_ADDRESS, b"".join(enqueue))
+        dme.write_word(patch.CALL_QUEUE_COUNT_ADDRESS, len(enqueue)) # write count last to ensure data is ready
 
 GAME_ID = "SX4E01"
 GAME_ID_ADDRESS = 0x80000000 # must be GAME_ID
 CURRENT_MAP_ADDRESS = 0x80664184 # u32: current map id in FLD_maplist (~area, see MAP_TO_AREA)
 SCENARIO_FLAG_ADDRESS = 0x805718CA # u16: current scenario (story progress)
 
-# Flags are stored in blocks of 32 u32's, 512 u16's, 2048 u8's, and 11440 (?) u1's. Addressing a flag requires computing
-# the block address (quantity * size of flags) and the block ID offset (just quantity of flags).
+# Flags are stored in blocks of 32 u32's, 512 u16's, 2048 u8's, and 11440 u1's. Addressing a flag requires computing the
+# block address (quantity * size of flags) and the block ID offset (just quantity of flags).
 FLAGS_ADDRESS = 0x80571848
+# Note: All u32 flags appear unused from testing & review of saves, but starting from the end seems the safest.
+PERSISTED_ITEMS_RECEIVED_INDEX_FLAG_ID = 31 # u32: persisted ctx.items_received index of the last committed item, for debouncing
+PERSISTED_ITEMS_RECEIVED_INDEX_ADDRESS = FLAGS_ADDRESS + PERSISTED_ITEMS_RECEIVED_INDEX_FLAG_ID * 4
 BITFLAGS_ADDRESS = FLAGS_ADDRESS + 32 * 4 + 512 * 2 + 2048 * 1 # quantity * size
 BITFLAGS_ID_OFFSET = 32 + 512 + 2048 # quantity
 LANDMARK_FLAGS_ID = 8392 # flag_id of landmark id 0

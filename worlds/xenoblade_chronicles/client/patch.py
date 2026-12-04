@@ -9,14 +9,19 @@ NAME = "Xenoblade Chronicles Archipelago"
 # Addresses 0x80001900-0x80002FFF appear free for modding, data starts at 0x80001900 and code at 0x80002000.
 # Dolphin's Gecko cheat codes use this as well, which is a good sign but also means this is incompatible with Gecko.
 HOOKS_HASH_ADDRESS = 0x80001900 # u32: must be HOOKS_HASH (see below)
-CALL_QUEUE_COUNT_ADDRESS = 0x80001908 # u32: count of calls in CALL_QUEUE_DATA_ADDRESS, nonzero triggers CALL_QUEUE_HOOK
-CALL_QUEUE_DATA_ADDRESS = 0x8000190C # CALL_DATA_SIZE[CALL_QUEUE_DATA_CAPACITY]
+
+# The CALL_QUEUE_HOOK allows dolphin.py to queue calling arbitrary functions:
+#   1. This runs alongside the game's message queue which waits if the game is paused/loading. Consequently, addresses
+#      in arguments MUST be stable across game state INCLUDING SAVES: e.g. save data is fine but map data is not.
+#   2. This contains built-in support for debouncing calls based on the persisted ctx.items_received index to ensure
+#      non-idempotent calls can be processed atomically. Calls are ignored if the EXPECTED_INDEX differs from the
+#      persisted index, and if run updates the persisted index to COMMIT_INDEX.
+CALL_QUEUE_COUNT_ADDRESS = 0x80001904 # u32: count of calls in CALL_QUEUE_DATA_ADDRESS, nonzero triggers CALL_QUEUE_HOOK
+CALL_QUEUE_EXPECTED_INDEX_ADDRESS = 0x80001908 # u32: expected value of persisted index, discards calls if different
+CALL_QUEUE_COMMIT_INDEX_ADDRESS = 0x8000190C # u32: commit value to write to persisted index after calls finish
+CALL_QUEUE_DATA_ADDRESS = 0x80001910 # CALL_DATA_SIZE[CALL_QUEUE_DATA_CAPACITY]
 CALL_QUEUE_DATA_CAPACITY = 16
 CALL_DATA_SIZE = 0x14 # u32[1] function address, u32[4] r3-r6 arguments
-
-# Executes functions in CALL_QUEUE_DATA_ADDRESS (see *call_data functions below). Functions that can be called with only
-# r3-r6 arguments can utilize this hook instead of requiring a new custom one.
-# Hooks into the game message queue after an initial guard for game state (e.g. paused).
 CALL_QUEUE_HOOK = {
     "hook_address": 0x80191FAC,
     "hook_instruction": 0x4BE70054, # b 0x80002000
@@ -26,17 +31,23 @@ CALL_QUEUE_HOOK = {
         # run when CALL_QUEUE_COUNT_ADDRESS is nonzero
         # r0/r12/r31/cr0 are safe to overwrite, allowing this check before work to save/restore registers
         0x3FE08000, # lis r31, 0x8000
-        0x801F1908, # lwz r0, 0x1908(r31)
+        0x801F1904, # lwz r0, 0x1904(r31)
         0x2C000000, # cmpwi r0, 0
-        0x4182005C, # beq original
+        0x41820078, # beq original
         # push stack frame & save message queue registers (lr, r3-31)
         0x9421FF80, # stwu r1, -0x80(r1)
         0x7C0802A6, # mflr r0
         0x90010084, # stw r0, 0x84(r1)
         0xBC610008, # stmw r3, 8(r1)
+        # discards calls if the persisted index (0x805718C4, r28 kept for commit) is not CALL_QUEUE_EXPECTED_INDEX_ADDRESS
+        0x3F808057, # lis r28, 0x8057
+        0x809C18C4, # lwz r4, 0x18c4(r28)
+        0x80BF1908, # lwz r5, 0x1908(r31)
+        0x7C042800, # cmpw r4, r5
+        0x4082003C, # bne clear
         # initialize loop variables to CALL_QUEUE_COUNT_ADDRESS value and CALL_QUEUE_DATA_ADDRESS address
-        0x83BF1908, # lwz r29, 0x1908(r31)
-        0x3BDF190C, # addi r30, r31, 0x190c
+        0x83BF1904, # lwz r29, 0x1904(r31)
+        0x3BDF1910, # addi r30, r31, 0x1910
         # loop: iterate calls and call function(r3, r4, r5, r6)
         0x819E0000, # lwz r12, 0(r30)
         0x7D8903A6, # mtctr r12
@@ -49,9 +60,12 @@ CALL_QUEUE_HOOK = {
         0x3BDE0014, # addi r30, r30, 0x14
         0x37BDFFFF, # subic. r29, r29, 1
         0x4082FFDC, # bne loop
-        # clear CALL_QUEUE_COUNT_ADDRESS
+        # commit: set the persisted index (0x805718C4) to CALL_QUEUE_COMMIT_INDEX_ADDRESS
+        0x809F190C, # lwz r4, 0x190c(r31)
+        0x909C18C4, # stw r4, 0x18c4(r28)
+        # clear: clear CALL_QUEUE_COUNT_ADDRESS
         0x38000000, # li r0, 0
-        0x901F1908, # stw r0, 0x1908(r31)
+        0x901F1904, # stw r0, 0x1904(r31)
         # restore message queue registers (lr, r3-31) & pop stack frame
         0xB8610008, # lmw r3, 8(r1)
         0x80010084, # lwz r0, 0x84(r1)
@@ -59,7 +73,7 @@ CALL_QUEUE_HOOK = {
         0x38210080, # addi r1, r1, 0x80
         # original: run the instruction replaced by the hook, then continue the message queue function after it
         0x3FE08053, # lis r31, -0x7fad
-        0x4818FF44, # b 0x80191fb0
+        0x4818FF28, # b 0x80191fb0
     ],
 }
 

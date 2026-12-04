@@ -19,6 +19,7 @@ for name, art in ARTS.items():
 for name in [f"{size} {type} Bonus" for size in ["Small", "Medium", "Large"] for type in ["AP", "SP"]]:
     ITEMS[name] = Data(ItemClassification.filler, quantity=3)
 NAME_TO_ID = {name: index + 1 for index, name in enumerate(ITEMS.keys())}
+ID_TO_NAME = {id: name for name, id in NAME_TO_ID.items()}
 
 class Item(ArchipelagoItem):
     game = "Xenoblade Chronicles"

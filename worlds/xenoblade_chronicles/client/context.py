@@ -52,7 +52,7 @@ class XenobladeChroniclesContext(CommonContext):
         locked_arts = set()
         if self.slot is not None:
             items_received = {item.item for item in self.items_received}
-            locked_arts |= {name for name, art in ARTS.items() if not art["starter"] and ITEM_NAME_TO_ID[name] not in items_received}
+            locked_arts |= {name for name in ARTS if ITEM_NAME_TO_ID[name] not in items_received}
         return locked_arts
 
     async def shutdown(self):

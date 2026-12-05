@@ -1,6 +1,6 @@
 from BaseClasses import Item as ArchipelagoItem, ItemClassification
 from dataclasses import dataclass
-from .data import AREAS, ARTS
+from .data import AREAS, ARTS, CHARACTER_ARTS
 
 @dataclass
 class Data:
@@ -10,9 +10,7 @@ class Data:
 ITEMS = {}
 ITEMS["Area"] = Data(ItemClassification.progression, quantity=len(AREAS))
 for name, art in ARTS.items():
-    if art["starter"]:
-        pass
-    elif "Monado" in name or art["inflicts"] is not None:
+    if "Monado" in name or art["type"] in ["Break", "Topple", "Daze"]:
         ITEMS[name] = Data(ItemClassification.progression)
     else:
         ITEMS[name] = Data(ItemClassification.useful)
@@ -25,9 +23,20 @@ class Item(ArchipelagoItem):
     game = "Xenoblade Chronicles"
 
 def create(world):
+    precollected = {}
+    precollected["Area"] = 1 # Colony 9
+    precollected["Monado Enchant"] = 1 # Art Menus require 1 art; Enchant helps early-game quality of life
+    for arts in CHARACTER_ARTS.values():
+        starting = [name for name in arts if ITEMS[name].classification != ItemClassification.progression]
+        for name in world.random.sample(starting, 2): # 2 non-progression arts (thus non-Monado)
+            precollected[name] = 1
+    for name, quantity in precollected.items():
+        for _ in range(quantity):
+            world.multiworld.push_precollected(world.create_item(name))
+
     itempool = []
-    for name in NAME_TO_ID.keys():
-        itempool += [world.create_item(name) for _ in range(ITEMS[name].quantity)]
+    for name, item in ITEMS.items():
+        itempool += [world.create_item(name) for _ in range(item.quantity - precollected.get(name, 0))]
     itempool += [world.create_item("Small AP Bonus") for _ in range(len(world.multiworld.get_unfilled_locations(world.player)) - len(itempool))]
     world.multiworld.itempool += itempool
 

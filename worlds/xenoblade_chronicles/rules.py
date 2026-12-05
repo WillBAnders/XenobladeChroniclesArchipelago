@@ -2,8 +2,6 @@ from rule_builder.rules import CanReachLocation, Has, True_
 from .data import AREAS, BOSSES, UNIQUES
 
 def set(world):
-    world.multiworld.push_precollected(world.create_item("Area")) # Colony 9
-
     for aindex, area in enumerate(AREAS.values()):
         for rindex, name in enumerate(area["regions"]):
             rule = True_()

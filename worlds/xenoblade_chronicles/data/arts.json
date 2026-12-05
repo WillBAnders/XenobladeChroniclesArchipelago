@@ -1,1450 +1,698 @@
-[
-  {
+{
+  "Monado Buster": {
     "id": 3,
     "character": "Shulk",
-    "name": "Monado Buster",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2912,
-      3008
-    ]
+    "type": "Physical",
+    "manuals": [2912, 3008]
   },
-  {
+  "Monado Enchant": {
     "id": 4,
     "character": "Shulk",
-    "name": "Monado Enchant",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2913,
-      3009
-    ]
+    "type": "Aura",
+    "manuals": [2913, 3009]
   },
-  {
+  "Monado Shield": {
     "id": 5,
     "character": "Shulk",
-    "name": "Monado Shield",
-    "learn_level": null,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2914,
-      3010
-    ]
+    "type": "Aura",
+    "manuals": [2914, 3010]
   },
-  {
+  "Monado Speed": {
     "id": 6,
     "character": "Shulk",
-    "name": "Monado Speed",
-    "learn_level": null,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2915,
-      3011
-    ]
+    "type": "Aura",
+    "manuals": [2915, 3011]
   },
-  {
+  "Monado Purge": {
     "id": 7,
     "character": "Shulk",
-    "name": "Monado Purge",
-    "learn_level": null,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2916,
-      3012
-    ]
+    "type": "Ether",
+    "manuals": [2916, 3012]
   },
-  {
+  "Monado Eater": {
     "id": 8,
     "character": "Shulk",
-    "name": "Monado Eater",
-    "learn_level": null,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2917,
-      3013
-    ]
+    "type": "Ether",
+    "manuals": [2917, 3013]
   },
-  {
+  "Monado Armour": {
     "id": 9,
     "character": "Shulk",
-    "name": "Monado Armour",
-    "learn_level": null,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2918,
-      3014
-    ]
+    "type": "Aura",
+    "manuals": [2918, 3014]
   },
-  {
+  "Monado Cyclone": {
     "id": 10,
     "character": "Shulk",
-    "name": "Monado Cyclone",
-    "learn_level": null,
-    "starter": false,
-    "inflicts": "Topple",
-    "manuals": [
-      2919,
-      3015
-    ]
+    "type": "Topple",
+    "manuals": [2919, 3015]
   },
-  {
+  "Slit Edge": {
     "id": 11,
     "character": "Shulk",
-    "name": "Slit Edge",
-    "learn_level": 3,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2920,
-      3016,
-      4102
-    ]
+    "type": "Physical",
+    "manuals": [2920, 3016]
   },
-  {
+  "Back Slash": {
     "id": 12,
     "character": "Shulk",
-    "name": "Back Slash",
-    "learn_level": 0,
-    "starter": true,
-    "inflicts": null,
-    "manuals": [
-      2921,
-      3017,
-      4103
-    ]
+    "type": "Physical",
+    "manuals": [2921, 3017]
   },
-  {
+  "Light Heal": {
     "id": 13,
     "character": "Shulk",
-    "name": "Light Heal",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2922,
-      3018,
-      4104
-    ]
+    "type": "Utility",
+    "manuals": [2922, 3018]
   },
-  {
+  "Shaker Edge": {
     "id": 14,
     "character": "Shulk",
-    "name": "Shaker Edge",
-    "learn_level": 23,
-    "starter": false,
-    "inflicts": "Daze",
-    "manuals": [
-      2923,
-      3019,
-      4105
-    ]
+    "type": "Daze",
+    "manuals": [2923, 3019]
   },
-  {
+  "Air Slash": {
     "id": 15,
     "character": "Shulk",
-    "name": "Air Slash",
-    "learn_level": 14,
-    "starter": false,
-    "inflicts": "Break",
-    "manuals": [
-      2924,
-      3020,
-      4106
-    ]
+    "type": "Break",
+    "manuals": [2924, 3020]
   },
-  {
+  "Shadow Eye": {
     "id": 16,
     "character": "Shulk",
-    "name": "Shadow Eye",
-    "learn_level": 10,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2925,
-      3021,
-      4107
-    ]
+    "type": "Utility",
+    "manuals": [2925, 3021]
   },
-  {
+  "Battle Soul": {
     "id": 17,
     "character": "Shulk",
-    "name": "Battle Soul",
-    "learn_level": 32,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2926,
-      3022,
-      4108
-    ]
+    "type": "Utility",
+    "manuals": [2926, 3022]
   },
-  {
+  "Stream Edge": {
     "id": 18,
     "character": "Shulk",
-    "name": "Stream Edge",
-    "learn_level": 5,
-    "starter": false,
-    "inflicts": "Break",
-    "manuals": [
-      2927,
-      3023,
-      4109
-    ]
+    "type": "Break",
+    "manuals": [2927, 3023]
   },
-  {
+  "Hammer Beat": {
     "id": 20,
     "character": "Reyn",
-    "name": "Hammer Beat",
-    "learn_level": 0,
-    "starter": true,
-    "inflicts": null,
-    "manuals": [
-      2928,
-      3024,
-      4110
-    ]
+    "type": "Physical",
+    "manuals": [2928, 3024]
   },
-  {
+  "Wild Down": {
     "id": 21,
     "character": "Reyn",
-    "name": "Wild Down",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": "Topple",
-    "manuals": [
-      2929,
-      3025,
-      4111
-    ]
+    "type": "Topple",
+    "manuals": [2929, 3025]
   },
-  {
+  "Guard Shift (Reyn)": {
     "id": 22,
     "character": "Reyn",
-    "name": "Guard Shift (Reyn)",
-    "learn_level": 9,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2930,
-      3026,
-      4112
-    ]
+    "type": "Utility",
+    "manuals": [2930, 3026]
   },
-  {
+  "War Swing": {
     "id": 23,
     "character": "Reyn",
-    "name": "War Swing",
-    "learn_level": 7,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2931,
-      3027,
-      4113
-    ]
+    "type": "Physical",
+    "manuals": [2931, 3027]
   },
-  {
+  "Sword Drive": {
     "id": 24,
     "character": "Reyn",
-    "name": "Sword Drive",
-    "learn_level": 16,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2932,
-      3028,
-      4114
-    ]
+    "type": "Physical",
+    "manuals": [2932, 3028]
   },
-  {
+  "Berserker": {
     "id": 25,
     "character": "Reyn",
-    "name": "Berserker",
-    "learn_level": 19,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2933,
-      3029,
-      4115
-    ]
+    "type": "Aura",
+    "manuals": [2933, 3029]
   },
-  {
+  "Shield Bash": {
     "id": 26,
     "character": "Reyn",
-    "name": "Shield Bash",
-    "learn_level": 27,
-    "starter": false,
-    "inflicts": "Daze",
-    "manuals": [
-      2934,
-      3030,
-      4116
-    ]
+    "type": "Daze",
+    "manuals": [2934, 3030]
   },
-  {
+  "Engage": {
     "id": 27,
     "character": "Reyn",
-    "name": "Engage",
-    "learn_level": 11,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2935,
-      3031,
-      4117
-    ]
+    "type": "Aura",
+    "manuals": [2935, 3031]
   },
-  {
+  "Last Stand": {
     "id": 28,
     "character": "Reyn",
-    "name": "Last Stand",
-    "learn_level": 23,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2936,
-      3032,
-      4118
-    ]
+    "type": "Aura",
+    "manuals": [2936, 3032]
   },
-  {
+  "Rage": {
     "id": 29,
     "character": "Reyn",
-    "name": "Rage",
-    "learn_level": 3,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2937,
-      3033,
-      4119
-    ]
+    "type": "Aura",
+    "manuals": [2937, 3033]
   },
-  {
+  "Magnum Charge": {
     "id": 30,
     "character": "Reyn",
-    "name": "Magnum Charge",
-    "learn_level": 35,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2938,
-      3034,
-      4120
-    ]
+    "type": "Utility",
+    "manuals": [2938, 3034]
   },
-  {
+  "Bone Upper": {
     "id": 31,
     "character": "Reyn",
-    "name": "Bone Upper",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2939,
-      3035,
-      4121
-    ]
+    "type": "Physical",
+    "manuals": [2939, 3035]
   },
-  {
+  "Dive Sobat": {
     "id": 32,
     "character": "Reyn",
-    "name": "Dive Sobat",
-    "learn_level": 31,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2940,
-      3036,
-      4122
-    ]
+    "type": "Physical",
+    "manuals": [2940, 3036]
   },
-  {
+  "Aura Burst": {
     "id": 33,
     "character": "Reyn",
-    "name": "Aura Burst",
-    "learn_level": 5,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2941,
-      3037,
-      4123
-    ]
+    "type": "Ether",
+    "manuals": [2941, 3037]
   },
-  {
+  "Anchor Chain": {
     "id": 34,
     "character": "Reyn",
-    "name": "Anchor Chain",
-    "learn_level": 39,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2942,
-      3038,
-      4124
-    ]
+    "type": "Aura",
+    "manuals": [2942, 3038]
   },
-  {
+  "Lariat": {
     "id": 35,
     "character": "Reyn",
-    "name": "Lariat",
-    "learn_level": 43,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2943,
-      3039,
-      4125
-    ]
+    "type": "Physical",
+    "manuals": [2943, 3039]
   },
-  {
+  "Power Smash": {
+    "id": 37,
+    "character": "Fiora (Homs)",
+    "type": "Physical",
+    "manuals": []
+  },
+  "Screw Edge": {
+    "id": 38,
+    "character": "Fiora (Homs)",
+    "type": "Break",
+    "manuals": []
+  },
+  "Hidden Thorn": {
+    "id": 39,
+    "character": "Fiora (Homs)",
+    "type": "Daze",
+    "manuals": []
+  },
+  "Lacerate": {
+    "id": 40,
+    "character": "Fiora (Homs)",
+    "type": "Physical",
+    "manuals": []
+  },
+  "Gale Slash": {
     "id": 45,
     "character": "Dunban",
-    "name": "Gale Slash",
-    "learn_level": 0,
-    "starter": true,
-    "inflicts": null,
-    "manuals": [
-      2944,
-      3040,
-      4126
-    ]
+    "type": "Physical",
+    "manuals": [2944, 3040]
   },
-  {
+  "Electric Gutbuster": {
     "id": 46,
     "character": "Dunban",
-    "name": "Electric Gutbuster",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2945,
-      3041,
-      4127
-    ]
+    "type": "Break",
+    "manuals": [2945, 3041]
   },
-  {
+  "Peerless": {
     "id": 47,
     "character": "Dunban",
-    "name": "Peerless",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2946,
-      3042,
-      4128
-    ]
+    "type": "Aura",
+    "manuals": [2946, 3042]
   },
-  {
+  "Worldly Slash": {
     "id": 48,
     "character": "Dunban",
-    "name": "Worldly Slash",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2947,
-      3043,
-      4129
-    ]
+    "type": "Physical",
+    "manuals": [2947, 3043]
   },
-  {
+  "Battle Eye": {
     "id": 49,
     "character": "Dunban",
-    "name": "Battle Eye",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2948,
-      3044,
-      4130
-    ]
+    "type": "Aura",
+    "manuals": [2948, 3044]
   },
-  {
+  "Steel Strike": {
     "id": 50,
     "character": "Dunban",
-    "name": "Steel Strike",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": "Topple",
-    "manuals": [
-      2949,
-      3045,
-      4131
-    ]
+    "type": "Topple",
+    "manuals": [2949, 3045]
   },
-  {
+  "Serene Heart": {
     "id": 51,
     "character": "Dunban",
-    "name": "Serene Heart",
-    "learn_level": 28,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2950,
-      3046,
-      4132
-    ]
+    "type": "Aura",
+    "manuals": [2950, 3046]
   },
-  {
+  "Final Flicker": {
     "id": 52,
     "character": "Dunban",
-    "name": "Final Flicker",
-    "learn_level": 52,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2951,
-      3047,
-      4133
-    ]
+    "type": "Utility",
+    "manuals": [2951, 3047]
   },
-  {
+  "Jaws of Death": {
     "id": 53,
     "character": "Dunban",
-    "name": "Jaws of Death",
-    "learn_level": 48,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2952,
-      3048,
-      4134
-    ]
+    "type": "Aura",
+    "manuals": [2952, 3048]
   },
-  {
+  "Tempest Kick": {
     "id": 54,
     "character": "Dunban",
-    "name": "Tempest Kick",
-    "learn_level": 32,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2953,
-      3049,
-      4135
-    ]
+    "type": "Ether",
+    "manuals": [2953, 3049]
   },
-  {
+  "Heat Haze": {
     "id": 55,
     "character": "Dunban",
-    "name": "Heat Haze",
-    "learn_level": 36,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2954,
-      3050,
-      4136
-    ]
+    "type": "Aura",
+    "manuals": [2954, 3050]
   },
-  {
+  "Spirit Breath": {
     "id": 56,
     "character": "Dunban",
-    "name": "Spirit Breath",
-    "learn_level": 22,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2955,
-      3051,
-      4137
-    ]
+    "type": "Aura",
+    "manuals": [2955, 3051]
   },
-  {
+  "Soaring Tempest": {
     "id": 57,
     "character": "Dunban",
-    "name": "Soaring Tempest",
-    "learn_level": 44,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2956,
-      3052,
-      4138
-    ]
+    "type": "Physical",
+    "manuals": [2956, 3052]
   },
-  {
+  "Thunder": {
     "id": 58,
     "character": "Dunban",
-    "name": "Thunder",
-    "learn_level": 40,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2957,
-      3053,
-      4139
-    ]
+    "type": "Daze",
+    "manuals": [2957, 3053]
   },
-  {
+  "Demon Slayer": {
     "id": 59,
     "character": "Dunban",
-    "name": "Demon Slayer",
-    "learn_level": 56,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2958,
-      3054,
-      4140
-    ]
+    "type": "Topple",
+    "manuals": [2958, 3054]
   },
-  {
+  "Blinding Blossom": {
     "id": 60,
     "character": "Dunban",
-    "name": "Blinding Blossom",
-    "learn_level": 24,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2959,
-      3055,
-      4141
-    ]
+    "type": "Utility",
+    "manuals": [2959, 3055]
   },
-  {
+  "Heal Bullet": {
     "id": 63,
     "character": "Sharla",
-    "name": "Heal Bullet",
-    "learn_level": 0,
-    "starter": true,
-    "inflicts": null,
-    "manuals": [
-      2960,
-      3056,
-      4142
-    ]
+    "type": "Utility",
+    "manuals": [2960, 3056]
   },
-  {
+  "Thunder Bullet": {
     "id": 64,
     "character": "Sharla",
-    "name": "Thunder Bullet",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2961,
-      3057,
-      4143
-    ]
+    "type": "Ether",
+    "manuals": [2961, 3057]
   },
-  {
+  "Shield Bullet": {
     "id": 65,
     "character": "Sharla",
-    "name": "Shield Bullet",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2962,
-      3058,
-      4144
-    ]
+    "type": "Utility",
+    "manuals": [2962, 3058]
   },
-  {
+  "Cure Bullet": {
     "id": 66,
     "character": "Sharla",
-    "name": "Cure Bullet",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2963,
-      3059,
-      4145
-    ]
+    "type": "Utility",
+    "manuals": [2963, 3059]
   },
-  {
+  "Drive Boost": {
     "id": 67,
     "character": "Sharla",
-    "name": "Drive Boost",
-    "learn_level": 50,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2964,
-      3060,
-      4146
-    ]
+    "type": "Aura",
+    "manuals": [2964, 3060]
   },
-  {
+  "Heal Blast": {
     "id": 68,
     "character": "Sharla",
-    "name": "Heal Blast",
-    "learn_level": 14,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2965,
-      3061,
-      4147
-    ]
+    "type": "Utility",
+    "manuals": [2965, 3061]
   },
-  {
+  "Heal Round": {
     "id": 69,
     "character": "Sharla",
-    "name": "Heal Round",
-    "learn_level": 18,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2966,
-      3062,
-      4148
-    ]
+    "type": "Utility",
+    "manuals": [2966, 3062]
   },
-  {
+  "Head Shot": {
     "id": 70,
     "character": "Sharla",
-    "name": "Head Shot",
-    "learn_level": 42,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2967,
-      3063,
-      4149
-    ]
+    "type": "Physical",
+    "manuals": [2967, 3063]
   },
-  {
+  "Metal Blast": {
     "id": 71,
     "character": "Sharla",
-    "name": "Metal Blast",
-    "learn_level": 16,
-    "starter": false,
-    "inflicts": "Break",
-    "manuals": [
-      2968,
-      3064,
-      4150
-    ]
+    "type": "Break",
+    "manuals": [2968, 3064]
   },
-  {
+  "Aura Bullet": {
     "id": 72,
     "character": "Sharla",
-    "name": "Aura Bullet",
-    "learn_level": 34,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2969,
-      3065,
-      4151
-    ]
+    "type": "Utility",
+    "manuals": [2969, 3065]
   },
-  {
+  "Heat Bullet": {
     "id": 73,
     "character": "Sharla",
-    "name": "Heat Bullet",
-    "learn_level": 22,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2970,
-      3066,
-      4152
-    ]
+    "type": "Utility",
+    "manuals": [2970, 3066]
   },
-  {
+  "Head Shaker": {
     "id": 74,
     "character": "Sharla",
-    "name": "Head Shaker",
-    "learn_level": 30,
-    "starter": false,
-    "inflicts": "Daze",
-    "manuals": [
-      2971,
-      3067,
-      4153
-    ]
+    "type": "Daze",
+    "manuals": [2971, 3067]
   },
-  {
+  "Covert Stance": {
     "id": 75,
     "character": "Sharla",
-    "name": "Covert Stance",
-    "learn_level": 26,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2972,
-      3068,
-      4154
-    ]
+    "type": "Aura",
+    "manuals": [2972, 3068]
   },
-  {
+  "Heal Counter": {
     "id": 76,
     "character": "Sharla",
-    "name": "Heal Counter",
-    "learn_level": 38,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2973,
-      3069,
-      4155
-    ]
+    "type": "Utility",
+    "manuals": [2973, 3069]
   },
-  {
+  "Tranquilliser": {
     "id": 77,
     "character": "Sharla",
-    "name": "Tranquilliser",
-    "learn_level": 12,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2974,
-      3070,
-      4156
-    ]
+    "type": "Ether",
+    "manuals": [2974, 3070]
   },
-  {
+  "Cure Round": {
     "id": 78,
     "character": "Sharla",
-    "name": "Cure Round",
-    "learn_level": 46,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2975,
-      3071,
-      4157
-    ]
+    "type": "Utility",
+    "manuals": [2975, 3071]
   },
-  {
+  "Happy Happy": {
     "id": 80,
     "character": "Riki",
-    "name": "Happy Happy",
-    "learn_level": 0,
-    "starter": true,
-    "inflicts": null,
-    "manuals": [
-      2976,
-      3072,
-      4158
-    ]
+    "type": "Utility",
+    "manuals": [2976, 3072]
   },
-  {
+  "Bitey Bitey": {
     "id": 81,
     "character": "Riki",
-    "name": "Bitey Bitey",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2977,
-      3073,
-      4159
-    ]
+    "type": "Physical",
+    "manuals": [2977, 3073]
   },
-  {
+  "Sneaky": {
     "id": 82,
     "character": "Riki",
-    "name": "Sneaky",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2978,
-      3074,
-      4160
-    ]
+    "type": "Physical",
+    "manuals": [2978, 3074]
   },
-  {
+  "Play Dead": {
     "id": 83,
     "character": "Riki",
-    "name": "Play Dead",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2979,
-      3075,
-      4161
-    ]
+    "type": "Aura",
+    "manuals": [2979, 3075]
   },
-  {
+  "Lurgy": {
     "id": 84,
     "character": "Riki",
-    "name": "Lurgy",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2980,
-      3076,
-      4162
-    ]
+    "type": "Ether",
+    "manuals": [2980, 3076]
   },
-  {
+  "Hero Time": {
     "id": 85,
     "character": "Riki",
-    "name": "Hero Time",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2981,
-      3077,
-      4163
-    ]
+    "type": "Aura",
+    "manuals": [2981, 3077]
   },
-  {
+  "Roly-Poly": {
     "id": 86,
     "character": "Riki",
-    "name": "Roly-Poly",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2982,
-      3078,
-      4164
-    ]
+    "type": "Topple",
+    "manuals": [2982, 3078]
   },
-  {
+  "Behave": {
     "id": 87,
     "character": "Riki",
-    "name": "Behave",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2983,
-      3079,
-      4165
-    ]
+    "type": "Ether",
+    "manuals": [2983, 3079]
   },
-  {
+  "Riki is Angry": {
     "id": 88,
     "character": "Riki",
-    "name": "Riki is Angry",
-    "learn_level": 47,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2984,
-      3080,
-      4166
-    ]
+    "type": "Aura",
+    "manuals": [2984, 3080]
   },
-  {
+  "Bedtime": {
     "id": 89,
     "character": "Riki",
-    "name": "Bedtime",
-    "learn_level": 35,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2985,
-      3081,
-      4167
-    ]
+    "type": "Ether",
+    "manuals": [2985, 3081]
   },
-  {
+  "You Can Do It": {
     "id": 90,
     "character": "Riki",
-    "name": "You Can Do It",
-    "learn_level": 27,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2986,
-      3082,
-      4168
-    ]
+    "type": "Utility",
+    "manuals": [2986, 3082]
   },
-  {
+  "Peekaboo": {
     "id": 91,
     "character": "Riki",
-    "name": "Peekaboo",
-    "learn_level": 51,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2987,
-      3083,
-      4169
-    ]
+    "type": "Physical",
+    "manuals": [2987, 3083]
   },
-  {
+  "Say Sorry": {
     "id": 92,
     "character": "Riki",
-    "name": "Say Sorry",
-    "learn_level": 55,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2988,
-      3084,
-      4170
-    ]
+    "type": "Physical",
+    "manuals": [2988, 3084]
   },
-  {
+  "Burninate": {
     "id": 93,
     "character": "Riki",
-    "name": "Burninate",
-    "learn_level": 43,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2989,
-      3085,
-      4171
-    ]
+    "type": "Ether",
+    "manuals": [2989, 3085]
   },
-  {
+  "Freezinate": {
     "id": 94,
     "character": "Riki",
-    "name": "Freezinate",
-    "learn_level": 31,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2990,
-      3086,
-      4172
-    ]
+    "type": "Ether",
+    "manuals": [2990, 3086]
   },
-  {
+  "Tantrum": {
     "id": 95,
     "character": "Riki",
-    "name": "Tantrum",
-    "learn_level": 40,
-    "starter": false,
-    "inflicts": "Break",
-    "manuals": [
-      2991,
-      3087,
-      4173
-    ]
+    "type": "Break",
+    "manuals": [2991, 3087]
   },
-  {
+  "Summon Bolt": {
     "id": 103,
     "character": "Melia",
-    "name": "Summon Bolt",
-    "learn_level": 0,
-    "starter": true,
-    "inflicts": null,
-    "manuals": [
-      2992,
-      3088,
-      4174
-    ]
+    "type": "Utility",
+    "manuals": [2992, 3088]
   },
-  {
+  "Summon Flare": {
     "id": 104,
     "character": "Melia",
-    "name": "Summon Flare",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2993,
-      3089,
-      4175
-    ]
+    "type": "Utility",
+    "manuals": [2993, 3089]
   },
-  {
+  "Summon Ice": {
     "id": 105,
     "character": "Melia",
-    "name": "Summon Ice",
-    "learn_level": 56,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2994,
-      3090,
-      4176
-    ]
+    "type": "Utility",
+    "manuals": [2994, 3090]
   },
-  {
+  "Hypnotise": {
     "id": 106,
     "character": "Melia",
-    "name": "Hypnotise",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2995,
-      3091,
-      4177
-    ]
+    "type": "Ether",
+    "manuals": [2995, 3091]
   },
-  {
+  "Spear Break": {
     "id": 107,
     "character": "Melia",
-    "name": "Spear Break",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2996,
-      3092,
-      4178
-    ]
+    "type": "Physical",
+    "manuals": [2996, 3092]
   },
-  {
+  "Shadow Stitch": {
     "id": 108,
     "character": "Melia",
-    "name": "Shadow Stitch",
-    "learn_level": 29,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2997,
-      3093,
-      4179
-    ]
+    "type": "Ether",
+    "manuals": [2997, 3093]
   },
-  {
+  "Summon Copy": {
     "id": 109,
     "character": "Melia",
-    "name": "Summon Copy",
-    "learn_level": 38,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2998,
-      3094,
-      4180
-    ]
+    "type": "Utility",
+    "manuals": [2998, 3094]
   },
-  {
+  "Reflection": {
     "id": 110,
     "character": "Melia",
-    "name": "Reflection",
-    "learn_level": 50,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2999,
-      3095,
-      4181
-    ]
+    "type": "Utility",
+    "manuals": [2999, 3095]
   },
-  {
+  "Summon Wind": {
     "id": 111,
     "character": "Melia",
-    "name": "Summon Wind",
-    "learn_level": 41,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      3000,
-      3096,
-      4182
-    ]
+    "type": "Utility",
+    "manuals": [3000, 3096]
   },
-  {
+  "Summon Earth": {
     "id": 112,
     "character": "Melia",
-    "name": "Summon Earth",
-    "learn_level": 47,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      3001,
-      3097,
-      4183
-    ]
+    "type": "Utility",
+    "manuals": [3001, 3097]
   },
-  {
+  "Summon Aqua": {
     "id": 113,
     "character": "Melia",
-    "name": "Summon Aqua",
-    "learn_level": 32,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      3002,
-      3098,
-      4184
-    ]
+    "type": "Utility",
+    "manuals": [3002, 3098]
   },
-  {
+  "Healing Gift": {
     "id": 114,
     "character": "Melia",
-    "name": "Healing Gift",
-    "learn_level": 35,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      3003,
-      3099,
-      4185
-    ]
+    "type": "Utility",
+    "manuals": [3003, 3099]
   },
-  {
+  "Starlight Kick": {
     "id": 115,
     "character": "Melia",
-    "name": "Starlight Kick",
-    "learn_level": 44,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      3004,
-      3100,
-      4186
-    ]
+    "type": "Topple",
+    "manuals": [3004, 3100]
   },
-  {
+  "Power Effect": {
     "id": 116,
     "character": "Melia",
-    "name": "Power Effect",
-    "learn_level": 53,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      3005,
-      3101,
-      4187
-    ]
+    "type": "Aura",
+    "manuals": [3005, 3101]
   },
-  {
+  "Burst End": {
     "id": 117,
     "character": "Melia",
-    "name": "Burst End",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      3006,
-      3102,
-      4188
-    ]
+    "type": "Ether",
+    "manuals": [3006, 3102]
   },
-  {
+  "Mind Blast": {
     "id": 118,
     "character": "Melia",
-    "name": "Mind Blast",
-    "learn_level": null,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      3007,
-      3103,
-      4189
-    ]
+    "type": "Ether",
+    "manuals": [3007, 3103]
   },
-  {
+  "Double Blade": {
     "id": 128,
     "character": "Fiora",
-    "name": "Double Blade",
-    "learn_level": 0,
-    "starter": true,
-    "inflicts": null,
-    "manuals": [
-      2880,
-      2896,
-      4551
-    ]
+    "type": "Physical",
+    "manuals": [2880, 2896]
   },
-  {
+  "Healing Energy": {
     "id": 129,
     "character": "Fiora",
-    "name": "Healing Energy",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2881,
-      2897,
-      4552
-    ]
+    "type": "Aura",
+    "manuals": [2881, 2897]
   },
-  {
+  "Spear Blade": {
     "id": 130,
     "character": "Fiora",
-    "name": "Spear Blade",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2882,
-      2898,
-      4553
-    ]
+    "type": "Physical",
+    "manuals": [2882, 2898]
   },
-  {
+  "Cross Impact": {
     "id": 131,
     "character": "Fiora",
-    "name": "Cross Impact",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": "Daze",
-    "manuals": [
-      2883,
-      2899,
-      4554
-    ]
+    "type": "Daze",
+    "manuals": [2883, 2899]
   },
-  {
+  "Speed Shift": {
     "id": 132,
     "character": "Fiora",
-    "name": "Speed Shift",
-    "learn_level": 61,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2884,
-      2900,
-      4555
-    ]
+    "type": "Aura",
+    "manuals": [2884, 2900]
   },
-  {
+  "Zero Gravity": {
     "id": 133,
     "character": "Fiora",
-    "name": "Zero Gravity",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2885,
-      2901,
-      4556
-    ]
+    "type": "Ether",
+    "manuals": [2885, 2901]
   },
-  {
+  "Lock-On": {
     "id": 134,
     "character": "Fiora",
-    "name": "Lock-On",
-    "learn_level": 46,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2886,
-      2902,
-      4557
-    ]
+    "type": "Aura",
+    "manuals": [2886, 2902]
   },
-  {
+  "Ether Drain": {
     "id": 135,
     "character": "Fiora",
-    "name": "Ether Drain",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2887,
-      2903,
-      4558
-    ]
+    "type": "Ether",
+    "manuals": [2887, 2903]
   },
-  {
+  "Double Wind": {
     "id": 136,
     "character": "Fiora",
-    "name": "Double Wind",
-    "learn_level": 42,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2888,
-      2904,
-      4559
-    ]
+    "type": "Physical",
+    "manuals": [2888, 2904]
   },
-  {
+  "Mag Storm": {
     "id": 137,
     "character": "Fiora",
-    "name": "Mag Storm",
-    "learn_level": 49,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2889,
-      2905,
-      4560
-    ]
+    "type": "Daze",
+    "manuals": [2889, 2905]
   },
-  {
+  "Shutdown": {
     "id": 138,
     "character": "Fiora",
-    "name": "Shutdown",
-    "learn_level": 52,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2890,
-      2906,
-      4561
-    ]
+    "type": "Physical",
+    "manuals": [2890, 2906]
   },
-  {
+  "Air Fang": {
     "id": 139,
     "character": "Fiora",
-    "name": "Air Fang",
-    "learn_level": 0,
-    "starter": false,
-    "inflicts": "Break",
-    "manuals": [
-      2891,
-      2907,
-      4562
-    ]
+    "type": "Break",
+    "manuals": [2891, 2907]
   },
-  {
+  "Power Drain": {
     "id": 140,
     "character": "Fiora",
-    "name": "Power Drain",
-    "learn_level": 58,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2892,
-      2908,
-      4563
-    ]
+    "type": "Ether",
+    "manuals": [2892, 2908]
   },
-  {
+  "Guard Shift (Fiora)": {
     "id": 141,
     "character": "Fiora",
-    "name": "Guard Shift (Fiora)",
-    "learn_level": 55,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2893,
-      2909,
-      4564
-    ]
+    "type": "Aura",
+    "manuals": [2893, 2909]
   },
-  {
+  "Second Gear": {
     "id": 142,
     "character": "Fiora",
-    "name": "Second Gear",
-    "learn_level": 43,
-    "starter": false,
-    "inflicts": null,
-    "manuals": [
-      2894,
-      2910,
-      4565
-    ]
+    "type": "Utility",
+    "manuals": [2894, 2910]
   },
-  {
+  "Final Cross": {
     "id": 143,
     "character": "Fiora",
-    "name": "Final Cross",
-    "learn_level": null,
-    "starter": false,
-    "inflicts": "Topple",
-    "manuals": [
-      2895,
-      2911,
-      4566
-    ]
+    "type": "Topple",
+    "manuals": [2895, 2911]
   }
-]
+}

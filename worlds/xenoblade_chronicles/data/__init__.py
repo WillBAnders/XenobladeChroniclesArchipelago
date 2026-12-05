@@ -6,7 +6,11 @@ def load(name):
         return json.load(f)
 
 AREAS = load("areas.json")
-ARTS = {art["name"]: art for art in load("arts.json")}
+ARTS = load("arts.json")
 BOSSES = load("bosses.json")
 LANDMARKS = load("landmarks.json")
 UNIQUES = load("uniques.json")
+
+CHARACTER_ARTS = {}
+for name, art in ARTS.items():
+    CHARACTER_ARTS.setdefault(art["character"], {})[name] = art

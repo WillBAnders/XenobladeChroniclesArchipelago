@@ -1,8 +1,10 @@
+from typing import ClassVar
 from worlds.AutoWorld import World
-from . import items, locations, regions, rules
+from . import items, locations, regions, rules, settings
 
 class XenobladeChroniclesWorld(World):
     game = "Xenoblade Chronicles"
+    settings: ClassVar[settings.XenobladeChroniclesSettings]
     origin_region_name = "Menu"
     location_name_to_id = locations.NAME_TO_ID
     item_name_to_id = items.NAME_TO_ID

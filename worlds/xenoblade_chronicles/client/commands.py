@@ -1,7 +1,10 @@
 from CommonClient import ClientCommandProcessor
+from MultiServer import mark_raw
 from pathlib import Path
+import settings
 from . import patch
 from ..data import AREAS, LANDMARKS, UNIQUES
+from ..world import XenobladeChroniclesWorld
 
 class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
     ctx: "XenobladeChroniclesContext"
@@ -10,16 +13,19 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
         """Xenoblade Chronicles base command."""
         self.output("TODO")
 
-    def _cmd_xc_patch(self, dolphin_user_directory: str) -> bool:
-        """Install the patch (see https://wiki.dolphin-emu.org/index.php?title=Controlling_the_Global_User_Directory)."""
-        dolphin_user_path = Path(dolphin_user_directory)
-        if not dolphin_user_path.exists():
-            self.output(f"Provided directory does not exist: {dolphin_user_path}.")
+    @mark_raw
+    def _cmd_xc_patch(self, riivolution_path: str = "") -> bool:
+        """Install the patch to Dolphin's Riivolution folder (right-click ROM -> Start with Riivolution Patches -> Open Riivolution XML)."""
+        riivolution_path = Path(riivolution_path.strip("\"") if riivolution_path else XenobladeChroniclesWorld.settings.riivolution_path)
+        if not riivolution_path.is_dir():
+            self.output(f"Provided path does not exist: {riivolution_path}.")
             self.output(f" 1. In Dolphin, right-click the ROM and select `Start with Riivolution Patches...`.")
             self.output(f" 2. Select `Open Riivolution XML...` to view Dolphin's Riivolution folder.")
-            self.output(f" 3. The directory is the path before `/Load/Riivolution` (likely containing `dolphin`).")
+            self.output(f" 3. Copy the folder path and use in /xc_patch.")
             return False
-        patch.install(dolphin_user_path)
+        patch.install(riivolution_path)
+        XenobladeChroniclesWorld.settings.riivolution_path = str(riivolution_path)
+        settings.get_settings().save() # settings only autosaves on exit
         self.output(f"Patch installed, restart the game and ensure Riivolution Patches are running:")
         self.output(f" 1. In Dolphin, right-click the ROM and select `Start with Riivolution Patches...`.")
         self.output(f" 2. Verify that the `Xenoblade Chronicles Archipelago.xml` patch is listed and Enabled.")

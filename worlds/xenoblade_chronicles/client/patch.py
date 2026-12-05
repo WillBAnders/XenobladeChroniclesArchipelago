@@ -80,7 +80,7 @@ CALL_QUEUE_HOOK = {
 HOOKS = [CALL_QUEUE_HOOK]
 HOOKS_HASH = zlib.crc32(json.dumps(HOOKS).encode())
 
-def install(dolphin_user_path: Path):
+def install(riivolution_path: Path):
     # This installs a Riivolution Patch (builtin Dolphin support): See https://riivolution.github.io/wiki/Patch_Format
     patches = [(HOOKS_HASH_ADDRESS, f"{HOOKS_HASH:08X}", 0x0)]
     for hook in HOOKS:
@@ -103,7 +103,7 @@ def install(dolphin_user_path: Path):
         </patch>
     </wiidisc>
     """
-    path = dolphin_user_path / "Load" / "Riivolution" / "riivolution" / f"{NAME}.xml"
+    path = riivolution_path / "riivolution" / f"{NAME}.xml"
     path.parent.mkdir(exist_ok=True)
     path.write_text(patch, encoding="utf-8")
 

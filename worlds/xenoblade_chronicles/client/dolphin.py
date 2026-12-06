@@ -56,8 +56,8 @@ class Dolphin:
     def tick_map_locks(self):
         locked_areas = self.ctx.locked_areas()
         for zone_address in linked_list(MAP_ZONES_ADDRESS):
-            target_area = None
             zone_type = dme.read_word(zone_address + MAP_ZONE_TYPE_OFFSET)
+            target_area = None
             if zone_type == MAP_ZONE_TYPES["exit"] or zone_type == MAP_ZONE_TYPES["warp"]:
                 # Note: Bionis' Interior map has two Areas; exits lock the first and NPCs lock the second.
                 exit_area = MAPCODE_TO_AREA.get(dme.read_bytes(zone_address + MAP_EXIT_MAPCODE_OFFSET, 4).decode())
@@ -67,16 +67,16 @@ class Dolphin:
                 target_area = MAP_LOCKS.get(("script", MAP_TO_AREA.get(self.state["current_map"]), int(x), int(z)))
             if target_area is not None:
                 flags = dme.read_word(zone_address + MAP_ZONE_FLAGS_OFFSET)
-                flags = flags | MAP_ZONE_FLAG_DISABLED if target_area in locked_areas else flags & ~MAP_ZONE_FLAG_DISABLED
-                dme.write_word(zone_address + MAP_ZONE_FLAGS_OFFSET, flags)
+                if bool(flags & MAP_ZONE_FLAG_DISABLED) != (target_area in locked_areas):
+                    dme.write_word(zone_address + MAP_ZONE_FLAGS_OFFSET, flags ^ MAP_ZONE_FLAG_DISABLED)
         if any(type == "npc" and area == MAP_TO_AREA.get(self.state["current_map"]) for type, area, *_ in MAP_LOCKS):
             for npc_address in linked_list(MAP_NPCS_ADDRESS):
                 npc_id, = struct.unpack(">H", dme.read_bytes(npc_address + MAP_NPC_ID_OFFSET, 2))
                 target_area = MAP_LOCKS.get(("npc", MAP_TO_AREA.get(self.state["current_map"]), npc_id))
                 if target_area is not None:
                     flags = dme.read_word(npc_address + MAP_NPC_FLAGS_OFFSET)
-                    flags = flags | MAP_NPC_FLAG_HIDDEN if target_area in locked_areas else flags & ~MAP_NPC_FLAG_HIDDEN
-                    dme.write_word(npc_address + MAP_NPC_FLAGS_OFFSET, flags)
+                    if bool(flags & MAP_NPC_FLAG_HIDDEN) != (target_area in locked_areas):
+                        dme.write_word(npc_address + MAP_NPC_FLAGS_OFFSET, flags ^ MAP_NPC_FLAG_HIDDEN)
 
     def tick_art_locks(self):
         if not self.ctx.slot:

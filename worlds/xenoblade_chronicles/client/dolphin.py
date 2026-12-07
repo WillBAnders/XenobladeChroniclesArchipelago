@@ -44,6 +44,7 @@ class Dolphin:
 
     async def tick(self):
         self.state["current_map"] = dme.read_word(CURRENT_MAP_ADDRESS)
+        self.state["current_area"] = MAP_TO_AREA.get(self.state["current_map"], "(Untracked)")
         self.state["scenario_flag"] = int.from_bytes(dme.read_bytes(SCENARIO_FLAG_ADDRESS, 2), "big")
         self.state["landmarks"] = bitflags(LANDMARK_FLAGS_ID, LANDMARK_FLAGS_COUNT)
         self.state["uniques"] = bitflags(UNIQUE_FLAGS_ID, UNIQUE_FLAGS_COUNT)
@@ -54,31 +55,51 @@ class Dolphin:
         await self.ctx.check()
 
     def tick_map_locks(self):
-        locked_areas = self.ctx.locked_areas()
+        map_locks = self.ctx.locked_areas()
+        match self.state["current_area"]:
+            case "Colony 9":
+                locked_arts = self.ctx.locked_arts()
+                if "Stream Edge" in locked_arts and "Air Slash" in locked_arts or "Wild Down" in locked_arts:
+                    map_locks.add("Ancient Machines") # anti-softlock
+            case "Makna Forest":
+                if "Monado Purge" in self.ctx.locked_arts():
+                    map_locks.add("Puera Telethia") # anti-softlock
         for zone_address in linked_list(MAP_ZONES_ADDRESS):
             zone_type = MAP_ZONE_TYPES.get(dme.read_word(zone_address + MAP_ZONE_TYPE_OFFSET))
-            self.tick_map_object_lock(locked_areas, zone_address, zone_type)
-        if any(type == "npc" and area == MAP_TO_AREA.get(self.state["current_map"]) for type, area, *_ in MAP_OBJECT_LOCKS):
+            self.tick_map_object_lock(map_locks, zone_address, zone_type)
+        if any(type == "npc" and area == self.state["current_area"] for type, area, *_ in MAP_LOCKS):
             for npc_address in linked_list(MAP_NPCS_ADDRESS):
-                self.tick_map_object_lock(locked_areas, npc_address, "npc")
+                self.tick_map_object_lock(map_locks, npc_address, "npc")
+        if any(type == "barrier" and area == self.state["current_area"] for type, area, *_ in MAP_LOCKS):
+            gimmicks_array = dme.read_word(MAP_GIMMICKS_ADDRESS)
+            gimmicks_count = dme.read_word(gimmicks_array + MAP_GIMMICKS_COUNT_OFFSET)
+            gimmicks = struct.unpack(f">{gimmicks_count}I", dme.read_bytes(gimmicks_array, 4 * gimmicks_count))
+            for gimmick_address in gimmicks:
+                if dme.read_word(gimmick_address) == MAP_BARRIER_VTABLE:
+                    x, _, z = struct.unpack(">3f", dme.read_bytes(gimmick_address + MAP_BARRIER_POSITION_OFFSET, 12))
+                    lock = MAP_LOCKS.get(("barrier", self.state["current_area"], int(x), int(z)))
+                    if lock in map_locks: # lock only, automatically unlocks after scenario_max
+                        scenario_min, = struct.unpack(">H", dme.read_bytes(gimmick_address + MAP_BARRIER_SCENARIO_RANGE_OFFSET, 2))
+                        if scenario_min != 1:
+                            dme.write_bytes(gimmick_address + MAP_BARRIER_SCENARIO_RANGE_OFFSET, struct.pack(">H", 1))
 
-    def tick_map_object_lock(self, locked_areas, map_object, type):
-        target_area = None
+    def tick_map_object_lock(self, map_locks, map_object, type):
+        lock = None
         match type:
             case "exit" | "warp": # key=(exit_area)
                 # Note: Bionis' Interior map has two Areas; exits lock the first and NPCs lock the second.
                 exit_area = MAPCODE_TO_AREA.get(dme.read_bytes(map_object + MAP_EXIT_MAPCODE_OFFSET, 4).decode())
-                target_area = MAP_OBJECT_LOCKS.get(("exit", MAP_TO_AREA.get(self.state["current_map"]), exit_area), exit_area)
+                lock = MAP_LOCKS.get(("exit", self.state["current_area"], exit_area), exit_area)
             case "interact" | "script":  # key=(position_x, position_z)
                 x, _, z = struct.unpack(">3f", dme.read_bytes(map_object + MAP_OBJECT_POSITION_OFFSET, 12))
-                target_area = MAP_OBJECT_LOCKS.get((type, MAP_TO_AREA.get(self.state["current_map"]), int(x), int(z)))
+                lock = MAP_LOCKS.get((type, self.state["current_area"], int(x), int(z)))
             case "npc": # key=(bdat_id)
                 bdat_id, = struct.unpack(">H", dme.read_bytes(map_object + MAP_OBJECT_BDAT_ID_OFFSET, 2))
-                target_area = MAP_OBJECT_LOCKS.get((type, MAP_TO_AREA.get(self.state["current_map"]), bdat_id))
-        if target_area is not None:
+                lock = MAP_LOCKS.get((type, self.state["current_area"], bdat_id))
+        if lock is not None:
             match type:
-                case "interact" | "npc": flag, flag_set = MAP_OBJECT_FLAG_DISPLAYED, target_area not in locked_areas
-                case _: flag, flag_set = MAP_ZONE_FLAG_NO_COLLISION, target_area in locked_areas
+                case "interact" | "npc": flag, flag_set = MAP_OBJECT_FLAG_DISPLAYED, lock not in map_locks
+                case _: flag, flag_set = MAP_ZONE_FLAG_NO_COLLISION, lock in map_locks
             flags = dme.read_word(map_object + MAP_OBJECT_FLAGS_OFFSET)
             if bool(flags & flag) != flag_set:
                 dme.write_word(map_object + MAP_OBJECT_FLAGS_OFFSET, flags ^ flag)
@@ -222,13 +243,21 @@ MAP_ZONE_TYPE_OFFSET = 0x94 # u32
 MAP_ZONE_TYPES = {0: "interact", 1: "exit", 2: "event", 3: "town", 4: "location", 5: "script", 6: "warp"}
 MAP_EXIT_MAPCODE_OFFSET = 0x120 # char[4]: string <chapter><location> of BDAT ma<mapcode> (e.g. 0101)
 MAP_NPCS_ADDRESS = 0x8057383C # linked_list: see linked_list(...)
-MAP_OBJECT_LOCKS = {
-    # (type, current_area, *key): target_area, # trigger scenario -> final scenario
+MAP_GIMMICKS_ADDRESS = 0x805739D0 # u32[128]: count at MAP_GIMMICKS_COUNT_OFFSET
+MAP_GIMMICKS_COUNT_OFFSET = 0x20C # u32
+MAP_BARRIER_VTABLE = 0x80535900 # CfGimmickLock instances, barriers from BDAT FieldLock<mapcode>
+MAP_BARRIER_POSITION_OFFSET = 0x4 # f32[3]: xyz
+MAP_BARRIER_SCENARIO_RANGE_OFFSET = 0x6C # u16[2]: min/max scenarios to enable the barrier
+MAP_LOCKS = {
+    # (type, current_area, *key): target (area or boss), # trigger scenario -> final scenario
     # Exits default to the exit_map, but some have cutscenes in other maps and need overrides.
     ("exit", "Bionis' Interior (Third Lung)", "Sword Valley"): "Makna Forest", # scenario 114 -> 115
     ("exit", "Makna Forest", "Sword Valley"): "Valak Mountain", # scenario 229 -> 230
     ("exit", "Central Factory", "Sword Valley"): "Agniratha", # scenario 321 -> 324
-    # Scripts can trigger at a position; any that force a map change must be locked.
+    # Scripts can trigger at a position; lock any that change maps or may result in softlocks.
+    ("script", "Colony 9", -841, -270): "Ancient Machines",  # scenario 18, anti-softlock (requires Break/Topple)
+    ("script", "Makna Forest", 353, -625): "Puera Telethia",  # scenario 121, anti-softlock (requires Monado Purge)
+    ("barrier", "Makna Forest", 343, -614): "Puera Telethia",  # scenario 123, enabled early to block travel through above zone
     ("script", "Makna Forest", 1230, -281): "Frontier Village", # scenario 129 -> 130
     # ("script", "Makna Forest", 2327, 266): "Frontier Village", # scenario 138 -> 143, only reachable after Frontier Village
     ("script", "Eryth Sea", 1834, -2): "Alcamoth", # scenario 150 -> 153
@@ -236,7 +265,7 @@ MAP_OBJECT_LOCKS = {
     # ("script", "Prison Island", -562, 28): "Alcamoth", # scenario 206 -> 216, only reachable after Alcamoth
     ("script", "Galahad Fortress", -195, 0): "Fallen Arm", # scenario 264 -> 268
     # ("script", "Agniratha", -1428, 0): "Fallen Arm", # scenario 335 -> 340, only reachable after Fallen Arm
-    # Interacts/NPCs can have yes/no prompts that advance the story; any that force a map change must be locked.
+    # Interacts/NPCs can have yes/no prompts that advance the story; lock any that change maps.
     ("interact", "Prison Island (Sunken)", -506, -27): "Memory Space",  # scenario 390 -> 393
     ("npc", "Frontier Village", 533): "Eryth Sea", # scenario 146 -> 148
     # ("npc", "Eryth Sea", 808): "Makna Forest", # scenario 227 -> 228, only reachable after Makna Forest

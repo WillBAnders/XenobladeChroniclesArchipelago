@@ -170,7 +170,8 @@
     "map": 15,
     "mapcode": "1202",
     "regions": {
-      "Prison Island (Sunken)": {"connects": ["Memory Space"]}
+      "Prison Island (Sunken)": {"connects": ["Prison Island (Sunken Prison Terrace)"]},
+      "Prison Island (Sunken Prison Terrace)": {"connects": ["Memory Space"]}
     }
   },
   "Memory Space": {

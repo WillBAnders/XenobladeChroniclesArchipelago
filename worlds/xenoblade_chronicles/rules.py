@@ -14,6 +14,7 @@ def set(world):
                 case "Colony 6 (Splintered Path)": rule &= Has("Mysterious Face Defeated")
                 case "Makna Forest": rule &= Has("Puera Telethia Defeated")
                 case "Eryth Sea": rule &= Has("Leone Telethia Defeated")
+                case "Prison Island (Sunken Prison Terrace)": rule &= Has("Area", aindex + 2) # Memory Space
             world.set_rule(world.get_entrance(name), rule)
 
     for name in BOSSES:

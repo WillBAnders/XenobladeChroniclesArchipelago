@@ -201,13 +201,14 @@
     "ids": [1315],
     "level": 79,
     "scenario": 390,
-    "region": "Prison Island (Sunken)"
+    "//TODO": "Scenario 390 is not completed until Sunken Prison Terrace; needs improved defeat detection.",
+    "region": "Prison Island (Sunken Prison Terrace)"
   },
   "Disciple Dickson": {
     "ids": [1317],
     "level": 80,
     "scenario": 395,
-    "region": "Prison Island (Sunken)"
+    "region": "Prison Island (Sunken Prison Terrace)"
   },
   "Zanza (Memory Space)": {
     "ids": [2408],

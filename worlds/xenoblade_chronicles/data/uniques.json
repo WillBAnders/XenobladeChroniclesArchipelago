@@ -357,7 +357,7 @@
     "id": 639,
     "flag": 96,
     "level": 33,
-    "region": "Makna Forest"
+    "region": "Makna Forest (Great Makna Falls)"
   },
   "Lazy Bluco": {
     "id": 640,
@@ -413,12 +413,6 @@
     "level": 46,
     "region": "Makna Forest (Pod Landing Site)"
   },
-  "Cumulus Danaemos": {
-    "id": 1040,
-    "flag": 121,
-    "level": 41,
-    "region": "Eryth Sea"
-  },
   "Turbulent Belmo": {
     "id": 1041,
     "flag": 113,
@@ -429,24 +423,6 @@
     "id": 1042,
     "flag": 116,
     "level": 92,
-    "region": "Eryth Sea"
-  },
-  "Sacred Zagamei": {
-    "id": 1043,
-    "flag": 120,
-    "level": 89,
-    "region": "Eryth Sea"
-  },
-  "Subterranean Zomar": {
-    "id": 1044,
-    "flag": 119,
-    "level": 40,
-    "region": "Eryth Sea"
-  },
-  "Peeling Kircheis": {
-    "id": 1045,
-    "flag": 118,
-    "level": 38,
     "region": "Eryth Sea"
   },
   "Proper Bandaz": {
@@ -479,23 +455,47 @@
     "level": 38,
     "region": "Eryth Sea"
   },
-  "Tempestuous Edegia": {
-    "id": 1051,
-    "flag": 125,
-    "level": 39,
-    "region": "Eryth Sea"
-  },
   "Lightspeed Sonid": {
     "id": 1052,
     "flag": 122,
     "level": 44,
     "region": "Eryth Sea"
   },
+  "Cumulus Danaemos": {
+    "id": 1040,
+    "flag": 121,
+    "level": 41,
+    "region": "Eryth Sea (Central Seal Island)"
+  },
+  "Sacred Zagamei": {
+    "id": 1043,
+    "flag": 120,
+    "level": 89,
+    "region": "Eryth Sea (Central Seal Island)"
+  },
+  "Subterranean Zomar": {
+    "id": 1044,
+    "flag": 119,
+    "level": 40,
+    "region": "Eryth Sea (Central Seal Island)"
+  },
+  "Peeling Kircheis": {
+    "id": 1045,
+    "flag": 118,
+    "level": 38,
+    "region": "Eryth Sea (Central Seal Island)"
+  },
+  "Tempestuous Edegia": {
+    "id": 1051,
+    "flag": 125,
+    "level": 39,
+    "region": "Eryth Sea (Central Seal Island)"
+  },
   "Deadly Medorlo": {
     "id": 1053,
     "flag": 124,
     "level": 93,
-    "region": "Eryth Sea"
+    "region": "Eryth Sea (Central Seal Island)"
   },
   "Calm Anzabi": {
     "id": 910,

@@ -117,11 +117,11 @@
   },
   "Supply Road": {
     "id": 73,
-    "region": "Colony 6 (Splintered Path)"
+    "region": "Colony 6 (Watchpoint Junction)"
   },
   "Watchpoint Junction": {
     "id": 74,
-    "region": "Colony 6 (Splintered Path)"
+    "region": "Colony 6 (Watchpoint Junction)"
   },
   "Drainage Outlet": {
     "id": 75,
@@ -219,21 +219,33 @@
     "id": 410,
     "region": "Bionis' Interior (Third Lung)"
   },
+  "Upper Trachea": {
+    "id": 411,
+    "region": "Bionis' Interior (Third Lung)"
+  },
   "Makna Path": {
     "id": 126,
-    "region": "Makna Forest"
+    "region": "Makna Forest (Great Makna Falls)"
   },
   "Agni Tablet": {
     "id": 127,
-    "region": "Makna Forest"
+    "region": "Makna Forest (Great Makna Falls)"
   },
   "Waypoint Beacon": {
     "id": 128,
-    "region": "Makna Forest"
+    "region": "Makna Forest (Great Makna Falls)"
   },
   "Lakeside": {
     "id": 129,
-    "region": "Makna Forest"
+    "region": "Makna Forest (Great Makna Falls)"
+  },
+  "Divine Sanctuary": {
+    "id": 137,
+    "region": "Makna Forest (Great Makna Falls)"
+  },
+  "Seahorse Islet": {
+    "id": 138,
+    "region": "Makna Forest (Great Makna Falls)"
   },
   "Nopon Arch": {
     "id": 130,
@@ -253,14 +265,6 @@
   },
   "Glowmoss Trihenge": {
     "id": 134,
-    "region": "Makna Forest"
-  },
-  "Divine Sanctuary": {
-    "id": 137,
-    "region": "Makna Forest"
-  },
-  "Seahorse Islet": {
-    "id": 138,
     "region": "Makna Forest"
   },
   "Sparkling Pool": {
@@ -311,29 +315,41 @@
     "id": 162,
     "region": "Frontier Village"
   },
+  "Latael Shore": {
+    "id": 188,
+    "region": "Eryth Sea"
+  },
+  "Centre Gate": {
+    "id": 189,
+    "region": "Eryth Sea"
+  },
+  "High Entia Tomb": {
+    "id": 190,
+    "region": "Eryth Sea"
+  },
   "Syrath Lighthouse": {
     "id": 191,
-    "region": "Eryth Sea"
-  },
-  "Central Seal Island": {
-    "id": 192,
-    "region": "Eryth Sea"
-  },
-  "Soltnar Seal Island": {
-    "id": 193,
-    "region": "Eryth Sea"
-  },
-  "Khatorl Seal Island": {
-    "id": 194,
-    "region": "Eryth Sea"
-  },
-  "Ether Plant": {
-    "id": 195,
     "region": "Eryth Sea"
   },
   "Faras Cave": {
     "id": 196,
     "region": "Eryth Sea"
+  },
+  "Central Seal Island": {
+    "id": 192,
+    "region": "Eryth Sea (Central Seal Island)"
+  },
+  "Soltnar Seal Island": {
+    "id": 193,
+    "region": "Eryth Sea (Central Seal Island)"
+  },
+  "Khatorl Seal Island": {
+    "id": 194,
+    "region": "Eryth Sea (Central Seal Island)"
+  },
+  "Ether Plant": {
+    "id": 195,
+    "region": "Eryth Sea (Central Seal Island)"
   },
   "Main Entrance (Alcamoth)": {
     "id": 215,
@@ -385,18 +401,6 @@
   },
   "Tower of Trials - Bridge": {
     "id": 182,
-    "region": "High Entia Tomb"
-  },
-  "Latael Shore": {
-    "id": 188,
-    "region": "High Entia Tomb"
-  },
-  "Centre Gate": {
-    "id": 189,
-    "region": "High Entia Tomb"
-  },
-  "High Entia Tomb": {
-    "id": 190,
     "region": "High Entia Tomb"
   },
   "High Entia Transporter": {
@@ -678,10 +682,6 @@
   "Seven Sage Cloister": {
     "id": 372,
     "region": "Agniratha"
-  },
-  "Upper Trachea": {
-    "id": 411,
-    "region": "Bionis' Interior"
   },
   "Interior Landing Site": {
     "id": 412,

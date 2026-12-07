@@ -23,15 +23,16 @@
     "map": 4,
     "mapcode": "0301",
     "regions": {
-      "Bionis' Leg": {"connects": ["Colony 6 (Splintered Path)"]}
+      "Bionis' Leg": {"connects": ["Colony 6 (Watchpoint Junction)"]}
     }
   },
   "Colony 6": {
     "map": 5,
     "mapcode": "0401",
     "regions": {
+      "Colony 6 (Watchpoint Junction)": {"connects": ["Colony 6 (Splintered Path)"]},
       "Colony 6 (Splintered Path)": {"connects": ["Ether Mine"]},
-      "Colony 6 (Pod Depot)": {"connects": ["Satorl Marsh", "Colony 6"]},
+      "Colony 6 (Pod Depot)": {"connects": ["Satorl Marsh"]},
       "Colony 6": {"connects": []}
     }
   },
@@ -46,20 +47,21 @@
     "map": 7,
     "mapcode": "0501",
     "regions": {
-      "Satorl Marsh": {"connects": ["Bionis' Interior (Third Lung)"]}
+      "Satorl Marsh": {"connects": ["Colony 6", "Bionis' Interior (Third Lung)"]}
     }
   },
   "Bionis' Interior (Third Lung)": {
     "map": 25,
     "mapcode": "2101",
     "regions": {
-      "Bionis' Interior (Third Lung)": {"connects": ["Makna Forest"]}
+      "Bionis' Interior (Third Lung)": {"connects": ["Makna Forest (Great Makna Falls)"]}
     }
   },
   "Makna Forest": {
     "map": 8,
     "mapcode": "0601",
     "regions": {
+      "Makna Forest (Great Makna Falls)": {"connects": ["Makna Forest"]},
       "Makna Forest": {"connects": ["Frontier Village"]},
       "Makna Forest (Pod Landing Site)": {"connects": ["Valak Mountain"]}
     }
@@ -74,9 +76,9 @@
   "Eryth Sea": {
     "map": 12,
     "mapcode": "1001",
-    "//TODO": "Seal Islands?",
     "regions": {
-      "Eryth Sea": {"connects": ["Alcamoth"]}
+      "Eryth Sea": {"connects": ["Alcamoth"]},
+      "Eryth Sea (Central Seal Island)": {"connects": ["Prison Island"]}
     }
   },
   "Alcamoth": {
@@ -90,7 +92,7 @@
     "map": 11,
     "mapcode": "0901",
     "regions": {
-      "High Entia Tomb": {"connects": ["Prison Island"]}
+      "High Entia Tomb": {"connects": ["Eryth Sea (Central Seal Island)"]}
     }
   },
   "Prison Island": {

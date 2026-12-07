@@ -1,5 +1,5 @@
-from rule_builder.rules import CanReachLocation, Has, True_
-from .data import AREAS, BOSSES, UNIQUES
+from rule_builder.rules import CanReachLocation, CanReachRegion, Has, True_
+from .data import AREAS, BOSSES, LANDMARKS, UNIQUES
 
 def set(world):
     for aindex, area in enumerate(AREAS.values()):
@@ -12,6 +12,7 @@ def set(world):
                 case "Colony 9 (Mechon Attack)": rule &= Has("Ancient Machines Defeated")
                 case "Tephra Cave (Kneecap Hill)": rule &= Has("Arachno Queen Defeated")
                 case "Colony 6 (Splintered Path)": rule &= Has("Mysterious Face Defeated")
+                case "Makna Forest": rule &= Has("Puera Telethia Defeated")
                 case "Eryth Sea": rule &= Has("Leone Telethia Defeated")
             world.set_rule(world.get_entrance(name), rule)
 
@@ -20,7 +21,7 @@ def set(world):
         match name:
             case "Mysterious Face": rule &= Has("Mechon M71 Defeated")
             case "Sureny Telethia (Colony 6)" | "Sani Telethia": rule &= Has("Zanza (Mechonis Core) Defeated")
-            case "Leone Telethia": rule &= Has("Puera Telethia Defeated")
+            case "Leone Telethia": rule &= CanReachRegion("Frontier Village")
         match name:
             # Defeating Ancient Machines triggers Colony 9 Invasion, which
             # requires Shulk and Reyn to have Break and Topple. In theory Turn
@@ -33,6 +34,12 @@ def set(world):
             case "Puera Telethia": rule &= Has("Monado Purge")
         world.set_rule(world.get_location(name), rule)
         world.set_rule(world.get_location(f"{name} Defeated"), rule)
+
+    for name, landmark in LANDMARKS.items():
+        rule = True_()
+        match name:
+            case "Imperial Villa": rule &= Has("Tyrea Defeated")
+        world.set_rule(world.get_location(name), rule)
 
     for name, unique in UNIQUES.items():
         rule = True_()

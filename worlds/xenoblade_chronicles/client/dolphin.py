@@ -30,7 +30,13 @@ class Dolphin:
                         self.ctx.logger.info(f"Dolphin patch missing/outdated, run /xc_patch to update (expected={patch.HOOKS_HASH}, received={hooks_hash}).")
                         dme.un_hook()
                     else:
-                        self.ctx.logger.info(f"Dolphin connected successfully.")
+                        try:
+                            dme.read_word(BDAT_PC_ARTS_ADDRESS) # pc_arts is MEM2
+                        except RuntimeError:
+                            self.ctx.logger.info("Dolphin MEM2 connection idled, save and restart the game (dolphin-memory-engine bug).")
+                            dme.un_hook()
+                        else:
+                            self.ctx.logger.info("Dolphin connected successfully.")
                 if dme.is_hooked():
                     await self.tick()
             except Exception as e:

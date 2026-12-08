@@ -1,4 +1,5 @@
 import asyncio
+from collections import Counter
 import dolphin_memory_engine as dme
 import struct
 from . import patch
@@ -177,6 +178,7 @@ class Dolphin:
         # Items are batched to 1) increase throughput, especially for give_xpapsp which requires one call per character,
         # and 2) reduce notices, e.g. give_xpapsp which takes ~5 seconds per call.
         commit_index = persisted_index
+        copies_received = Counter(ITEM_ID_TO_NAME[item.item] for item in self.ctx.items_received[:persisted_index])
         available_calls = patch.CALL_QUEUE_DATA_CAPACITY
         give_xpapsp = {"xp": 0, "ap": 0, "sp": 0}
         sync_arts_characters = set()
@@ -184,13 +186,20 @@ class Dolphin:
         while commit_index < len(self.ctx.items_received):
             name = ITEM_ID_TO_NAME[self.ctx.items_received[commit_index].item]
             if art := ARTS.get(name):
-                if art["character"] not in sync_arts_characters:
+                copies = copies_received[name]
+                if copies == 0: # art learnt
+                    if art["character"] not in sync_arts_characters:
+                        if available_calls < 1:
+                            break
+                        available_calls -= 1
+                        sync_arts_characters.add(art["character"])
+                        self.call_queue.append(patch.sync_arts_call_data(characters_address + CHARACTER_IDS[art["character"]] * CHARACTER_SIZE))
+                        # TODO: Send Art Learnt notices (requires patch support for stable addresses)
+                elif copies <= len(art["manuals"]): # art manual
                     if available_calls < 1:
                         break
                     available_calls -= 1
-                    sync_arts_characters.add(art["character"])
-                    self.call_queue.append(patch.sync_arts_call_data(characters_address + CHARACTER_IDS[art["character"]] * CHARACTER_SIZE))
-                    # TODO: Send Art Learnt notices (requires patch support for stable addresses)
+                    self.call_queue.append(patch.give_item_call_data(art["manuals"][copies - 1], 1))
             elif name.endswith("Bonus"):
                 if not any(give_xpapsp.values()):
                     if available_calls < len(CHARACTER_IDS):
@@ -201,6 +210,7 @@ class Dolphin:
                 elif name.endswith("SP Bonus"):
                     give_xpapsp["sp"] += {"Small": 100, "Medium": 200, "Large": 400}[name.split(" ", 1)[0]]
             commit_index += 1
+            copies_received[name] += 1
         if any(give_xpapsp.values()):
             self.call_queue += [patch.give_xpapsp_call_data(characters_address + character_id * CHARACTER_SIZE, **give_xpapsp) for character_id in CHARACTER_IDS.values()]
         elif len(self.call_queue) == 0:
@@ -211,6 +221,9 @@ class Dolphin:
         if self.call_queue and dme.read_word(patch.CALL_QUEUE_COUNT_ADDRESS) == 0:
             persistent_index = dme.read_word(PERSISTED_ITEMS_RECEIVED_INDEX_ADDRESS)
             self.write_call_queue(persistent_index, persistent_index)
+
+    def give_item(self, item_id: int, count: int):
+        self.call_queue.append(patch.give_item_call_data(item_id, count))
 
     def give_xpapsp(self, xp: int, ap: int, sp: int):
         characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + CHARACTERS_OFFSET

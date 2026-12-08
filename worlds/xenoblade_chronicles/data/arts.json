@@ -3,49 +3,49 @@
     "id": 3,
     "character": "Shulk",
     "type": "Physical",
-    "manuals": [2912, 3008]
+    "manuals": []
   },
   "Monado Enchant": {
     "id": 4,
     "character": "Shulk",
     "type": "Aura",
-    "manuals": [2913, 3009]
+    "manuals": []
   },
   "Monado Shield": {
     "id": 5,
     "character": "Shulk",
     "type": "Aura",
-    "manuals": [2914, 3010]
+    "manuals": []
   },
   "Monado Speed": {
     "id": 6,
     "character": "Shulk",
     "type": "Aura",
-    "manuals": [2915, 3011]
+    "manuals": []
   },
   "Monado Purge": {
     "id": 7,
     "character": "Shulk",
     "type": "Ether",
-    "manuals": [2916, 3012]
+    "manuals": []
   },
   "Monado Eater": {
     "id": 8,
     "character": "Shulk",
     "type": "Ether",
-    "manuals": [2917, 3013]
+    "manuals": []
   },
   "Monado Armour": {
     "id": 9,
     "character": "Shulk",
     "type": "Aura",
-    "manuals": [2918, 3014]
+    "manuals": []
   },
   "Monado Cyclone": {
     "id": 10,
     "character": "Shulk",
     "type": "Topple",
-    "manuals": [2919, 3015]
+    "manuals": []
   },
   "Slit Edge": {
     "id": 11,

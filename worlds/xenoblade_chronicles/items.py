@@ -10,10 +10,8 @@ class Data:
 ITEMS = {}
 ITEMS["Area"] = Data(ItemClassification.progression, quantity=len(AREAS))
 for name, art in ARTS.items():
-    if "Monado" in name or art["type"] in ["Break", "Topple", "Daze"]:
-        ITEMS[name] = Data(ItemClassification.progression)
-    else:
-        ITEMS[name] = Data(ItemClassification.useful)
+    classification = ItemClassification.progression if "Monado" in name or art["type"] in ["Break", "Topple"] else ItemClassification.useful
+    ITEMS[name] = Data(classification, quantity=1 + len(art["manuals"]))
 for name in [f"{size} {type} Bonus" for size in ["Small", "Medium", "Large"] for type in ["AP", "SP"]]:
     ITEMS[name] = Data(ItemClassification.filler, quantity=3)
 NAME_TO_ID = {name: index + 1 for index, name in enumerate(ITEMS.keys())}
@@ -36,7 +34,7 @@ def create(world):
 
     itempool = []
     for name, item in ITEMS.items():
-        itempool += [world.create_item(name) for _ in range(item.quantity - precollected.get(name, 0))]
+        itempool += [world.create_item(name) for _ in range(precollected.get(name, 0), item.quantity)]
     itempool += [world.create_item("Small AP Bonus") for _ in range(len(world.multiworld.get_unfilled_locations(world.player)) - len(itempool))]
     world.multiworld.itempool += itempool
 

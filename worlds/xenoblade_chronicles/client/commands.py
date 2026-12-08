@@ -70,6 +70,18 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
                 self.output(f" - {name}: {self.ctx.dolphin.state[state_key][value[data_key]]}")
         return True
 
+    def _cmd_xc_debug_give_item(self, item_id: str, count: str = "1") -> bool:
+        """Give game item (count default = 1)."""
+        if not self.ctx.dolphin.state:
+            self.output("Dolphin state is not available (is it connected?).")
+            return False
+        if not all(value.isdigit() for value in [item_id, count]):
+            self.output(f"Invalid item_id/count: {item_id} {count}.")
+            return False
+        self.ctx.dolphin.give_item(int(item_id), int(count))
+        self.output(f"Sent give_item call to game for processing.")
+        return True
+
     def _cmd_xc_debug_give_xpapsp(self, xp: str, ap: str = "0", sp: str = "0") -> bool:
         """Give XP/AP/SP to all characters (ap default = 0, sp default = 0)."""
         if not self.ctx.dolphin.state:
@@ -79,5 +91,5 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
             self.output(f"Invalid XP/AP/SP: {xp} {ap} {sp}.")
             return False
         self.ctx.dolphin.give_xpapsp(int(xp), int(ap), int(sp))
-        self.output(f"Send XP/AP/SP data to game for processing.")
+        self.output(f"Sent give_xpapsp call to game for processing.")
         return True

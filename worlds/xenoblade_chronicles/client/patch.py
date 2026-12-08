@@ -20,7 +20,7 @@ CALL_QUEUE_COUNT_ADDRESS = 0x80001904 # u32: count of calls in CALL_QUEUE_DATA_A
 CALL_QUEUE_EXPECTED_INDEX_ADDRESS = 0x80001908 # u32: expected value of persisted index, discards calls if different
 CALL_QUEUE_COMMIT_INDEX_ADDRESS = 0x8000190C # u32: commit value to write to persisted index after calls finish
 CALL_QUEUE_DATA_ADDRESS = 0x80001910 # CALL_DATA_SIZE[CALL_QUEUE_DATA_CAPACITY]
-CALL_QUEUE_DATA_CAPACITY = 16
+CALL_QUEUE_DATA_CAPACITY = 64
 CALL_DATA_SIZE = 0x14 # u32[1] function address, u32[4] r3-r6 arguments
 CALL_QUEUE_HOOK = {
     "hook_address": 0x80191FAC,

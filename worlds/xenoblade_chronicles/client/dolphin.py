@@ -174,27 +174,38 @@ class Dolphin:
         persisted_index = dme.read_word(PERSISTED_ITEMS_RECEIVED_INDEX_ADDRESS)
         if len(self.ctx.items_received) <= persisted_index:
             return # no-op
-        # Given patch.CALL_QUEUE_DATA_CAPACITY >= 16, all items can currently be processed in one batch.
-        # TODO: support non-batchable items (e.g. game items) which require maintaining CALL_QUEUE_DATA_CAPACITY.
-        give_ap, give_sp = 0, 0 # 8 calls
-        art_learnt_characters = set() # <= 8 calls
-        for item in self.ctx.items_received[persisted_index:]:
-            name = ITEM_ID_TO_NAME[item.item]
-            if art := ARTS.get(name):
-                art_learnt_characters.add(CHARACTER_IDS[art["character"]])
-            elif name.endswith("AP Bonus"):
-                give_ap += {"Small": 250, "Medium": 500, "Large": 1000}[name.split(" ", 1)[0]]
-            elif name.endswith("SP Bonus"):
-                give_sp += {"Small": 100, "Medium": 200, "Large": 400}[name.split(" ", 1)[0]]
+        # Items are batched to 1) increase throughput, especially for give_xpapsp which requires one call per character,
+        # and 2) reduce notices, e.g. give_xpapsp which takes ~5 seconds per call.
+        commit_index = persisted_index
+        available_calls = patch.CALL_QUEUE_DATA_CAPACITY
+        give_xpapsp = {"xp": 0, "ap": 0, "sp": 0}
+        sync_arts_characters = set()
         characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + CHARACTERS_OFFSET
-        if give_ap or give_sp:
-            self.call_queue += [patch.give_xpapsp_call_data(characters_address + character_id * CHARACTER_SIZE, 0, give_ap, give_sp) for character_id in CHARACTER_IDS.values()]
-        if art_learnt_characters:
-            self.call_queue += [patch.sync_arts_call_data(characters_address + character_id * CHARACTER_SIZE) for character_id in art_learnt_characters]
-            # TODO: Send Art Learnt notices (requires debouncing and patch support for stable addresses)
-        if not self.call_queue:
-            self.call_queue += [patch.sync_arts_call_data(characters_address + CHARACTER_IDS["Shulk"] * CHARACTER_SIZE)] # no-op call to commit index
-        self.write_call_queue(persisted_index, len(self.ctx.items_received))
+        while commit_index < len(self.ctx.items_received):
+            name = ITEM_ID_TO_NAME[self.ctx.items_received[commit_index].item]
+            if art := ARTS.get(name):
+                if art["character"] not in sync_arts_characters:
+                    if available_calls < 1:
+                        break
+                    available_calls -= 1
+                    sync_arts_characters.add(art["character"])
+                    self.call_queue.append(patch.sync_arts_call_data(characters_address + CHARACTER_IDS[art["character"]] * CHARACTER_SIZE))
+                    # TODO: Send Art Learnt notices (requires patch support for stable addresses)
+            elif name.endswith("Bonus"):
+                if not any(give_xpapsp.values()):
+                    if available_calls < len(CHARACTER_IDS):
+                        break
+                    available_calls -= len(CHARACTER_IDS)
+                if name.endswith("AP Bonus"):
+                    give_xpapsp["ap"] += {"Small": 250, "Medium": 500, "Large": 1000}[name.split(" ", 1)[0]]
+                elif name.endswith("SP Bonus"):
+                    give_xpapsp["sp"] += {"Small": 100, "Medium": 200, "Large": 400}[name.split(" ", 1)[0]]
+            commit_index += 1
+        if any(give_xpapsp.values()):
+            self.call_queue += [patch.give_xpapsp_call_data(characters_address + character_id * CHARACTER_SIZE, **give_xpapsp) for character_id in CHARACTER_IDS.values()]
+        elif len(self.call_queue) == 0:
+            self.call_queue.append(patch.sync_arts_call_data(characters_address + CHARACTER_IDS["Shulk"] * CHARACTER_SIZE)) # no-op call to commit index
+        self.write_call_queue(persisted_index, commit_index)
 
     def tick_call_queue(self):
         if self.call_queue and dme.read_word(patch.CALL_QUEUE_COUNT_ADDRESS) == 0:

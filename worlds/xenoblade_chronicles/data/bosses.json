@@ -104,14 +104,14 @@
   "Face Nemesis": {
     "ids": [1619],
     "level": 55,
-    "scenario": 265,
-    "region": "Galahad Fortress"
+    "scenario": 263,
+    "region": "Galahad Fortress (Face Maintenance Bay)"
   },
   "Gold Face": {
     "ids": [1622],
     "level": 60,
     "scenario": 265,
-    "region": "Galahad Fortress"
+    "region": "Galahad Fortress (Face Maintenance Bay)"
   },
   "Jade Face": {
     "ids": [1914],

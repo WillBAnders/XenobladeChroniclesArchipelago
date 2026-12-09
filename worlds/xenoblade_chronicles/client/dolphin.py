@@ -293,7 +293,7 @@ MAP_LOCKS = {
     ("script", "Eryth Sea", 1834, -2): "Alcamoth", # scenario 150 -> 153
     ("script", "Eryth Sea", 2953, -2): "High Entia Tomb", # scenario 170 -> 171
     # ("script", "Prison Island", -562, 28): "Alcamoth", # scenario 206 -> 216, only reachable after Alcamoth
-    ("script", "Galahad Fortress", -195, 0): "Fallen Arm", # scenario 264 -> 268
+    ("script", "Galahad Fortress", -240, 0): "Fallen Arm", # scenario 262 -> 268
     # ("script", "Agniratha", -1428, 0): "Fallen Arm", # scenario 335 -> 340, only reachable after Fallen Arm
     # Interacts/NPCs can have yes/no prompts that advance the story; lock any that change maps.
     ("interact", "Prison Island (Sunken)", -506, -27): "Memory Space",  # scenario 390 -> 393

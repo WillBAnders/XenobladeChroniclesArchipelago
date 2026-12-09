@@ -120,7 +120,8 @@
     "map": 18,
     "mapcode": "1501",
     "regions": {
-      "Galahad Fortress": {"connects": ["Fallen Arm"]}
+      "Galahad Fortress": {"connects": ["Galahad Fortress (Face Maintenance Bay)"]},
+      "Galahad Fortress (Face Maintenance Bay)": {"connects": ["Fallen Arm"]}
     }
   },
   "Fallen Arm": {

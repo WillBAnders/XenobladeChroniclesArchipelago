@@ -15,21 +15,21 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
 
     @mark_raw
     def _cmd_xc_patch(self, riivolution_path: str = "") -> bool:
-        """Install the patch to Dolphin's Riivolution folder (right-click ROM -> Start with Riivolution Patches -> Open Riivolution XML)."""
+        """Install the patch to Dolphin's Riivolution folder (right-click game -> Start with Riivolution Patches -> Open Riivolution XML...)."""
         riivolution_path = Path(riivolution_path.strip("\"") if riivolution_path else XenobladeChroniclesWorld.settings.riivolution_path)
         if not riivolution_path.is_dir():
             self.output(f"Provided path does not exist: {riivolution_path}.")
-            self.output(f" 1. In Dolphin, right-click the ROM and select `Start with Riivolution Patches...`.")
+            self.output(f" 1. In Dolphin, right-click the game and select `Start with Riivolution Patches...`.")
             self.output(f" 2. Select `Open Riivolution XML...` to view Dolphin's Riivolution folder.")
-            self.output(f" 3. Copy the folder path and use in /xc_patch.")
+            self.output(f" 3. Copy the folder path to use in `/xc_patch <riivolution_path>`.")
             return False
         patch.install(riivolution_path)
         XenobladeChroniclesWorld.settings.riivolution_path = str(riivolution_path)
         settings.get_settings().save() # settings only autosaves on exit
-        self.output(f"Patch installed, restart the game and ensure Riivolution Patches are running:")
-        self.output(f" 1. In Dolphin, right-click the ROM and select `Start with Riivolution Patches...`.")
-        self.output(f" 2. Verify that the `Xenoblade Chronicles Archipelago.xml` patch is listed and Enabled.")
-        self.output(f" 3. Select `Start`, or `Save as Preset...` to save a ROM preset that can be launched directly.")
+        self.output(f"Patch installed, restart the game with Riivolution Patches enabled:")
+        self.output(f" 1. In Dolphin, right-click the game and select `Start with Riivolution Patches...`.")
+        self.output(f" 2. Verify that the `Xenoblade Chronicles Archipelago.xml` patch is listed and `Enabled`.")
+        self.output(f" 3. Select `Start`, or `Save as Preset...` to save a Game Mod preset that can be launched directly.")
         return True
 
     def _cmd_xc_debug_state(self) -> bool:

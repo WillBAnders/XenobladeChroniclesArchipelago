@@ -1,0 +1,20 @@
+{
+  "Small AP Bonus": {
+    "ap": 250
+  },
+  "Medium AP Bonus": {
+    "ap": 500
+  },
+  "Large AP Bonus": {
+    "ap": 1000
+  },
+  "Small SP Bonus": {
+    "sp": 100
+  },
+  "Medium SP Bonus": {
+    "sp": 200
+  },
+  "Large SP Bonus": {
+    "sp": 400
+  }
+}

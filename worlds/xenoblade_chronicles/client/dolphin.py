@@ -3,7 +3,7 @@ from collections import Counter
 import dolphin_memory_engine as dme
 import struct
 from . import patch
-from ..data import AREAS, ARTS, CHARACTER_ARTS
+from ..data import AREAS, ARTS, CHARACTER_ARTS, BONUSES
 from ..items import ID_TO_NAME as ITEM_ID_TO_NAME
 
 # Exclude Bionis' Interior as it uses the same map as Bionis' Interior (Third Lung) and can be locked via NPCs.
@@ -180,7 +180,7 @@ class Dolphin:
         commit_index = persisted_index
         copies_received = Counter(ITEM_ID_TO_NAME[item.item] for item in self.ctx.items_received[:persisted_index])
         available_calls = patch.CALL_QUEUE_DATA_CAPACITY
-        give_xpapsp = {"xp": 0, "ap": 0, "sp": 0}
+        give_xpapsp = Counter({"xp": 0, "ap": 0, "sp": 0})
         sync_arts_characters = set()
         characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + CHARACTERS_OFFSET
         while commit_index < len(self.ctx.items_received):
@@ -200,15 +200,12 @@ class Dolphin:
                         break
                     available_calls -= 1
                     self.call_queue.append(patch.give_item_call_data(art["manuals"][copies - 1], 1))
-            elif name.endswith("Bonus"):
+            elif bonus := BONUSES.get(name):
                 if not any(give_xpapsp.values()):
                     if available_calls < len(CHARACTER_IDS):
                         break
                     available_calls -= len(CHARACTER_IDS)
-                if name.endswith("AP Bonus"):
-                    give_xpapsp["ap"] += {"Small": 250, "Medium": 500, "Large": 1000}[name.split(" ", 1)[0]]
-                elif name.endswith("SP Bonus"):
-                    give_xpapsp["sp"] += {"Small": 100, "Medium": 200, "Large": 400}[name.split(" ", 1)[0]]
+                give_xpapsp.update(bonus)
             commit_index += 1
             copies_received[name] += 1
         if any(give_xpapsp.values()):

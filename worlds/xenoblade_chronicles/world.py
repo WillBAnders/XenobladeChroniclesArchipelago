@@ -20,5 +20,8 @@ class XenobladeChroniclesWorld(World):
     def create_item(self, name: str) -> items.Item:
         return items.create_item(self, name)
 
+    def get_filler_item_name(self) -> str:
+        return items.get_filler_item_name(self)
+
     def set_rules(self) -> None:
         rules.set(self)

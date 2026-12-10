@@ -21,11 +21,11 @@
  1. Identify Dolphin's Riivolution folder path:
     1. In Dolphin, right-click the game and select `Start with Riivolution Patches...`.
     2. Select `Open Riivolution XML...` to view Dolphin's Riivolution folder.
-    3. Copy the folder path to use in `/xc_patch <riivolution_path>`.
+    3. Copy the folder path to use in `/xc patch <riivolution_path>`.
  2. Install the patch through the client:
     1. Open `Xenoblade Chronicles Client` in `Archipelago Launcher` (server connection not required).
-    2. Run `/xc_patch <riivolution_path>` with the Riivolution path identified above.
-       - Future runs of `/xc_patch` will use the last provided path (saved in `host.yaml` game settings).
+    2. Run `/xc patch <riivolution_path>` with the Riivolution path identified above.
+       - Future runs of `/xc patch` will use the last provided path (saved in `host.yaml` game settings).
  3. Restart the game **with Riivolution Patches enabled**:
     1. In Dolphin, right-click the game and select `Start with Riivolution Patches...`.
     2. Verify that the `Xenoblade Chronicles Archipelago.xml` patch is listed and `Enabled`.

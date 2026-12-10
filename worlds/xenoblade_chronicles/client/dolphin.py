@@ -28,7 +28,7 @@ class Dolphin:
                         self.ctx.logger.info(f"Dolphin game ID did not match Xenoblade Chronicles (expected={GAME_ID}, received={game_id}).")
                         dme.un_hook()
                     elif (hooks_hash := dme.read_word(patch.HOOKS_HASH_ADDRESS)) != patch.HOOKS_HASH:
-                        self.ctx.logger.info(f"Dolphin patch missing/outdated, run /xc_patch to update (expected={patch.HOOKS_HASH}, received={hooks_hash}).")
+                        self.ctx.logger.info(f"Dolphin patch missing/outdated, run `/xc patch` to update (expected={patch.HOOKS_HASH}, received={hooks_hash}).")
                         dme.un_hook()
                     else:
                         try:
@@ -219,8 +219,8 @@ class Dolphin:
             persistent_index = dme.read_word(PERSISTED_ITEMS_RECEIVED_INDEX_ADDRESS)
             self.write_call_queue(persistent_index, persistent_index)
 
-    def give_item(self, item_id: int, count: int):
-        self.call_queue.append(patch.give_item_call_data(item_id, count))
+    def give_item(self, item_id: int, quantity: int):
+        self.call_queue.append(patch.give_item_call_data(item_id, quantity))
 
     def give_xpapsp(self, xp: int, ap: int, sp: int):
         characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + CHARACTERS_OFFSET

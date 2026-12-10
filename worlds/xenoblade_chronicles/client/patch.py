@@ -107,9 +107,9 @@ def install(riivolution_path: Path):
     path.parent.mkdir(exist_ok=True)
     path.write_text(patch, encoding="utf-8")
 
-GIVE_ITEM_ADDRESS = 0x801591A0 # giveItem(u16 item_id, u32 count)
-def give_item_call_data(item_id: int, count: int) -> bytes:
-    return struct.pack(">IxxHIII", GIVE_ITEM_ADDRESS, item_id, count, 0, 0)
+GIVE_ITEM_ADDRESS = 0x801591A0 # giveItem(u16 item_id, u32 quantity)
+def give_item_call_data(item_id: int, quantity: int) -> bytes:
+    return struct.pack(">IxxHIII", GIVE_ITEM_ADDRESS, item_id, quantity, 0, 0)
 
 GIVE_XPAPSP_ADDRESS = 0x800A2BD0 # giveXpApSp(character, u32 xp, u16 ap, u16 sp)
 # Note: Homs Fiora (character_id 3) receives double SP and is skipped when scenario >= 29

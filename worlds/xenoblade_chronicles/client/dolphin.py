@@ -32,7 +32,7 @@ class Dolphin:
                         dme.un_hook()
                     else:
                         try:
-                            dme.read_word(BDAT_PC_ARTS_ADDRESS) # pc_arts is MEM2
+                            static_bdat_rows_address(BDAT_PC_ARTS_INDEX) # pc_arts is MEM2
                         except RuntimeError:
                             self.ctx.logger.info("Dolphin MEM2 connection idled, save and restart the game (dolphin-memory-engine bug).")
                             dme.un_hook()
@@ -127,7 +127,8 @@ class Dolphin:
         # be used to allow Step 1 to learn unlocked arts using get_type=level and get_lv=0 (100 for locked arts). Once
         # Step 1 learns unlocked arts, Steps 2 & 3 work to handle all art learning updates (but no Art Learnt notice).
         # Note a single-art function exists, but has many subtle differences and the client must call it per art.
-        bdat_pc_arts = bytearray(dme.read_bytes(BDAT_PC_ARTS_ADDRESS, BDAT_PC_ARTS_COUNT * BDAT_PC_ARTS_ROW_SIZE))
+        bdat_pc_arts_address = static_bdat_rows_address(BDAT_PC_ARTS_INDEX)
+        bdat_pc_arts = bytearray(dme.read_bytes(bdat_pc_arts_address, BDAT_PC_ARTS_COUNT * BDAT_PC_ARTS_ROW_SIZE))
         bdat_pc_arts_updated = False
         for name, art in ARTS.items():
             art_offset = (art["id"] - 1) * BDAT_PC_ARTS_ROW_SIZE
@@ -137,7 +138,7 @@ class Dolphin:
                 bdat_pc_arts[art_offset + BDAT_PC_ARTS_GET_LV_OFFSET] = unlock_lv
                 bdat_pc_arts_updated = True
         if bdat_pc_arts_updated:
-            dme.write_bytes(BDAT_PC_ARTS_ADDRESS, bytes(bdat_pc_arts))
+            dme.write_bytes(bdat_pc_arts_address, bytes(bdat_pc_arts))
         # Locked arts that are learned must be unlearned. This can occur if arts are learned prior to client setup or
         # the game calls a learnArt function for that specific art, e.g. story arts or read manuals. Only locked arts
         # should be removed as syncArts will only update the set arts palette if not already learned.
@@ -309,13 +310,22 @@ ART_SET_LEARNED_SIZE = 2 # u8[2]: learned, manuals
 ART_SET_PALETTE_OFFSET = 0x31 # u8[ART_SET_PALETTE_COUNT]: art id in pc_arts
 ART_SET_PALETTE_COUNT = 24 # 8 arts, 8 Monado arts (Shulk only), 1-8 Talent arts (e.g. Dunban's is multiple arts)
 
-BDAT_PC_ARTS_ADDRESS = 0x90285058 # first row of BDAT pc_arts (not header)
+BDAT_STATIC_SECTION_POINTER_ADDRESS = 0x805705D0 # u32: BDAT section 0 pointer (static data loaded on boot)
+BDAT_SECTION_TABLE_OFFSETS_OFFSET = 0x8 # u32[count at 0x0]: array of section bdat table offsets
+BDAT_TABLE_ROWS_OFFSET_OFFSET = 0xE
+BDAT_PC_ARTS_INDEX = 114
 BDAT_PC_ARTS_COUNT = 152
 BDAT_PC_ARTS_ROW_SIZE = 0x40
 BDAT_PC_ARTS_IDX_OFFSET = 0x36 # u8: index used in character art sets
 BDAT_PC_ARTS_GET_TYPE_OFFSET = 0x37 # u8
 BDAT_PC_ARTS_GET_TYPES = {"level": 1, "story": 2}
 BDAT_PC_ARTS_GET_LV_OFFSET = 0x38 # u8
+
+def static_bdat_rows_address(index: int) -> int:
+    static_section_address = dme.read_word(BDAT_STATIC_SECTION_POINTER_ADDRESS)
+    bdat_table_address = static_section_address + dme.read_word(static_section_address + BDAT_SECTION_TABLE_OFFSETS_OFFSET + 4 * index)
+    bdat_rows_offset, = struct.unpack(">H", dme.read_bytes(bdat_table_address + BDAT_TABLE_ROWS_OFFSET_OFFSET, 2))
+    return bdat_table_address + bdat_rows_offset
 
 def linked_list(address: int) -> list[int]:
     # cyclical linked list, with a sentinel start at address + 4, node.next at offset 0, and node.value at offset 8.

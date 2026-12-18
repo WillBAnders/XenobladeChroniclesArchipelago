@@ -3,7 +3,7 @@ from CommonClient import CommonContext, server_loop
 import logging
 from NetUtils import ClientStatus
 from .commands import XenobladeChroniclesCommandProcessor
-from ..data import AREAS, ARTS, BOSSES, LANDMARKS, UNIQUES
+from ..data import AREAS, ARTS, BOSSES, COLLECTOPAEDIA, LANDMARKS, UNIQUES
 from .dolphin import Dolphin
 from ..items import NAME_TO_ID as ITEM_NAME_TO_ID
 from ..locations import NAME_TO_ID as LOCATION_NAME_TO_ID
@@ -36,6 +36,7 @@ class XenobladeChroniclesContext(CommonContext):
         locations |= {LOCATION_NAME_TO_ID[name] for name, boss in BOSSES.items() if self.dolphin.state["scenario_flag"] > boss["scenario"]}
         locations |= {LOCATION_NAME_TO_ID[name] for name, landmark in LANDMARKS.items() if self.dolphin.state["landmarks"][landmark["id"]]}
         locations |= {LOCATION_NAME_TO_ID[name] for name, unique in UNIQUES.items() if self.dolphin.state["uniques"][unique["flag"]]}
+        locations |= {LOCATION_NAME_TO_ID[f"{name} {category}"] for name, page in COLLECTOPAEDIA.items() for category, ids in page["categories"].items() if all(self.dolphin.state["collectopaedia"][id] for id in ids)}
         await self.check_locations(locations)
         if LOCATION_NAME_TO_ID["Zanza (Memory Space)"] in locations and not self.finished_game:
             self.finished_game = True # debounces update & resends on reconnect

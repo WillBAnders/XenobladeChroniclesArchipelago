@@ -9,6 +9,7 @@ AREAS = load("areas.json")
 ARTS = load("arts.json")
 BONUSES = load("bonuses.json")
 BOSSES = load("bosses.json")
+COLLECTOPAEDIA = load("collectopaedia.json")
 LANDMARKS = load("landmarks.json")
 UNIQUES = load("uniques.json")
 

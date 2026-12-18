@@ -53,6 +53,7 @@ class Dolphin:
         self.state["current_map"] = dme.read_word(CURRENT_MAP_ADDRESS)
         self.state["current_area"] = MAP_TO_AREA.get(self.state["current_map"], "(Untracked)")
         self.state["scenario_flag"] = int.from_bytes(dme.read_bytes(SCENARIO_FLAG_ADDRESS, 2), "big")
+        self.state["collectopaedia"] = bitarray(dme.read_word(SAVE_POINTER_ADDRESS) + COLLECTOPAEDIA_OFFSET, COLLECTOPAEDIA_COUNT)
         self.state["landmarks"] = bitflags(LANDMARK_FLAGS_ID, LANDMARK_FLAGS_COUNT)
         self.state["uniques"] = bitflags(UNIQUE_FLAGS_ID, UNIQUE_FLAGS_COUNT)
         self.tick_map_locks()
@@ -309,6 +310,13 @@ ART_SET_SIZE = 0x49
 ART_SET_LEARNED_SIZE = 2 # u8[2]: learned, manuals
 ART_SET_PALETTE_OFFSET = 0x31 # u8[ART_SET_PALETTE_COUNT]: art id in pc_arts
 ART_SET_PALETTE_COUNT = 24 # 8 arts, 8 Monado arts (Shulk only), 1-8 Talent arts (e.g. Dunban's is multiple arts)
+COLLECTOPAEDIA_OFFSET = 0x3866 # u1[...]: collectable id in ITM_collectlist
+COLLECTOPAEDIA_COUNT = 301 # id 0..300 (0 unused, 301+ unused)
+
+def bitarray(address: int, count: int) -> list[bool]:
+    # u8[]: least significant bit first (unlike flags, which are u32 words)
+    data = dme.read_bytes(address, (count + 7) // 8)
+    return [bool(data[i // 8] >> (i % 8) & 1) for i in range(count)]
 
 BDAT_STATIC_SECTION_POINTER_ADDRESS = 0x805705D0 # u32: BDAT section 0 pointer (static data loaded on boot)
 BDAT_SECTION_TABLE_OFFSETS_OFFSET = 0x8 # u32[count at 0x0]: array of section bdat table offsets

@@ -1,6 +1,6 @@
 from BaseClasses import Item as ArchipelagoItem, ItemClassification
 from dataclasses import dataclass
-from .data import AREAS, ARTS, CHARACTER_ARTS, BONUSES
+from .data import AREAS, ARTS, CHARACTER_ARTS, BONUSES, GEMS
 
 @dataclass
 class Data:
@@ -11,9 +11,14 @@ ITEMS = {}
 ITEMS["Area"] = Data(ItemClassification.progression, quantity=len(AREAS))
 for name, art in ARTS.items():
     classification = ItemClassification.progression if "Monado" in name or art["type"] in ["Break", "Topple"] else ItemClassification.useful
-    ITEMS[name] = Data(classification, quantity=1 + len(art["manuals"]))
+    quantity = 1 + len(art["manuals"]) # base art + manuals
+    ITEMS[name] = Data(classification, quantity)
 for name in BONUSES:
-    ITEMS[name] = Data(ItemClassification.filler, quantity=0) # filler items
+    ITEMS[name] = Data(ItemClassification.filler, quantity=0) # filler only
+for name, gem in GEMS.items():
+    classification = ItemClassification[gem["classification"]]
+    quantity = 2 if classification == ItemClassification.useful else 1 # 2 copies of useful gems, progressive
+    ITEMS[name] = Data(classification, quantity)
 NAME_TO_ID = {name: index + 1 for index, name in enumerate(ITEMS.keys())}
 ID_TO_NAME = {id: name for name, id in NAME_TO_ID.items()}
 

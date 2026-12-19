@@ -19,6 +19,9 @@ See [Setup](setup_en.md) for instructions on setting up and playing the game.
    - Defeating a boss is currently determined based on story progress, which may delay location checks. This is most
      notable for Dragon King Alcar as the next story progress is the final teleporter, thus requiring Memory Space.
  - Collectopaedia (locations): Collectopaedia page categories for Areas, i.e. excluding Other.
+ - Gems (items): Random gems are given progressively. The type/number depends on the itempool space available and
+   prioritizes a selection of "useful" gems. The rank is random, starting at II/III and increasing by 1 (max V/VI, based
+   on gem type) for each extra copy AND story progress past Metal Face (Prison Island) and Yaldabaoth (Agniratha).
  - Landmarks (locations): All landmarks.
  - Unique Monsters (locations): All unique monsters, with logic for level scaling based on highest reachable boss.
  - AP/SP Bonuses (filler items): Additional AP/SP.

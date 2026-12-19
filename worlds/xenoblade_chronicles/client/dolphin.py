@@ -1,9 +1,10 @@
 import asyncio
 from collections import Counter
 import dolphin_memory_engine as dme
+import random
 import struct
 from . import patch
-from ..data import AREAS, ARTS, CHARACTER_ARTS, BONUSES
+from ..data import AREAS, ARTS, CHARACTER_ARTS, BONUSES, BOSSES, GEMS
 from ..items import ID_TO_NAME as ITEM_ID_TO_NAME
 
 # Exclude Bionis' Interior as it uses the same map as Bionis' Interior (Third Lung) and can be locked via NPCs.
@@ -208,6 +209,20 @@ class Dolphin:
                         break
                     available_calls -= len(CHARACTER_IDS)
                 give_xpapsp.update(bonus)
+            elif gem := GEMS.get(name):
+                if available_calls < 1:
+                    break
+                available_calls -= 1
+                # Gem rank is random starting at II/III and increasing based on progressive items and story scenario.
+                # All gems have at least one of every pair II/III, III/IV, IV/V, and V/VI (gives the other if missing).
+                GEM_RANKS = [None, "I", "II", "III", "IV", "V", "VI"]
+                rank_min = 2
+                rank_min += copies_received[name]
+                rank_min += int(self.state["scenario_flag"] > BOSSES["Metal Face (Prison Island)"]["scenario"])
+                rank_min += int(self.state["scenario_flag"] > BOSSES["Yaldabaoth (Agniratha)"]["scenario"])
+                rank_min = min(rank_min, 6 if "VI" in gem["ids"] else 5) # clamp to rank V/VI based on gem
+                rank_ids = [gem["ids"][rank] for rank in GEM_RANKS[rank_min:rank_min + 2] if rank in gem["ids"]]
+                self.call_queue.append(patch.give_item_call_data(random.choice(rank_ids), 1))
             commit_index += 1
             copies_received[name] += 1
         if any(give_xpapsp.values()):

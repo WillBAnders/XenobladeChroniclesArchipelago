@@ -1,0 +1,346 @@
+{
+  "Aerial Cloak": {
+    "ids": {"II": 3468, "III": 3555, "IV": 3637, "V": 3710, "VI": 3378},
+    "classification": "filler"
+  },
+  "Aggro Down": {
+    "ids": {"III": 3496, "IV": 3583, "V": 3665, "VI": 3414},
+    "classification": "useful"
+  },
+  "Aggro Up": {
+    "ids": {"I": 3426, "II": 3513, "III": 3595, "IV": 3668, "V": 3717, "VI": 3415},
+    "classification": "useful"
+  },
+  "Agility Down": {
+    "ids": {"I": 3455, "II": 3542, "III": 3624, "IV": 3697, "V": 3746},
+    "classification": "filler"
+  },
+  "Agility Up": {
+    "ids": {"I": 3444, "II": 3531, "III": 3613, "IV": 3686, "V": 3735, "VI": 3121},
+    "classification": "useful"
+  },
+  "AP Up": {
+    "ids": {"I": 3255, "III": 3368, "V": 3369, "VI": 3370},
+    "classification": "useful"
+  },
+  "Aquatic Cloak": {
+    "ids": {"II": 3382, "III": 3479, "IV": 3566, "V": 3648, "VI": 3384},
+    "classification": "filler"
+  },
+  "Arts Heal": {
+    "ids": {"I": 3448, "II": 3535, "III": 3617, "IV": 3690, "V": 3739, "VI": 3267},
+    "classification": "filler"
+  },
+  "Arts Seal Resist": {
+    "ids": {"II": 3196, "III": 3477, "IV": 3564, "V": 3646, "VI": 3199},
+    "classification": "useful"
+  },
+  "Arts Stealth": {
+    "ids": {"II": 3354, "III": 3401, "IV": 3500, "V": 3587, "VI": 3356},
+    "classification": "useful"
+  },
+  "Attack Plus": {
+    "ids": {"I": 3434, "II": 3521, "III": 3603, "IV": 3676, "V": 3725, "VI": 3413},
+    "classification": "filler"
+  },
+  "Attack Stability": {
+    "ids": {"I": 3433, "II": 3520, "III": 3602, "IV": 3675, "V": 3724, "VI": 3411},
+    "classification": "filler"
+  },
+  "Aura Heal": {
+    "ids": {"II": 3259, "III": 3478, "IV": 3565, "V": 3647, "VI": 3261},
+    "classification": "filler"
+  },
+  "Auto-Atk Stealth": {
+    "ids": {"I": 3431, "II": 3518, "III": 3600, "IV": 3673, "V": 3722, "VI": 3353},
+    "classification": "useful"
+  },
+  "Auto-Heal Up": {
+    "ids": {"I": 3437, "II": 3524, "III": 3606, "IV": 3679, "V": 3728},
+    "classification": "filler"
+  },
+  "Back Atk Plus": {
+    "ids": {"II": 3298, "III": 3476, "IV": 3563, "V": 3645},
+    "classification": "filler"
+  },
+  "Bind": {
+    "ids": {"I": 3454, "II": 3277, "III": 3623, "IV": 3278, "V": 3745},
+    "classification": "filler"
+  },
+  "Bind Resist": {
+    "ids": {"II": 3168, "III": 3481, "IV": 3568, "V": 3650, "VI": 3171},
+    "classification": "useful"
+  },
+  "Blaze Attack": {
+    "ids": {"II": 3308, "III": 3483, "IV": 3570, "V": 3652, "VI": 3310},
+    "classification": "filler"
+  },
+  "Blaze Defence": {
+    "ids": {"I": 3453, "II": 3540, "III": 3622, "IV": 3695, "V": 3744, "VI": 3175},
+    "classification": "filler"
+  },
+  "Blaze Plus": {
+    "ids": {"II": 3467, "III": 3554, "IV": 3636, "V": 3709},
+    "classification": "filler"
+  },
+  "Bleed Attack": {
+    "ids": {"II": 3320, "III": 3491, "IV": 3578, "V": 3660, "VI": 3322},
+    "classification": "filler"
+  },
+  "Bleed Defence": {
+    "ids": {"I": 3456, "II": 3543, "III": 3625, "IV": 3698, "V": 3747, "VI": 3203},
+    "classification": "filler"
+  },
+  "Bleed Plus": {
+    "ids": {"II": 3470, "III": 3557, "IV": 3639, "V": 3712},
+    "classification": "filler"
+  },
+  "Break": {
+    "ids": {"II": 3285, "III": 3556, "IV": 3286, "V": 3407},
+    "classification": "filler"
+  },
+  "Buff Time Plus": {
+    "ids": {"II": 3227, "III": 3492, "IV": 3579, "V": 3661, "VI": 3229},
+    "classification": "filler"
+  },
+  "Chill Attack": {
+    "ids": {"II": 3317, "III": 3484, "IV": 3571, "V": 3653, "VI": 3319},
+    "classification": "filler"
+  },
+  "Chill Defence": {
+    "ids": {"III": 3480, "IV": 3567, "V": 3649, "VI": 3159},
+    "classification": "filler"
+  },
+  "Chill Plus": {
+    "ids": {"III": 3487, "IV": 3574, "V": 3656},
+    "classification": "filler"
+  },
+  "Confuse Resist": {
+    "ids": {"II": 3180, "III": 3486, "IV": 3573, "V": 3655, "VI": 3183},
+    "classification": "useful"
+  },
+  "Critical Up": {
+    "ids": {"I": 3435, "II": 3522, "III": 3604, "IV": 3677, "V": 3726},
+    "classification": "useful"
+  },
+  "Damage Heal": {
+    "ids": {"I": 3396, "II": 3262, "III": 3489, "IV": 3576, "V": 3658, "VI": 3264},
+    "classification": "filler"
+  },
+  "Daze Plus": {
+    "ids": {"II": 3224, "IV": 3502, "V": 3589, "VI": 3226},
+    "classification": "useful"
+  },
+  "Daze Resist": {
+    "ids": {"I": 3443, "II": 3530, "III": 3612, "IV": 3685, "V": 3734, "VI": 3151},
+    "classification": "useful"
+  },
+  "Daze Tension": {
+    "ids": {"III": 3495, "IV": 3582, "V": 3664},
+    "classification": "filler"
+  },
+  "Daze Up": {
+    "ids": {"II": 3461, "III": 3548, "IV": 3630, "V": 3703},
+    "classification": "filler"
+  },
+  "Debuff Plus": {
+    "ids": {"II": 3251, "IV": 3252, "V": 3508, "VI": 3253},
+    "classification": "filler"
+  },
+  "Debuff Resist": {
+    "ids": {"II": 3220, "III": 3221, "IV": 3222, "V": 3510, "VI": 3223},
+    "classification": "useful"
+  },
+  "Divine Protect": {
+    "ids": {"II": 3204, "III": 3205, "IV": 3504, "V": 3591, "VI": 3207},
+    "classification": "filler"
+  },
+  "Double Attack": {
+    "ids": {"II": 3463, "III": 3550, "IV": 3632, "V": 3705},
+    "classification": "useful"
+  },
+  "Earth Cloak": {
+    "ids": {"II": 3459, "III": 3546, "IV": 3628, "V": 3701, "VI": 3381},
+    "classification": "filler"
+  },
+  "Electric Plus": {
+    "ids": {"III": 3475, "IV": 3562, "V": 3644},
+    "classification": "filler"
+  },
+  "Ether Def Down": {
+    "ids": {"III": 3493, "IV": 3580, "V": 3662},
+    "classification": "filler"
+  },
+  "Ether Def Up": {
+    "ids": {"I": 3428, "II": 3515, "III": 3597, "IV": 3670, "V": 3719},
+    "classification": "filler"
+  },
+  "Ether Down": {
+    "ids": {"II": 3471, "III": 3558, "IV": 3640, "V": 3713},
+    "classification": "filler"
+  },
+  "Ether Protect": {
+    "ids": {"I": 3429, "II": 3516, "III": 3598, "IV": 3671, "V": 3720, "VI": 3235},
+    "classification": "filler"
+  },
+  "Ether Up": {
+    "ids": {"I": 3440, "II": 3527, "III": 3609, "IV": 3682, "V": 3731, "VI": 3115},
+    "classification": "useful"
+  },
+  "EXP Up": {
+    "ids": {"I": 3254, "III": 3348, "IV": 3333, "V": 3349, "VI": 3350},
+    "classification": "useful"
+  },
+  "Fall Defence": {
+    "ids": {"I": 3445, "II": 3532, "III": 3614, "IV": 3687, "V": 3736, "VI": 3375},
+    "classification": "filler"
+  },
+  "First Attack Plus": {
+    "ids": {"I": 3441, "II": 3528, "III": 3610, "IV": 3683, "V": 3732},
+    "classification": "filler"
+  },
+  "Good Footing": {
+    "ids": {"I": 3451, "II": 3538, "III": 3620, "IV": 3693, "V": 3742, "VI": 3195},
+    "classification": "filler"
+  },
+  "Haste": {
+    "ids": {"II": 3239, "IV": 3240, "V": 3507, "VI": 3241},
+    "classification": "useful"
+  },
+  "Heat Sink": {
+    "ids": {"III": 3359, "V": 3360, "VI": 3361},
+    "classification": "useful"
+  },
+  "HP Steal": {
+    "ids": {"II": 3422, "III": 3290, "IV": 3497, "V": 3584, "VI": 3292},
+    "classification": "filler"
+  },
+  "HP Up": {
+    "ids": {"I": 3436, "II": 3523, "III": 3605, "IV": 3678, "V": 3727, "VI": 3395},
+    "classification": "useful"
+  },
+  "Initial Tension": {
+    "ids": {"I": 3425, "II": 3512, "III": 3594, "IV": 3667, "V": 3716, "VI": 3344},
+    "classification": "filler"
+  },
+  "Lightning Attack": {
+    "ids": {"II": 3293, "IV": 3498, "V": 3585, "VI": 3295},
+    "classification": "filler"
+  },
+  "Lock-On Resist": {
+    "ids": {"II": 3176, "III": 3485, "IV": 3572, "V": 3654, "VI": 3179},
+    "classification": "useful"
+  },
+  "Muscle Up": {
+    "ids": {"I": 3432, "II": 3519, "III": 3601, "IV": 3674, "V": 3723},
+    "classification": "useful"
+  },
+  "Night Vision": {
+    "ids": {"II": 3457, "III": 3544, "IV": 3626, "V": 3699, "VI": 3250},
+    "classification": "useful"
+  },
+  "Paralysis": {
+    "ids": {"II": 3271, "III": 3551, "IV": 3272, "V": 3706},
+    "classification": "filler"
+  },
+  "Paralysis Resist": {
+    "ids": {"I": 3449, "II": 3536, "III": 3618, "IV": 3691, "V": 3740, "VI": 3219},
+    "classification": "useful"
+  },
+  "Phys Def Down": {
+    "ids": {"III": 3474, "IV": 3561, "V": 3643},
+    "classification": "filler"
+  },
+  "Physical Protect": {
+    "ids": {"II": 3458, "III": 3545, "IV": 3627, "V": 3700, "VI": 3247},
+    "classification": "filler"
+  },
+  "Pierce Resist": {
+    "ids": {"II": 3152, "III": 3153, "IV": 3503, "V": 3590, "VI": 3155},
+    "classification": "filler"
+  },
+  "Poison Attack": {
+    "ids": {"II": 3330, "III": 3473, "IV": 3560, "V": 3642, "VI": 3332},
+    "classification": "filler"
+  },
+  "Poison Defence": {
+    "ids": {"I": 3439, "II": 3526, "III": 3608, "IV": 3681, "V": 3730, "VI": 3211},
+    "classification": "filler"
+  },
+  "Poison Plus": {
+    "ids": {"II": 3472, "III": 3559, "IV": 3641, "V": 3714},
+    "classification": "filler"
+  },
+  "Quick Step": {
+    "ids": {"I": 3447, "II": 3534, "III": 3616, "IV": 3689, "V": 3738},
+    "classification": "useful"
+  },
+  "Recovery Up": {
+    "ids": {"I": 3438, "II": 3525, "III": 3607, "IV": 3680, "V": 3729, "VI": 3258},
+    "classification": "filler"
+  },
+  "Revival HP Up": {
+    "ids": {"III": 3340, "IV": 3501, "V": 3588},
+    "classification": "filler"
+  },
+  "Sleep Resist": {
+    "ids": {"II": 3465, "III": 3552, "IV": 3634, "V": 3707, "VI": 3163},
+    "classification": "useful"
+  },
+  "Slow": {
+    "ids": {"III": 3275, "IV": 3276, "V": 3586},
+    "classification": "filler"
+  },
+  "Slow Resist": {
+    "ids": {"I": 3427, "II": 3514, "III": 3596, "IV": 3669, "V": 3718, "VI": 3167},
+    "classification": "useful"
+  },
+  "Spike": {
+    "ids": {"II": 3311, "III": 3482, "IV": 3569, "V": 3651},
+    "classification": "filler"
+  },
+  "Spike Defence": {
+    "ids": {"I": 3452, "II": 3539, "III": 3621, "IV": 3694, "V": 3743, "VI": 3215},
+    "classification": "useful"
+  },
+  "Strength Down": {
+    "ids": {"II": 3466, "III": 3553, "IV": 3635, "V": 3708},
+    "classification": "filler"
+  },
+  "Strength Up": {
+    "ids": {"I": 3424, "II": 3511, "III": 3593, "IV": 3666, "V": 3715, "VI": 3109},
+    "classification": "useful"
+  },
+  "Talent Boost": {
+    "ids": {"III": 3357, "V": 3506},
+    "classification": "filler"
+  },
+  "Tension Swing": {
+    "ids": {"II": 3462, "III": 3549, "IV": 3631, "V": 3704},
+    "classification": "filler"
+  },
+  "Terrain Defence": {
+    "ids": {"II": 3460, "III": 3547, "IV": 3629, "V": 3702, "VI": 3389},
+    "classification": "filler"
+  },
+  "Topple Plus": {
+    "ids": {"II": 3242, "III": 3494, "IV": 3581, "V": 3663, "VI": 3244},
+    "classification": "useful"
+  },
+  "Topple Resist": {
+    "ids": {"I": 3446, "II": 3533, "III": 3615, "IV": 3688, "V": 3737, "VI": 3191},
+    "classification": "useful"
+  },
+  "Topple Up": {
+    "ids": {"II": 3325, "III": 3488, "IV": 3575, "V": 3657},
+    "classification": "filler"
+  },
+  "Unbeatable": {
+    "ids": {"III": 3365, "IV": 3505, "V": 3592, "VI": 3367},
+    "classification": "filler"
+  },
+  "Weapon Power": {
+    "ids": {"II": 3230, "III": 3490, "IV": 3577, "V": 3659, "VI": 3232},
+    "classification": "filler"
+  }
+}

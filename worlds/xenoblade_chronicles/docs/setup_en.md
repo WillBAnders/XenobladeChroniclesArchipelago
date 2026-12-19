@@ -50,3 +50,5 @@ Game-specific YAML options are fully documented in the player config file (see a
       only items that have not been received, so switching between old/new saves _for the same server_ is supported. In
       other words, reloading saves made from the same "game" is fine but do not load saves from other servers.
     - Dolphin's `Export Wii Save` option (right-click the game, not a preset) can be used to maintain additional saves.
+ 4. View client commands/documentation with `/xc [subcommand] --help/-h`, e.g. `/xc --help` or `/xc patch -h`.
+    - The client also supports debug commands separately with `/xcdebug` - **use at your own risk**.

@@ -1,4 +1,5 @@
 import argparse
+from collections import Counter
 from CommonClient import ClientCommandProcessor
 import contextlib
 import io
@@ -6,8 +7,11 @@ from MultiServer import mark_raw
 from pathlib import Path
 import settings
 import shlex
+from Utils import get_intended_text
 from . import patch
-from ..data import AREAS, LANDMARKS, UNIQUES
+from ..data import AREAS, ARTS, COLLECTOPAEDIA, LANDMARKS, UNIQUES, BOSSES
+from ..items import ID_TO_NAME as ITEM_ID_TO_NAME
+from ..locations import NAME_TO_ID as LOCATION_NAME_TO_ID
 from ..world import XenobladeChroniclesWorld
 
 class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
@@ -22,7 +26,12 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
           help="Install the Riivolution patch (`/xc patch --help` for details).",
           description="Install the Riivolution patch to Dolphin's Riivolution folder (right-click game -> `Start with Riivolution Patches...` -> `Open Riivolution XML...`).",
         )
-        parser_patch.add_argument("riivolution_path", type=str, nargs="*", action=SpacedOrQuotedString)
+        parser_patch.add_argument("riivolution_path", type=str, nargs="*", action=SpacedOrQuotedString, help="Dolphin's Riivolution folder path, defaulting to the last used path.")
+        parser_tracker = subparsers.add_parser("tracker",
+          help="Display information on received items and checked locations.",
+          description="Display information on received items (Areas/Arts) and checked locations for an area (Landmarks, Unique Monsters, & Collectopaedia).",
+        )
+        parser_tracker.add_argument("area", type=str, nargs="*", action=SpacedOrQuotedString, help="Area of displayed locations, defaulting to current area in-game.")
         if (args := self.parse(parser, arguments)) is not None:
             getattr(self, f"xc_{args.pop("subcommand")}")(**args)
 
@@ -42,6 +51,33 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
             self.output(f" 2. Verify that the `Xenoblade Chronicles Archipelago.xml` patch is listed and `Enabled`.")
             self.output(f" 3. Select `Start`, or `Save as Preset...` to save a Game Mod preset that can be launched directly.")
 
+    def xc_tracker(self, area: str):
+        if not self.ctx.dolphin.state or self.ctx.slot is None:
+            self.output("Tracker commands require Dolphin and the server to be connected.")
+            return
+        area = area or self.ctx.dolphin.state["current_area"]
+        area, area_usable, area_response = get_intended_text(area, AREAS.keys())
+        if not area_usable:
+            self.output(f"Invalid area: {area_response}.")
+            return
+        copies_received = Counter(ITEM_ID_TO_NAME[item.item] for item in self.ctx.items_received)
+        areas_unlocked = min(copies_received["Area"], len(AREAS))
+        self.output(f"Areas: {areas_unlocked}/{len(AREAS)} unlocked (Current: {list(AREAS)[areas_unlocked - 1]})")
+        arts_learned = [name for name in ARTS if copies_received[name]]
+        arts_intermediate = [name for name in arts_learned if len(ARTS[name]["manuals"]) >= 1 and copies_received[name] >= 2]
+        arts_advanced = [name for name in arts_intermediate if len(ARTS[name]["manuals"]) >= 2 and copies_received[name] >= 3]
+        self.output(f"Arts: {len(arts_learned)}/{len(ARTS)} unlocked (Intermediate: {len(arts_intermediate)}, Advanced: {len(arts_advanced)})")
+        self.output(f"{area} Locations (*total*, not in-logic):")
+        regions = AREAS[area]["regions"]
+        self.output_tracker_locations("Landmarks", {name: name for name, landmark in LANDMARKS.items() if landmark["region"] in regions})
+        self.output_tracker_locations("Bosses", {name: name for name, boss in BOSSES.items() if boss["region"] in regions})
+        self.output_tracker_locations("Unique Monsters", {name: name for name, unique in UNIQUES.items() if unique["region"] in regions})
+        self.output_tracker_locations("Collectopaedia Pages", {f"{name} {category}": category for name, page in COLLECTOPAEDIA.items() if page["region"] in regions for category in page["categories"]})
+
+    def output_tracker_locations(self, title: str, locations: dict[str, str]):
+        missing = [display for name, display in locations.items() if LOCATION_NAME_TO_ID[name] not in self.ctx.checked_locations]
+        self.output(f" - {title}: {len(locations) - len(missing)}/{len(locations)}{f" (Missing: {', '.join(missing)})" if missing else ""}")
+
     @mark_raw
     def _cmd_xcdebug(self, arguments: str = ""):
         """Debug commands for Xenoblade Chronicles, run /xcdebug --help for usage."""
@@ -51,10 +87,6 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
         parser = argparse.ArgumentParser("/xcdebug")
         subparsers = parser.add_subparsers(dest="subcommand", required=True)
         parser_state = subparsers.add_parser("state", help="View dolphin state items.")
-        parser_landmarks = subparsers.add_parser("landmarks", help="View specific area/map landmarks.")
-        parser_landmarks.add_argument("filter", type=str, nargs="*", action=SpacedOrQuotedString)
-        parser_uniques = subparsers.add_parser("uniques", help="View specific area/map uniques.")
-        parser_uniques.add_argument("filter", type=str, nargs="*", action=SpacedOrQuotedString)
         parser_give_item = subparsers.add_parser("give_item", help="Queue give_item call.")
         parser_give_item.add_argument("item_id", type=int)
         parser_give_item.add_argument("quantity", type=int, nargs="?", default=1)
@@ -74,23 +106,6 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
                     self.output(f" - {key}[{i:03}:{i + 128}]: 0x{int(bits, 2):032X}")
             else:
                 self.output(f" - {key}: {value}")
-
-    def xcdebug_landmarks(self, filter: str = None):
-        self.xcdebug_flags("Landmarks", LANDMARKS, "landmarks", "id", filter)
-
-    def xcdebug_uniques(self, filter: str = None):
-        self.xcdebug_flags("Unique Monsters", UNIQUES, "uniques", "flag", filter)
-
-    def xcdebug_flags(self, title: str, data: dict, state_key: str, data_key: str, filter: str):
-        filter = filter or str(self.ctx.dolphin.state["current_map"])
-        regions = [region for name, area in AREAS.items() if filter in [name, str(area["map"])] for region in area["regions"]]
-        if not regions:
-            self.output(f"Invalid area/map filter: {filter}.")
-            return
-        self.output(f"{title}:")
-        for name, value in data.items():
-            if value["region"] in regions:
-                self.output(f" - {name}: {self.ctx.dolphin.state[state_key][value[data_key]]}")
 
     def xcdebug_give_item(self, item_id: int, quantity: int):
         self.ctx.dolphin.give_item(item_id, quantity)

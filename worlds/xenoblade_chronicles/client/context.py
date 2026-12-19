@@ -17,6 +17,7 @@ class XenobladeChroniclesContext(CommonContext):
     def __init__(self, connect, username, password):
         super().__init__(connect, password)
         self.username = username
+        self.slot_data = {}
         self.server_task = asyncio.create_task(server_loop(self), name="server loop")
         self.dolphin = Dolphin(self)
         self.dolphin_task = asyncio.create_task(self.dolphin.loop(), name="dolphin loop")
@@ -28,7 +29,9 @@ class XenobladeChroniclesContext(CommonContext):
 
     def on_package(self, cmd, args) -> None:
         match cmd:
-            case "Connected": self.logger.info("Connected!")
+            case "Connected":
+                self.logger.info("Server connected successfully.")
+                self.slot_data = args["slot_data"]
 
     async def check(self):
         locations = set()

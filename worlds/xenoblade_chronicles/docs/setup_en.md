@@ -36,7 +36,7 @@
 ## Client Usage/Connection
 
 For instructions on generating/hosting a game, see [Archipelago's guide](https://archipelago.gg/tutorial/Archipelago/setup_en#generating-a-game).
-There are currently no game-specific YAML options.
+Game-specific YAML options are fully documented in the player config file (see also [Overview](en_Xenoblade%20Chronicles.md)).
 
  1. Open the client and ensure it connects to the game - see [Riivolution Patch Installation](#riivolution-patch-installation).
     - The client is _fail-open_, meaning that the client does not lock any behavior until the server is connected and

@@ -28,11 +28,22 @@ class Item(ArchipelagoItem):
 def create(world):
     precollected = {}
     precollected["Area"] = 1 # Colony 9
-    precollected["Monado Enchant"] = 1 # Art Menus require 1 art; Enchant helps early-game quality of life
-    for arts in CHARACTER_ARTS.values():
-        starting = [name for name in arts if ITEMS[name].classification != ItemClassification.progression]
-        for name in world.random.sample(starting, 2): # 2 non-progression arts (thus non-Monado)
-            precollected[name] = 1
+    # Art Menus require at least 1 set art (including Monado arts).
+    for character, arts in CHARACTER_ARTS.items():
+        if world.options.game_balancing == "recommended":
+            # Starts with 2 arts, one damage (summon for Melia) and the other non-progressive (heal for Sharla).
+            selected_damage = world.random.choice([name for name in arts if ARTS[name]["game_balancing"] == "damage"])
+            precollected[selected_damage] = 1
+            if character == "Sharla":
+                precollected[world.random.choice([name for name in arts if ARTS[name]["game_balancing"] == "heal"])] = 1
+            else:
+                precollected[world.random.choice([name for name in arts if ARTS[name]["game_balancing"] is not None and name != selected_damage])] = 1
+            if character == "Shulk":
+                precollected["Monado Enchant"] = 1 # Always start with Monado Enchant for quality of life.
+        else:
+            precollected[world.random.choice([name for name in arts if ITEMS[name].classification != ItemClassification.progression])] = 1
+            if character == "Shulk":
+                precollected[world.random.choice([name for name in arts if "Monado" in name])] = 1
     for name, quantity in precollected.items():
         for _ in range(quantity):
             world.multiworld.push_precollected(world.create_item(name))

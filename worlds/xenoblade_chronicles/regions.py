@@ -13,8 +13,18 @@ for area in AREAS.values():
         REGIONS[name] = Data(data["connects"])
 
 def create(world):
-    regions = {name: Region(name, world.player, world.multiworld) for name in REGIONS}
+    match world.options.goal.current_key:
+        case "metal_face": goal_region = "Prison Island"
+        case "yaldabaoth": goal_region = "Agniratha"
+        case "zanza" | _: goal_region = "Memory Space"
+    regions = {}
+    for name in list(REGIONS)[:list(REGIONS).index(goal_region) + 1]:
+        if goal_region in ["Prison Island", "Agniratha"] and (name in REGIONS[goal_region].connects or name in REGIONS["Mechonis Core"].connects):
+            continue
+        regions[name] = Region(name, world.player, world.multiworld)
     for name, region in regions.items():
         for connect in REGIONS[name].connects:
+            if connect not in regions:
+                continue
             region.connect(regions[connect], connect)
     world.multiworld.regions += regions.values()

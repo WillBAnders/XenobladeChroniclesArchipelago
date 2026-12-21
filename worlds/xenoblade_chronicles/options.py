@@ -1,6 +1,19 @@
 from dataclasses import dataclass
 from Options import Choice, PerGameCommonOptions
 
+class Goal(Choice):
+    """
+    The boss required to complete the game. Earlier bosses have fewer locations and thus fewer/weaker items.
+     - metal_face: Metal Face (Prison Island). ~50% of locations, limited intermediate manuals and no filler gems.
+     - yaldabaoth: Yaldabaoth (Agniratha). ~80% of locations, limited advanced manuals and filler gems.
+     - zanza: Zanza (Memory Space). 100% of locations, all art manuals and filler gems.
+    """
+    display_name = "Goal"
+    option_metal_face = 0
+    option_yaldabaoth = 1
+    option_zanza = 2
+    default = option_zanza
+
 class GameBalancing(Choice):
     """
     Adjustments for generation/item randomization intended for better game balance and difficulty scaling.
@@ -18,4 +31,5 @@ class GameBalancing(Choice):
 
 @dataclass
 class XenobladeChroniclesOptions(PerGameCommonOptions):
+    goal: Goal
     game_balancing: GameBalancing

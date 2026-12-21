@@ -2,8 +2,13 @@ from rule_builder.rules import CanReachLocation, CanReachRegion, Has, True_
 from .data import AREAS, BOSSES, LANDMARKS, UNIQUES
 
 def set(world):
+    regions = {region.name for region in world.get_regions()}
+    locations = {location.name for location in world.get_locations()}
+
     for aindex, area in enumerate(AREAS.values()):
         for rindex, name in enumerate(area["regions"]):
+            if name not in regions:
+                continue
             rule = True_()
             if rindex == 0:
                 rule &= Has("Area", aindex + 1)
@@ -19,6 +24,8 @@ def set(world):
             world.set_rule(world.get_entrance(name), rule)
 
     for name in BOSSES:
+        if name not in locations:
+            continue
         rule = True_()
         match name:
             case "Mysterious Face": rule &= Has("Mechon M71 Defeated")
@@ -37,13 +44,17 @@ def set(world):
         world.set_rule(world.get_location(name), rule)
         world.set_rule(world.get_location(f"{name} Defeated"), rule)
 
-    for name, landmark in LANDMARKS.items():
+    for name in LANDMARKS:
+        if name not in locations:
+            continue
         rule = True_()
         match name:
             case "Imperial Villa": rule &= Has("Tyrea Defeated")
         world.set_rule(world.get_location(name), rule)
 
     for name, unique in UNIQUES.items():
+        if name not in locations:
+            continue
         rule = True_()
         match unique["level"]:
             # Best-effort level thresholds based on the highest level unique
@@ -65,4 +76,7 @@ def set(world):
             case l if l > 10: rule &= CanReachLocation("Metal Face (Colony 9)")
         world.set_rule(world.get_location(name), rule)
 
-    world.set_completion_rule(Has("Zanza (Memory Space) Defeated"))
+    match world.options.goal.current_key:
+        case "metal_face": world.set_completion_rule(Has("Metal Face (Prison Island) Defeated"))
+        case "yaldabaoth": world.set_completion_rule(Has("Yaldabaoth (Agniratha) Defeated"))
+        case "zanza" | _: world.set_completion_rule(Has("Zanza (Memory Space) Defeated"))

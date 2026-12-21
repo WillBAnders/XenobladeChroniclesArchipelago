@@ -25,8 +25,17 @@ class Location(ArchipelagoLocation):
     game = "Xenoblade Chronicles"
 
 def create(world):
+    regions = {region.name: region for region in world.get_regions()}
     for name, data in LOCATIONS.items():
-        region = world.get_region(data.region)
+        if not (region := regions.get(data.region)):
+            continue
+        elif name in ["Sureny Telethia (Colony 6)", "Sani Telethia"] and world.options.goal.current_key != "zanza":
+            continue
+        elif unique := UNIQUES.get(name):
+            match world.options.goal.current_key:
+                case "metal_face" if unique["level"] > 44: continue
+                case "yaldabaoth" if unique["level"] > 70: continue
+                case "zanza" | _: pass
         if data.event:
             region.add_event(name, name, location_type=Location, item_type=items.Item)
         else:

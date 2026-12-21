@@ -11,13 +11,13 @@ ITEMS = {}
 ITEMS["Area"] = Data(ItemClassification.progression, quantity=len(AREAS))
 for name, art in ARTS.items():
     classification = ItemClassification.progression if "Monado" in name or art["type"] in ["Break", "Topple"] else ItemClassification.useful
-    quantity = 1 + len(art["manuals"]) # base art + manuals
+    quantity = 1 + len(art["manuals"]) # base art + manuals, manuals are itempool-dependent
     ITEMS[name] = Data(classification, quantity)
 for name in BONUSES:
-    ITEMS[name] = Data(ItemClassification.filler, quantity=0) # filler only
+    ITEMS[name] = Data(ItemClassification.filler, quantity=0) # itempool-dependent
 for name, gem in GEMS.items():
     classification = ItemClassification[gem["classification"]]
-    quantity = 2 if classification == ItemClassification.useful else 1 # 2 copies of useful gems, progressive
+    quantity = 2 if classification == ItemClassification.useful else 0 # 2 copies of useful, else itempool-dependent
     ITEMS[name] = Data(classification, quantity)
 NAME_TO_ID = {name: index + 1 for index, name in enumerate(ITEMS.keys())}
 ID_TO_NAME = {id: name for name, id in NAME_TO_ID.items()}
@@ -50,7 +50,27 @@ def create(world):
 
     itempool = []
     for name, item in ITEMS.items():
-        itempool += [world.create_item(name) for _ in range(precollected.get(name, 0), item.quantity)]
+        quantity = item.quantity
+        if name == "Area":
+            match world.options.goal.current_key:
+                case "metal_face": quantity = list(AREAS).index("Prison Island") + 1
+                case "yaldabaoth": quantity = list(AREAS).index("Agniratha") + 1
+                case "zanza" | _: pass
+        elif art := ARTS.get(name):
+            # Limit art manuals by goal: Metal Face = select Intermediate, Yaldabaoth = Intermediate + select Advanced.
+            match world.options.goal.current_key:
+                case "metal_face" if art["character"] == "Fiora": quantity = 0
+                case "metal_face": quantity = min(quantity, 1 + int(item.classification == ItemClassification.progression or art["game_balancing"] in ["damage", "heal"]))
+                case "yaldabaoth": quantity = min(quantity, 2 + int(item.classification == ItemClassification.progression or art["game_balancing"] in ["damage", "heal"]))
+                case "zanza" | _: pass
+        itempool += [world.create_item(name) for _ in range(precollected.get(name, 0), quantity)]
+    # Limit filler gems by goal: Metal Face = none, Yaldabaoth = 50%.
+    filler_gems = [name for name, gem in GEMS.items() if gem["classification"] == "filler"]
+    match world.options.goal.current_key:
+        case "metal_face": filler_gems = []
+        case "yaldabaoth": filler_gems = world.random.sample(filler_gems, len(filler_gems) // 2)
+        case "zanza" | _: pass
+    itempool += [world.create_item(name) for name in filler_gems]
     itempool += [world.create_item(world.get_filler_item_name()) for _ in range(len(world.multiworld.get_unfilled_locations(world.player)) - len(itempool))]
     world.multiworld.itempool += itempool
 

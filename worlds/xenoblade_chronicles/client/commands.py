@@ -61,12 +61,18 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
             self.output(f"Invalid area: {area_response}.")
             return
         copies_received = Counter(ITEM_ID_TO_NAME[item.item] for item in self.ctx.items_received)
-        areas_unlocked = min(copies_received["Area"], len(AREAS))
-        self.output(f"Areas: {areas_unlocked}/{len(AREAS)} unlocked (Current: {list(AREAS)[areas_unlocked - 1]})")
-        arts_learned = [name for name in ARTS if copies_received[name]]
+        match self.ctx.slot_data["goal"]:
+            case "metal_face": goal_area = "Prison Island"
+            case "yaldabaoth": goal_area = "Agniratha"
+            case "zanza" | _: goal_area = "Memory Space"
+        areas = list(AREAS)[:list(AREAS).index(goal_area) + 1]
+        areas_unlocked = min(copies_received["Area"], len(areas))
+        self.output(f"Areas: {areas_unlocked}/{len(areas)} unlocked (Current: {areas[areas_unlocked - 1]})")
+        arts = [name for name, art in ARTS.items() if not (self.ctx.slot_data["goal"] == "metal_face" and art["character"] == "Fiora")]
+        arts_learned = [name for name in arts if copies_received[name]]
         arts_intermediate = [name for name in arts_learned if len(ARTS[name]["manuals"]) >= 1 and copies_received[name] >= 2]
         arts_advanced = [name for name in arts_intermediate if len(ARTS[name]["manuals"]) >= 2 and copies_received[name] >= 3]
-        self.output(f"Arts: {len(arts_learned)}/{len(ARTS)} unlocked (Intermediate: {len(arts_intermediate)}, Advanced: {len(arts_advanced)})")
+        self.output(f"Arts: {len(arts_learned)}/{len(arts)} unlocked (Intermediate: {len(arts_intermediate)}, Advanced: {len(arts_advanced)})")
         self.output(f"{area} Locations (*total*, not in-logic):")
         regions = AREAS[area]["regions"]
         self.output_tracker_locations("Landmarks", {name: name for name, landmark in LANDMARKS.items() if landmark["region"] in regions})
@@ -75,6 +81,7 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
         self.output_tracker_locations("Collectopaedia Pages", {f"{name} {category}": category for name, page in COLLECTOPAEDIA.items() if page["region"] in regions for category in page["categories"]})
 
     def output_tracker_locations(self, title: str, locations: dict[str, str]):
+        locations = {name: display for name, display in locations.items() if LOCATION_NAME_TO_ID[name] in self.ctx.server_locations}
         missing = [display for name, display in locations.items() if LOCATION_NAME_TO_ID[name] not in self.ctx.checked_locations]
         self.output(f" - {title}: {len(locations) - len(missing)}/{len(locations)}{f" (Missing: {', '.join(missing)})" if missing else ""}")
 

@@ -41,9 +41,13 @@ class XenobladeChroniclesContext(CommonContext):
         locations |= {LOCATION_NAME_TO_ID[name] for name, unique in UNIQUES.items() if self.dolphin.state["uniques"][unique["flag"]]}
         locations |= {LOCATION_NAME_TO_ID[f"{name} {category}"] for name, page in COLLECTOPAEDIA.items() for category, ids in page["categories"].items() if all(self.dolphin.state["collectopaedia"][id] for id in ids)}
         await self.check_locations(locations)
-        if LOCATION_NAME_TO_ID["Zanza (Memory Space)"] in locations and not self.finished_game:
-            self.finished_game = True # debounces update & resends on reconnect
-            await self.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
+        if self.slot is not None and not self.finished_game:
+            match self.slot_data["goal"]:
+                case "metal_face": self.finished_game = LOCATION_NAME_TO_ID["Metal Face (Prison Island)"] in locations
+                case "yaldabaoth": self.finished_game = LOCATION_NAME_TO_ID["Yaldabaoth (Agniratha)"] in locations
+                case "zanza" | _: self.finished_game = LOCATION_NAME_TO_ID["Zanza (Memory Space)"] in locations
+            if self.finished_game:
+                await self.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
 
     def locked_areas(self) -> set[str]:
         locked_areas = set()

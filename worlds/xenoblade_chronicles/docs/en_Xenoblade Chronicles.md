@@ -6,8 +6,8 @@ See [Setup](setup_en.md) for instructions on setting up and playing the game.
 
 ## Randomization
 
- - Goal: Defeat Zanza.
- - Areas (items): Unlocked progressively in story order, with all Area items required to reach Zanza.
+ - Goal: Defeat Metal Face (~50%), Yaldabaoth (~80%), or Zanza (100%), configured by `goal`.
+ - Areas (items): Unlocked progressively in story order, with all copies required to reach the goal.
    - Access to locked areas is restricted by disabling affected story cutscene zones, exits/warps, environment
      interactions (e.g. buttons/teleporters), or NPCs (which turn invisible). Locations blocked by these restrictions
      are considered part of the next Area (e.g. Gold Face in Galahad Fortress requires Fallen Arm).

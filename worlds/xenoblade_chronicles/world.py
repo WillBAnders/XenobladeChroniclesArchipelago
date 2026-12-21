@@ -29,4 +29,7 @@ class XenobladeChroniclesWorld(World):
         rules.set(self)
 
     def fill_slot_data(self) -> dict:
-        return {"game_balancing": self.options.game_balancing.current_key}
+        return {
+            "goal": self.options.goal.current_key,
+            "game_balancing": self.options.game_balancing.current_key,
+        }

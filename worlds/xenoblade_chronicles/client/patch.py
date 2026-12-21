@@ -112,7 +112,7 @@ def give_item_call_data(item_id: int, quantity: int) -> bytes:
     return struct.pack(">IxxHIII", GIVE_ITEM_ADDRESS, item_id, quantity, 0, 0)
 
 GIVE_XPAPSP_ADDRESS = 0x800A2BD0 # giveXpApSp(character, u32 xp, u16 ap, u16 sp)
-# Note: Homs Fiora (character_id 3) receives double SP and is skipped when scenario >= 29
+# Note: Fiora (character_id 3) receives double SP and is skipped when scenario >= 29
 def give_xpapsp_call_data(character_address: int, xp: int, ap: int, sp: int) -> bytes:
     return struct.pack(">IIIxxHxxH", GIVE_XPAPSP_ADDRESS, character_address, xp, ap, sp)
 

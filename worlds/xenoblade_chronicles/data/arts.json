@@ -225,28 +225,28 @@
   },
   "Power Smash": {
     "id": 37,
-    "character": "Fiora (Homs)",
+    "character": "Fiora",
     "type": "Physical",
     "game_balancing": "damage",
     "manuals": []
   },
   "Screw Edge": {
     "id": 38,
-    "character": "Fiora (Homs)",
+    "character": "Fiora",
     "type": "Break",
     "game_balancing": null,
     "manuals": []
   },
   "Hidden Thorn": {
     "id": 39,
-    "character": "Fiora (Homs)",
+    "character": "Fiora",
     "type": "Daze",
     "game_balancing": "damage",
     "manuals": []
   },
   "Lacerate": {
     "id": 40,
-    "character": "Fiora (Homs)",
+    "character": "Fiora",
     "type": "Physical",
     "game_balancing": "damage",
     "manuals": []
@@ -701,112 +701,112 @@
   },
   "Double Blade": {
     "id": 128,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Physical",
     "game_balancing": "damage",
     "manuals": [2880, 2896]
   },
   "Healing Energy": {
     "id": 129,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Aura",
     "game_balancing": "other",
     "manuals": [2881, 2897]
   },
   "Spear Blade": {
     "id": 130,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Physical",
     "game_balancing": "damage",
     "manuals": [2882, 2898]
   },
   "Cross Impact": {
     "id": 131,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Daze",
     "game_balancing": "damage",
     "manuals": [2883, 2899]
   },
   "Speed Shift": {
     "id": 132,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Aura",
     "game_balancing": "other",
     "manuals": [2884, 2900]
   },
   "Zero Gravity": {
     "id": 133,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Ether",
     "game_balancing": "damage",
     "manuals": [2885, 2901]
   },
   "Lock-On": {
     "id": 134,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Aura",
     "game_balancing": "other",
     "manuals": [2886, 2902]
   },
   "Ether Drain": {
     "id": 135,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Ether",
     "game_balancing": "other",
     "manuals": [2887, 2903]
   },
   "Double Wind": {
     "id": 136,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Physical",
     "game_balancing": "damage",
     "manuals": [2888, 2904]
   },
   "Mag Storm": {
     "id": 137,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Daze",
     "game_balancing": "damage",
     "manuals": [2889, 2905]
   },
   "Shutdown": {
     "id": 138,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Physical",
     "game_balancing": "damage",
     "manuals": [2890, 2906]
   },
   "Air Fang": {
     "id": 139,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Break",
     "game_balancing": null,
     "manuals": [2891, 2907]
   },
   "Power Drain": {
     "id": 140,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Ether",
     "game_balancing": "other",
     "manuals": [2892, 2908]
   },
-  "Guard Shift (Fiora)": {
+  "Guard Shift (Seven)": {
     "id": 141,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Aura",
     "game_balancing": "other",
     "manuals": [2893, 2909]
   },
   "Second Gear": {
     "id": 142,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Utility",
     "game_balancing": "other",
     "manuals": [2894, 2910]
   },
   "Final Cross": {
     "id": 143,
-    "character": "Fiora",
+    "character": "Seven",
     "type": "Topple",
     "game_balancing": null,
     "manuals": [2895, 2911]

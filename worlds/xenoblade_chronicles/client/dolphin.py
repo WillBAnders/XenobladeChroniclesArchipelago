@@ -324,7 +324,7 @@ MAP_LOCKS = {
 
 SAVE_POINTER_ADDRESS = 0x80663E88
 CHARACTERS_OFFSET = 0x41F0
-CHARACTER_IDS = {"Shulk": 1, "Reyn": 2, "Fiora (Homs)": 3, "Dunban": 4, "Sharla": 5, "Riki": 6, "Melia": 7, "Fiora": 8}
+CHARACTER_IDS = {"Shulk": 1, "Reyn": 2, "Fiora": 3, "Dunban": 4, "Sharla": 5, "Riki": 6, "Melia": 7, "Seven": 8}
 CHARACTER_SIZE = 0x3DD4
 CHARACTER_ART_SETS_OFFSET = 0xE8
 ART_SET_SIZE = 0x49

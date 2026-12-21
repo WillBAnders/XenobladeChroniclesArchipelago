@@ -59,7 +59,7 @@ def create(world):
         elif art := ARTS.get(name):
             # Limit art manuals by goal: Metal Face = select Intermediate, Yaldabaoth = Intermediate + select Advanced.
             match world.options.goal.current_key:
-                case "metal_face" if art["character"] == "Fiora": quantity = 0
+                case "metal_face" if art["character"] == "Seven": quantity = 0
                 case "metal_face": quantity = min(quantity, 1 + int(item.classification == ItemClassification.progression or art["game_balancing"] in ["damage", "heal"]))
                 case "yaldabaoth": quantity = min(quantity, 2 + int(item.classification == ItemClassification.progression or art["game_balancing"] in ["damage", "heal"]))
                 case "zanza" | _: pass

@@ -40,6 +40,11 @@ def create(world):
                 precollected[world.random.choice([name for name in arts if ARTS[name]["game_balancing"] is not None and name != selected_damage])] = 1
             if character == "Shulk":
                 precollected["Monado Enchant"] = 1 # Always start with Monado Enchant for quality of life.
+            elif character == "Fiora":
+                # Split Fiora's remaining 2 arts between early and local_early items to guarantee some use.
+                early, local_early = world.random.sample([name for name in arts if name not in precollected], 2)
+                world.multiworld.early_items[world.player][early] = 1
+                world.multiworld.local_early_items[world.player][local_early] = 1
         else:
             precollected[world.random.choice([name for name in arts if ITEMS[name].classification != ItemClassification.progression])] = 1
             if character == "Shulk":

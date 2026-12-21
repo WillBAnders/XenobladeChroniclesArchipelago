@@ -13,8 +13,9 @@ See [Setup](setup_en.md) for instructions on setting up and playing the game.
      are considered part of the next Area (e.g. Gold Face in Galahad Fortress requires Fallen Arm).
  - Arts & Manuals (items): Arts are unlocked in random order; individual Art/Manual ranks are unlocked progressively.
    - Arts: Monado and Break/Topple arts are progression. If `game_balancing` is `recommended`, characters start with 2
-     arts, one damage (summon for Melia) and the other non-progressive (heal for Sharla), and Shulk always starts with
-     Monado Enchant. Otherwise, characters start with only 1 non-progressive art and Shulk with a random Monado art.
+     arts, one damage (summon for Melia) and the other non-progressive (heal for Sharla), Shulk always starts with
+     Monado Enchant, and Fiora's arts are located early in the multiworld (Sphere 1). Otherwise, characters start with
+     only 1 non-progressive art and Shulk with a random Monado art.
    - Manuals: Once the art is learned, additional copies give Intermediate/Advanced manuals (must be read).
  - Bosses (locations): All bosses, as well as other notable story battles (e.g. Mechon M82 Break/Topple tutorial).
    - Defeating a boss is currently determined based on story progress, which may delay location checks. This is most

@@ -18,9 +18,10 @@ class GameBalancing(Choice):
     """
     Adjustments for generation/item randomization intended for better game balance and difficulty scaling.
      - none: No adjustments, all behavior is randomized using only necessary logic.
-     - recommended: Recommenced adjustments, currently:
+     - recommended: All balancing adjustments, currently:
         - Characters start with 2 arts, one damage (summon for Melia) and the other non-progressive (heal for Sharla).
         - Shulk always starts with Monado Enchant for quality of life.
+        - Fiora's non-starter arts are located early in the multiworld (Sphere 1) to guarantee some use.
         - Gem ranks are progressive (+1 rank per copy) and also scale based on story progress (II/III initially, III/IV
           after Metal Face (Prison Island), and IV/V after Yaldabaoth (Agniratha)).
     """

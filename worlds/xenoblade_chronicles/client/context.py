@@ -39,7 +39,7 @@ class XenobladeChroniclesContext(CommonContext):
         locations |= {LOCATION_NAME_TO_ID[name] for name, boss in BOSSES.items() if self.dolphin.state["scenario_flag"] > boss["scenario"]}
         locations |= {LOCATION_NAME_TO_ID[name] for name, landmark in LANDMARKS.items() if self.dolphin.state["landmarks"][landmark["id"]]}
         locations |= {LOCATION_NAME_TO_ID[name] for name, unique in UNIQUES.items() if self.dolphin.state["uniques"][unique["flag"]]}
-        locations |= {LOCATION_NAME_TO_ID[f"{name} {category}"] for name, page in COLLECTOPAEDIA.items() for category, ids in page["categories"].items() if all(self.dolphin.state["collectopaedia"][id] for id in ids)}
+        locations |= {LOCATION_NAME_TO_ID[name] for page in COLLECTOPAEDIA.values() for name, ids in page["categories"].items() if all(self.dolphin.state["collectopaedia"][id] for id in ids)}
         await self.check_locations(locations)
         if self.slot is not None and not self.finished_game:
             match self.slot_data["goal"]:

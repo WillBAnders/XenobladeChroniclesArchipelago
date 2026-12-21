@@ -22,6 +22,8 @@ class GameBalancing(Choice):
         - Characters start with 2 arts, one damage (summon for Melia) and the other non-progressive (heal for Sharla).
         - Shulk always starts with Monado Enchant for quality of life.
         - Fiora's non-starter arts are located early in the multiworld (Sphere 1) to guarantee some use.
+        - Areas where the Collectopaedia requires rare collectables (e.g. Ice Cabbage) have one accessible location
+          containing a random rare collectable, prioritizing those required for categories with progression items.
         - Gem ranks are progressive (+1 rank per copy) and also scale based on story progress (II/III initially, III/IV
           after Metal Face (Prison Island), and IV/V after Yaldabaoth (Agniratha)).
     """

@@ -21,6 +21,9 @@ See [Setup](setup_en.md) for instructions on setting up and playing the game.
    - Defeating a boss is currently determined based on story progress, which may delay location checks. This is most
      notable for Dragon King Alcar as the next story progress is the final teleporter, thus requiring Memory Space.
  - Collectopaedia (locations): Collectopaedia page categories for Areas, i.e. excluding Other.
+   - Rare Collectables (items): If `game_balancing` is `recommended`, areas where the Collectopaedia requires rare
+     collectables (e.g. Ice Cabbage) have one accessible location containing a random rare collectable, prioritizing
+     those required for categories with progression items.
  - Gems (items): Gems are unlocked in random order. If `game_balancing` is `recommended`, gem ranks are progressive (+1
    rank per copy) and also scale based on story progress (II/III initially, III/IV after Metal Face (Prison Island), and
    IV/V after Yaldabaoth (Agniratha)). Otherwise, gem ranks are random.

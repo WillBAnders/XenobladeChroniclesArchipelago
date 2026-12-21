@@ -4,7 +4,7 @@ import dolphin_memory_engine as dme
 import random
 import struct
 from . import patch
-from ..data import AREAS, ARTS, CHARACTER_ARTS, BONUSES, BOSSES, GEMS
+from ..data import AREAS, ARTS, CHARACTER_ARTS, BONUSES, BOSSES, COLLECTABLES, GEMS
 from ..items import ID_TO_NAME as ITEM_ID_TO_NAME
 
 # Exclude Bionis' Interior as it uses the same map as Bionis' Interior (Third Lung) and can be locked via NPCs.
@@ -229,6 +229,11 @@ class Dolphin:
                 else:
                     gem_choices = [gem["ids"][rank] for rank in gem_ranks if rank in gem["ids"]]
                 self.call_queue.append(patch.give_item_call_data(random.choice(gem_choices), 1))
+            elif collectable := COLLECTABLES.get(name):
+                if available_calls < 1:
+                    break
+                available_calls -= 1
+                self.call_queue.append(patch.give_item_call_data(collectable["id"], 1))
             commit_index += 1
             copies_received[name] += 1
         if any(give_xpapsp.values()):

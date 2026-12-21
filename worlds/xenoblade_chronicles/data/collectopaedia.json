@@ -2,200 +2,200 @@
   "Colony 9": {
     "region": "Colony 9",
     "categories": {
-      "Veg": [1, 2, 3, 4],
-      "Fruit": [37, 38],
-      "Flower": [73, 74, 75],
-      "Bug": [145, 146, 147, 148],
-      "Parts": [217, 218],
-      "Strange": [253, 254]
+      "Colony 9 Veg": [1, 2, 3, 4],
+      "Colony 9 Fruit": [37, 38],
+      "Colony 9 Flower": [73, 74, 75],
+      "Colony 9 Bug": [145, 146, 147, 148],
+      "Colony 9 Parts": [217, 218],
+      "Colony 9 Strange": [253, 254]
     }
   },
   "Tephra Cave": {
     "region": "Tephra Cave (Mag Mell Ruins)",
     "categories": {
-      "Fruit": [39, 40, 41],
-      "Flower": [76, 77],
-      "Animal": [109, 110, 111, 112],
-      "Bug": [149, 150, 151],
-      "Nature": [181, 182, 183],
-      "Strange": [255, 256]
+      "Tephra Cave Fruit": [39, 40, 41],
+      "Tephra Cave Flower": [76, 77],
+      "Tephra Cave Animal": [109, 110, 111, 112],
+      "Tephra Cave Bug": [149, 150, 151],
+      "Tephra Cave Nature": [181, 182, 183],
+      "Tephra Cave Strange": [255, 256]
     }
   },
   "Bionis' Leg": {
     "region": "Bionis' Leg",
     "categories": {
-      "Veg": [5, 6, 7, 8],
-      "Fruit": [42, 43, 44, 45],
-      "Bug": [152, 153, 154, 155, 156],
-      "Nature": [184, 185, 186],
-      "Parts": [219, 220],
-      "Strange": [257, 258, 259, 260]
+      "Bionis' Leg Veg": [5, 6, 7, 8],
+      "Bionis' Leg Fruit": [42, 43, 44, 45],
+      "Bionis' Leg Bug": [152, 153, 154, 155, 156],
+      "Bionis' Leg Nature": [184, 185, 186],
+      "Bionis' Leg Parts": [219, 220],
+      "Bionis' Leg Strange": [257, 258, 259, 260]
     }
   },
   "Colony 6": {
     "region": "Colony 6 (Watchpoint Junction)",
     "categories": {
-      "Flower": [78, 79, 80],
-      "Animal": [113, 114, 115],
-      "Strange": [261, 262]
+      "Colony 6 Flower": [78, 79, 80],
+      "Colony 6 Animal": [113, 114, 115],
+      "Colony 6 Strange": [261, 262]
     }
   },
   "Ether Mine": {
     "region": "Ether Mine",
     "categories": {
-      "Animal": [116, 117, 118],
-      "Bug": [157, 158, 159],
-      "Nature": [187, 188, 189],
-      "Parts": [221, 222],
-      "Strange": [263, 264]
+      "Ether Mine Animal": [116, 117, 118],
+      "Ether Mine Bug": [157, 158, 159],
+      "Ether Mine Nature": [187, 188, 189],
+      "Ether Mine Parts": [221, 222],
+      "Ether Mine Strange": [263, 264]
     }
   },
   "Satorl Marsh": {
     "region": "Satorl Marsh",
     "categories": {
-      "Veg": [9, 10, 11, 12],
-      "Flower": [81, 82, 83, 84, 85],
-      "Animal": [119, 120, 121],
-      "Nature": [190, 191, 192, 193, 194],
-      "Parts": [223, 224],
-      "Strange": [265, 266, 267]
+      "Satorl Marsh Veg": [9, 10, 11, 12],
+      "Satorl Marsh Flower": [81, 82, 83, 84, 85],
+      "Satorl Marsh Animal": [119, 120, 121],
+      "Satorl Marsh Nature": [190, 191, 192, 193, 194],
+      "Satorl Marsh Parts": [223, 224],
+      "Satorl Marsh Strange": [265, 266, 267]
     }
   },
   "Makna Forest": {
     "region": "Makna Forest (Great Makna Falls)",
     "categories": {
-      "Veg": [13, 14, 15],
-      "Fruit": [46, 47, 48, 49],
-      "Flower": [86, 87, 88, 89],
-      "Animal": [122, 123, 124, 125],
-      "Bug": [160, 161, 162, 163],
-      "Strange": [268, 269, 270]
+      "Makna Forest Veg": [13, 14, 15],
+      "Makna Forest Fruit": [46, 47, 48, 49],
+      "Makna Forest Flower": [86, 87, 88, 89],
+      "Makna Forest Animal": [122, 123, 124, 125],
+      "Makna Forest Bug": [160, 161, 162, 163],
+      "Makna Forest Strange": [268, 269, 270]
     }
   },
   "Frontier Village": {
     "region": "Frontier Village",
     "categories": {
-      "Fruit": [50, 51],
-      "Bug": [164, 165],
-      "Strange": [271, 272]
+      "Frontier Village Fruit": [50, 51],
+      "Frontier Village Bug": [164, 165],
+      "Frontier Village Strange": [271, 272]
     }
   },
   "Eryth Sea": {
     "region": "Eryth Sea",
     "categories": {
-      "Veg": [16, 17, 18, 19],
-      "Flower": [90, 91, 92, 93, 94],
-      "Animal": [126, 127],
-      "Nature": [195, 196, 197, 198],
-      "Strange": [275, 276]
+      "Eryth Sea Veg": [16, 17, 18, 19],
+      "Eryth Sea Flower": [90, 91, 92, 93, 94],
+      "Eryth Sea Animal": [126, 127],
+      "Eryth Sea Nature": [195, 196, 197, 198],
+      "Eryth Sea Strange": [275, 276]
     }
   },
   "Alcamoth": {
     "region": "Alcamoth",
     "categories": {
-      "Fruit": [52, 53],
-      "Flower": [95, 96],
-      "Strange": [277, 278]
+      "Alcamoth Fruit": [52, 53],
+      "Alcamoth Flower": [95, 96],
+      "Alcamoth Strange": [277, 278]
     }
   },
   "High Entia Tomb": {
     "region": "High Entia Tomb",
     "categories": {
-      "Bug": [166, 167],
-      "Parts": [225, 226, 227],
-      "Strange": [273, 274]
+      "High Entia Tomb Bug": [166, 167],
+      "High Entia Tomb Parts": [225, 226, 227],
+      "High Entia Tomb Strange": [273, 274]
     }
   },
   "Valak Mountain": {
     "region": "Valak Mountain",
     "categories": {
-      "Veg": [20, 21, 22, 23],
-      "Fruit": [58, 59, 60, 61],
-      "Flower": [97, 98, 99],
-      "Animal": [131, 132, 133, 134],
-      "Nature": [201, 202, 203, 204, 205],
-      "Strange": [281, 282]
+      "Valak Mountain Veg": [20, 21, 22, 23],
+      "Valak Mountain Fruit": [58, 59, 60, 61],
+      "Valak Mountain Flower": [97, 98, 99],
+      "Valak Mountain Animal": [131, 132, 133, 134],
+      "Valak Mountain Nature": [201, 202, 203, 204, 205],
+      "Valak Mountain Strange": [281, 282]
     }
   },
   "Sword Valley": {
     "region": "Sword Valley",
     "categories": {
-      "Veg": [24, 25, 26],
-      "Fruit": [62, 63, 64, 65],
-      "Flower": [100, 101, 102, 103],
-      "Parts": [232, 233, 234],
-      "Strange": [283, 284, 285]
+      "Sword Valley Veg": [24, 25, 26],
+      "Sword Valley Fruit": [62, 63, 64, 65],
+      "Sword Valley Flower": [100, 101, 102, 103],
+      "Sword Valley Parts": [232, 233, 234],
+      "Sword Valley Strange": [283, 284, 285]
     }
   },
   "Galahad Fortress": {
     "region": "Galahad Fortress",
     "categories": {
-      "Bug": [170, 171],
-      "Parts": [235, 236, 237],
-      "Strange": [286, 287]
+      "Galahad Fortress Bug": [170, 171],
+      "Galahad Fortress Parts": [235, 236, 237],
+      "Galahad Fortress Strange": [286, 287]
     }
   },
   "Fallen Arm": {
     "region": "Fallen Arm",
     "categories": {
-      "Veg": [27, 28],
-      "Fruit": [66, 67, 68, 69],
-      "Animal": [135, 136, 137, 138],
-      "Nature": [206, 207, 208],
-      "Parts": [238, 239],
-      "Strange": [288, 289]
+      "Fallen Arm Veg": [27, 28],
+      "Fallen Arm Fruit": [66, 67, 68, 69],
+      "Fallen Arm Animal": [135, 136, 137, 138],
+      "Fallen Arm Nature": [206, 207, 208],
+      "Fallen Arm Parts": [238, 239],
+      "Fallen Arm Strange": [288, 289]
     }
   },
   "Mechonis Field": {
     "region": "Mechonis Field",
     "categories": {
-      "Veg": [29, 30, 31, 32],
-      "Flower": [104, 105],
-      "Bug": [172, 173, 174],
-      "Nature": [209, 210, 211],
-      "Parts": [240, 241, 242],
-      "Strange": [290, 291]
+      "Mechonis Field Veg": [29, 30, 31, 32],
+      "Mechonis Field Flower": [104, 105],
+      "Mechonis Field Bug": [172, 173, 174],
+      "Mechonis Field Nature": [209, 210, 211],
+      "Mechonis Field Parts": [240, 241, 242],
+      "Mechonis Field Strange": [290, 291]
     }
   },
   "Central Factory": {
     "region": "Central Factory",
     "categories": {
-      "Veg": [33, 34],
-      "Animal": [139, 140, 141],
-      "Bug": [177, 178],
-      "Nature": [214, 215, 216],
-      "Parts": [247, 248, 249],
-      "Strange": [294, 295, 296]
+      "Central Factory Veg": [33, 34],
+      "Central Factory Animal": [139, 140, 141],
+      "Central Factory Bug": [177, 178],
+      "Central Factory Nature": [214, 215, 216],
+      "Central Factory Parts": [247, 248, 249],
+      "Central Factory Strange": [294, 295, 296]
     }
   },
   "Agniratha": {
     "region": "Agniratha",
     "categories": {
-      "Fruit": [70, 71, 72],
-      "Flower": [106, 107, 108],
-      "Bug": [175, 176],
-      "Nature": [212, 213],
-      "Parts": [243, 244, 245, 246],
-      "Strange": [292, 293]
+      "Agniratha Fruit": [70, 71, 72],
+      "Agniratha Flower": [106, 107, 108],
+      "Agniratha Bug": [175, 176],
+      "Agniratha Nature": [212, 213],
+      "Agniratha Parts": [243, 244, 245, 246],
+      "Agniratha Strange": [292, 293]
     }
   },
   "Bionis' Interior": {
     "region": "Bionis' Interior",
     "categories": {
-      "Veg": [35, 36],
-      "Animal": [142, 143, 144],
-      "Strange": [297, 298]
+      "Bionis' Interior Veg": [35, 36],
+      "Bionis' Interior Animal": [142, 143, 144],
+      "Bionis' Interior Strange": [297, 298]
     }
   },
   "Prison Island": {
     "region": "Prison Island (Sunken)",
     "categories": {
-      "Fruit": [54, 55, 56, 57],
-      "Animal": [128, 129, 130],
-      "Bug": [168, 169],
-      "Nature": [199, 200],
-      "Parts": [228, 229, 230, 231],
-      "Strange": [279, 280]
+      "Prison Island Fruit": [54, 55, 56, 57],
+      "Prison Island Animal": [128, 129, 130],
+      "Prison Island Bug": [168, 169],
+      "Prison Island Nature": [199, 200],
+      "Prison Island Parts": [228, 229, 230, 231],
+      "Prison Island Strange": [279, 280]
     }
   }
 }

@@ -1,6 +1,6 @@
 from BaseClasses import Item as ArchipelagoItem, ItemClassification
 from dataclasses import dataclass
-from .data import AREAS, ARTS, CHARACTER_ARTS, BONUSES, GEMS
+from .data import AREAS, ARTS, CHARACTER_ARTS, BONUSES, COLLECTABLES, COLLECTOPAEDIA, COLLECTOPAEDIA_COLLECTABLES, GEMS
 
 @dataclass
 class Data:
@@ -15,6 +15,8 @@ for name, art in ARTS.items():
     ITEMS[name] = Data(classification, quantity)
 for name in BONUSES:
     ITEMS[name] = Data(ItemClassification.filler, quantity=0) # itempool-dependent
+for name in COLLECTABLES:
+    ITEMS[name] = Data(ItemClassification.useful, quantity=0) # fill-dependent for game_balancing
 for name, gem in GEMS.items():
     classification = ItemClassification[gem["classification"]]
     quantity = 2 if classification == ItemClassification.useful else 0 # 2 copies of useful, else itempool-dependent
@@ -26,6 +28,8 @@ class Item(ArchipelagoItem):
     game = "Xenoblade Chronicles"
 
 def create(world):
+    regions = {region.name: region for region in world.get_regions()}
+
     precollected = {}
     precollected["Area"] = 1 # Colony 9
     # Art Menus require at least 1 set art (including Monado arts).
@@ -53,6 +57,14 @@ def create(world):
         for _ in range(quantity):
             world.multiworld.push_precollected(world.create_item(name))
 
+    world.collectopaedia_balancing_locations = {}
+    if world.options.game_balancing == "recommended":
+        for name, page in COLLECTOPAEDIA.items():
+            if (region := regions.get(page["region"])) and page["categories"].keys() & COLLECTOPAEDIA_COLLECTABLES.keys():
+                balancing_location = world.random.choice([location for location in region.locations if location.item is None and location.name not in COLLECTOPAEDIA_COLLECTABLES])
+                balancing_location.place_locked_item(world.create_item("Small AP Bonus")) # placeholder, overwritten in finalize(...)
+                world.collectopaedia_balancing_locations[name] = balancing_location
+
     itempool = []
     for name, item in ITEMS.items():
         quantity = item.quantity
@@ -78,6 +90,14 @@ def create(world):
     itempool += [world.create_item(name) for name in filler_gems]
     itempool += [world.create_item(world.get_filler_item_name()) for _ in range(len(world.multiworld.get_unfilled_locations(world.player)) - len(itempool))]
     world.multiworld.itempool += itempool
+
+def finalize(world):
+    # Place Collectopaedia balancing collectables, prioritizing those required for categories with progression items.
+    for balancing_location in world.collectopaedia_balancing_locations.values():
+        balanced_locations = [location for location in balancing_location.parent_region.locations if location.name in COLLECTOPAEDIA_COLLECTABLES]
+        balanced_location = world.random.choice([location for location in balanced_locations if location.item.advancement] or balanced_locations) # prioritize progression
+        balancing_location.item = None # place_locked_item asserts is None
+        balancing_location.place_locked_item(world.create_item(world.random.choice(COLLECTOPAEDIA_COLLECTABLES[balanced_location.name])))
 
 def create_item(world, name):
     return Item(name, ITEMS[name].classification, NAME_TO_ID[name], world.player)

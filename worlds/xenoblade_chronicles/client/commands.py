@@ -78,7 +78,7 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
         self.output_tracker_locations("Landmarks", {name: name for name, landmark in LANDMARKS.items() if landmark["region"] in regions})
         self.output_tracker_locations("Bosses", {name: name for name, boss in BOSSES.items() if boss["region"] in regions})
         self.output_tracker_locations("Unique Monsters", {name: name for name, unique in UNIQUES.items() if unique["region"] in regions})
-        self.output_tracker_locations("Collectopaedia Pages", {f"{name} {category}": category for name, page in COLLECTOPAEDIA.items() if page["region"] in regions for category in page["categories"]})
+        self.output_tracker_locations("Collectopaedia Pages", {name: name.removeprefix(f"{area} ") for area, page in COLLECTOPAEDIA.items() if page["region"] in regions for name in page["categories"]})
 
     def output_tracker_locations(self, title: str, locations: dict[str, str]):
         locations = {name: display for name, display in locations.items() if LOCATION_NAME_TO_ID[name] in self.ctx.server_locations}

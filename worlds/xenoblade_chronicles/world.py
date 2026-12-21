@@ -12,6 +12,8 @@ class XenobladeChroniclesWorld(World):
     location_name_to_id = locations.NAME_TO_ID
     item_name_to_id = items.NAME_TO_ID
 
+    collectopaedia_balancing_locations: dict # see items.finalize
+
     def create_regions(self) -> None:
         regions.create(self)
         locations.create(self)
@@ -27,6 +29,9 @@ class XenobladeChroniclesWorld(World):
 
     def set_rules(self) -> None:
         rules.set(self)
+
+    def finalize_multiworld(self) -> None:
+        items.finalize(self)
 
     def fill_slot_data(self) -> dict:
         return {

@@ -12,9 +12,9 @@ LOCATIONS = {}
 for name, boss in BOSSES.items():
     LOCATIONS[name] = Data(boss["region"])
     LOCATIONS[f"{name} Defeated"] = Data(boss["region"], event=True)
-for name, page in COLLECTOPAEDIA.items():
-    for category in page["categories"]:
-        LOCATIONS[f"{name} {category}"] = Data(page["region"])
+for page in COLLECTOPAEDIA.values():
+    for name in page["categories"]:
+        LOCATIONS[name] = Data(page["region"])
 for name, landmark in LANDMARKS.items():
     LOCATIONS[name] = Data(landmark["region"])
 for name, unique in UNIQUES.items():
@@ -26,6 +26,7 @@ class Location(ArchipelagoLocation):
 
 def create(world):
     regions = {region.name: region for region in world.get_regions()}
+
     for name, data in LOCATIONS.items():
         if not (region := regions.get(data.region)):
             continue

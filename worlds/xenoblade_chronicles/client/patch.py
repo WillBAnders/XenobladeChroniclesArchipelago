@@ -8,7 +8,7 @@ NAME = "Xenoblade Chronicles Archipelago"
 
 # Addresses 0x80001900-0x80002FFF appear free for modding, data starts at 0x80001900 and code at 0x80002000.
 # Dolphin's Gecko cheat codes use this as well, which is a good sign but also means this is incompatible with Gecko.
-HOOKS_HASH_ADDRESS = 0x80001900 # u32: must be HOOKS_HASH (see below)
+PATCH_HASH_ADDRESS = 0x80001900 # u32: must be PATCH_HASH (see below)
 
 # The CALL_QUEUE_HOOK allows dolphin.py to queue calling arbitrary functions:
 #   1. This runs alongside the game's message queue which waits if the game is paused/loading. Consequently, addresses
@@ -76,16 +76,24 @@ CALL_QUEUE_HOOK = {
         0x4818FF28, # b 0x80191fb0
     ],
 }
-
 HOOKS = [CALL_QUEUE_HOOK]
-HOOKS_HASH = zlib.crc32(json.dumps(HOOKS).encode())
+
+INSTRUCTIONS = [
+    # Seven's initial AP is copied from Fiora, which overwrites an initial value of 40000 (game bug, fixed in DE) and
+    # any AP Bonus items received. Disabling this fixes the latter and the former is a welcome side effect.
+    {"address": 0x80080170, "instruction": 0x60000000, "original": 0x4E800421}, # bctrl setAP -> nop
+]
+
+PATCH_HASH = zlib.crc32(json.dumps([HOOKS, INSTRUCTIONS]).encode())
 
 def install(riivolution_path: Path):
     # This installs a Riivolution Patch (builtin Dolphin support): See https://riivolution.github.io/wiki/Patch_Format
-    patches = [(HOOKS_HASH_ADDRESS, f"{HOOKS_HASH:08X}", 0x0)]
+    patches = [(PATCH_HASH_ADDRESS, f"{PATCH_HASH:08X}", 0x0)]
     for hook in HOOKS:
         patches.append((hook["hook_address"], f"{hook["hook_instruction"]:08X}", hook["hook_original"]))
         patches.append((hook["code_address"], struct.pack(f">{len(hook["code_instructions"])}I", *hook["code_instructions"]).hex().upper(), 0x0))
+    for instruction in INSTRUCTIONS:
+        patches.append((instruction["address"], f"{instruction["instruction"]:08X}", instruction["original"]))
     patch = f"""
     <wiidisc version="1">
         <id game="{dolphin.GAME_ID}"/>

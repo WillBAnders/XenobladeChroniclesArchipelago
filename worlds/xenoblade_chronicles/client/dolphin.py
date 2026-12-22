@@ -28,8 +28,8 @@ class Dolphin:
                     elif (game_id := dme.read_bytes(GAME_ID_ADDRESS, len(GAME_ID)).decode()) != GAME_ID:
                         self.ctx.logger.info(f"Dolphin game ID did not match Xenoblade Chronicles (expected={GAME_ID}, received={game_id}).")
                         dme.un_hook()
-                    elif (hooks_hash := dme.read_word(patch.HOOKS_HASH_ADDRESS)) != patch.HOOKS_HASH:
-                        self.ctx.logger.info(f"Dolphin patch missing/outdated, run `/xc patch` to update (expected={patch.HOOKS_HASH}, received={hooks_hash}).")
+                    elif (patch_hash := dme.read_word(patch.PATCH_HASH_ADDRESS)) != patch.PATCH_HASH:
+                        self.ctx.logger.info(f"Dolphin patch missing/outdated, run `/xc patch` to update (expected={patch.PATCH_HASH}, received={patch_hash}).")
                         dme.un_hook()
                     else:
                         try:

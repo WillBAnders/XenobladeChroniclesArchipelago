@@ -22,6 +22,8 @@ CALL_QUEUE_COMMIT_INDEX_ADDRESS = 0x8000190C # u32: commit value to write to per
 CALL_QUEUE_DATA_ADDRESS = 0x80001910 # CALL_DATA_SIZE[CALL_QUEUE_DATA_CAPACITY]
 CALL_QUEUE_DATA_CAPACITY = 64
 CALL_DATA_SIZE = 0x14 # u32[1] function address, u32[4] r3-r6 arguments
+CALL_QUEUE_BUFFER_ADDRESS = 0x80001E10 # u8[CALL_QUEUE_BUFFER_CAPACITY]: arbitrary storage buffer, e.g. text notices
+CALL_QUEUE_BUFFER_CAPACITY = 64
 CALL_QUEUE_HOOK = {
     "hook_address": 0x80191FAC,
     "hook_instruction": 0x4BE70054, # b 0x80002000
@@ -33,13 +35,18 @@ CALL_QUEUE_HOOK = {
         0x3FE08000, # lis r31, 0x8000
         0x801F1904, # lwz r0, 0x1904(r31)
         0x2C000000, # cmpwi r0, 0
-        0x41820078, # beq original
+        0x41820088, # beq original
+        # wait for game state flags of map loaded (0x1000) and not map load triggered (0x4) for notice messages
+        0x800DA5A4, # lwz r0, -0x5a5c(r13): r13 is the game's global state base address
+        0x70001004, # andi. r0, r0, 0x1004
+        0x2C001000, # cmpwi r0, 0x1000
+        0x40820078, # bne original
         # push stack frame & save message queue registers (lr, r3-31)
         0x9421FF80, # stwu r1, -0x80(r1)
         0x7C0802A6, # mflr r0
         0x90010084, # stw r0, 0x84(r1)
         0xBC610008, # stmw r3, 8(r1)
-        # discards calls if the persisted index (0x805718C4, r28 kept for commit) is not CALL_QUEUE_EXPECTED_INDEX_ADDRESS
+        # discards calls if the persisted index (0x805718C4) differs from the CALL_QUEUE_EXPECTED_INDEX_ADDRESS value
         0x3F808057, # lis r28, 0x8057
         0x809C18C4, # lwz r4, 0x18c4(r28)
         0x80BF1908, # lwz r5, 0x1908(r31)
@@ -73,7 +80,7 @@ CALL_QUEUE_HOOK = {
         0x38210080, # addi r1, r1, 0x80
         # original: run the instruction replaced by the hook, then continue the message queue function after it
         0x3FE08053, # lis r31, -0x7fad
-        0x4818FF28, # b 0x80191fb0
+        0x4818FF18, # b 0x80191fb0
     ],
 }
 HOOKS = [CALL_QUEUE_HOOK]
@@ -123,6 +130,10 @@ GIVE_XPAPSP_ADDRESS = 0x800A2BD0 # giveXpApSp(character, u32 xp, u16 ap, u16 sp)
 # Note: Fiora (character_id 3) receives double SP and is skipped when scenario >= 29
 def give_xpapsp_call_data(character_address: int, xp: int, ap: int, sp: int) -> bytes:
     return struct.pack(">IIIxxHxxH", GIVE_XPAPSP_ADDRESS, character_address, xp, ap, sp)
+
+QUEUE_NOTICE_ADDRESS = 0x80135D78 # queueNotice(char* text)
+def queue_notice_call_data(text_address: int) -> bytes:
+    return struct.pack(">IIIII", QUEUE_NOTICE_ADDRESS, text_address, 0, 0, 0)
 
 SYNC_ARTS_ADDRESS = 0x800A1E34 # syncArts(character): see dolphin.tick_art_locks comments for behavior
 def sync_arts_call_data(character_address: int) -> bytes:

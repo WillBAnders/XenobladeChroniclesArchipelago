@@ -44,7 +44,7 @@ Game-specific YAML options are fully documented in the player config file (see a
     - After idling, the client may lose access to MEM2 game data tables (dolphin-memory-engine bug). If this occurs, the
       client will report an error and refuse to reconnect until the game is saved and restarted.
  2. Connect to the server via Archipelago's client connect UI or `/connect`.
-    - Location/item notifications are shown only in the client, not in-game.
+    - Notices for received items are displayed in-game, but sent items and other messages are only in the client.
  3. Start a new game or load a save _for that server_.
     - The client stores a persistent index of items received on the save to prevent duplicates. Loading saves will give
       only items that have not been received, so switching between old/new saves _for the same server_ is supported. In

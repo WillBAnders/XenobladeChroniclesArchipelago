@@ -1,11 +1,12 @@
 import asyncio
+from BaseClasses import ItemClassification
 from collections import Counter
 import dolphin_memory_engine as dme
 import random
 import struct
 from . import patch
 from ..data import AREAS, ARTS, CHARACTER_ARTS, BONUSES, BOSSES, COLLECTABLES, GEMS
-from ..items import ID_TO_NAME as ITEM_ID_TO_NAME
+from ..items import ID_TO_NAME as ITEM_ID_TO_NAME, ITEMS
 
 # Exclude Bionis' Interior as it uses the same map as Bionis' Interior (Third Lung) and can be locked via NPCs.
 MAP_TO_AREA = {area["map"]: name for name, area in AREAS.items() if name != "Bionis' Interior"}
@@ -183,6 +184,7 @@ class Dolphin:
         commit_index = persisted_index
         copies_received = Counter(ITEM_ID_TO_NAME[item.item] for item in self.ctx.items_received[:persisted_index])
         available_calls = patch.CALL_QUEUE_DATA_CAPACITY
+        available_calls -= 1 # reserve notice message call
         give_xpapsp = Counter({"xp": 0, "ap": 0, "sp": 0})
         sync_arts_characters = set()
         characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + CHARACTERS_OFFSET
@@ -197,7 +199,6 @@ class Dolphin:
                         available_calls -= 1
                         sync_arts_characters.add(art["character"])
                         self.call_queue.append(patch.sync_arts_call_data(characters_address + CHARACTER_IDS[art["character"]] * CHARACTER_SIZE))
-                        # TODO: Send Art Learnt notices (requires patch support for stable addresses)
                 elif copies <= len(art["manuals"]): # art manual
                     if available_calls < 1:
                         break
@@ -238,8 +239,13 @@ class Dolphin:
             copies_received[name] += 1
         if any(give_xpapsp.values()):
             self.call_queue += [patch.give_xpapsp_call_data(characters_address + character_id * CHARACTER_SIZE, **give_xpapsp) for character_id in CHARACTER_IDS.values()]
-        elif len(self.call_queue) == 0:
-            self.call_queue.append(patch.sync_arts_call_data(characters_address + CHARACTER_IDS["Shulk"] * CHARACTER_SIZE)) # no-op call to commit index
+        if commit_index - persisted_index == 1:
+            notice_message = ITEM_ID_TO_NAME[self.ctx.items_received[persisted_index].item]
+        else:
+            progression_count = sum(1 for item in self.ctx.items_received[persisted_index:commit_index] if ITEMS[ITEM_ID_TO_NAME[item.item]].classification == ItemClassification.progression)
+            notice_message = f"{commit_index - persisted_index} items, {progression_count} progression"
+        dme.write_bytes(patch.CALL_QUEUE_BUFFER_ADDRESS, notice_message.encode()[:patch.CALL_QUEUE_BUFFER_CAPACITY - 1] + b"\0")
+        self.call_queue.append(patch.queue_notice_call_data(patch.CALL_QUEUE_BUFFER_ADDRESS))
         self.write_call_queue(persisted_index, commit_index)
 
     def tick_call_queue(self):

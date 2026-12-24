@@ -3,812 +3,812 @@
     "id": 3,
     "character": "Shulk",
     "type": "Physical",
-    "game_balancing": null,
-    "manuals": []
+    "manuals": [],
+    "game_balancing": null
   },
   "Monado Enchant": {
     "id": 4,
     "character": "Shulk",
     "type": "Aura",
-    "game_balancing": null,
-    "manuals": []
+    "manuals": [],
+    "game_balancing": null
   },
   "Monado Shield": {
     "id": 5,
     "character": "Shulk",
     "type": "Aura",
-    "game_balancing": null,
-    "manuals": []
+    "manuals": [],
+    "game_balancing": null
   },
   "Monado Speed": {
     "id": 6,
     "character": "Shulk",
     "type": "Aura",
-    "game_balancing": null,
-    "manuals": []
+    "manuals": [],
+    "game_balancing": null
   },
   "Monado Purge": {
     "id": 7,
     "character": "Shulk",
     "type": "Ether",
-    "game_balancing": null,
-    "manuals": []
+    "manuals": [],
+    "game_balancing": null
   },
   "Monado Eater": {
     "id": 8,
     "character": "Shulk",
     "type": "Ether",
-    "game_balancing": null,
-    "manuals": []
+    "manuals": [],
+    "game_balancing": null
   },
   "Monado Armour": {
     "id": 9,
     "character": "Shulk",
     "type": "Aura",
-    "game_balancing": null,
-    "manuals": []
+    "manuals": [],
+    "game_balancing": null
   },
   "Monado Cyclone": {
     "id": 10,
     "character": "Shulk",
     "type": "Topple",
-    "game_balancing": null,
-    "manuals": []
+    "manuals": [],
+    "game_balancing": null
   },
   "Slit Edge": {
     "id": 11,
     "character": "Shulk",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2920, 3016]
+    "manuals": [2920, 3016],
+    "game_balancing": "damage"
   },
   "Back Slash": {
     "id": 12,
     "character": "Shulk",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2921, 3017]
+    "manuals": [2921, 3017],
+    "game_balancing": "damage"
   },
   "Light Heal": {
     "id": 13,
     "character": "Shulk",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2922, 3018]
+    "manuals": [2922, 3018],
+    "game_balancing": "other"
   },
   "Shaker Edge": {
     "id": 14,
     "character": "Shulk",
     "type": "Daze",
-    "game_balancing": "damage",
-    "manuals": [2923, 3019]
+    "manuals": [2923, 3019],
+    "game_balancing": "damage"
   },
   "Air Slash": {
     "id": 15,
     "character": "Shulk",
     "type": "Break",
-    "game_balancing": null,
-    "manuals": [2924, 3020]
+    "manuals": [2924, 3020],
+    "game_balancing": null
   },
   "Shadow Eye": {
     "id": 16,
     "character": "Shulk",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2925, 3021]
+    "manuals": [2925, 3021],
+    "game_balancing": "other"
   },
   "Battle Soul": {
     "id": 17,
     "character": "Shulk",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2926, 3022]
+    "manuals": [2926, 3022],
+    "game_balancing": "other"
   },
   "Stream Edge": {
     "id": 18,
     "character": "Shulk",
     "type": "Break",
-    "game_balancing": null,
-    "manuals": [2927, 3023]
+    "manuals": [2927, 3023],
+    "game_balancing": null
   },
   "Hammer Beat": {
     "id": 20,
     "character": "Reyn",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2928, 3024]
+    "manuals": [2928, 3024],
+    "game_balancing": "damage"
   },
   "Wild Down": {
     "id": 21,
     "character": "Reyn",
     "type": "Topple",
-    "game_balancing": null,
-    "manuals": [2929, 3025]
+    "manuals": [2929, 3025],
+    "game_balancing": null
   },
   "Guard Shift (Reyn)": {
     "id": 22,
     "character": "Reyn",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2930, 3026]
+    "manuals": [2930, 3026],
+    "game_balancing": "other"
   },
   "War Swing": {
     "id": 23,
     "character": "Reyn",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2931, 3027]
+    "manuals": [2931, 3027],
+    "game_balancing": "damage"
   },
   "Sword Drive": {
     "id": 24,
     "character": "Reyn",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2932, 3028]
+    "manuals": [2932, 3028],
+    "game_balancing": "damage"
   },
   "Berserker": {
     "id": 25,
     "character": "Reyn",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2933, 3029]
+    "manuals": [2933, 3029],
+    "game_balancing": "other"
   },
   "Shield Bash": {
     "id": 26,
     "character": "Reyn",
     "type": "Daze",
-    "game_balancing": "damage",
-    "manuals": [2934, 3030]
+    "manuals": [2934, 3030],
+    "game_balancing": "damage"
   },
   "Engage": {
     "id": 27,
     "character": "Reyn",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2935, 3031]
+    "manuals": [2935, 3031],
+    "game_balancing": "other"
   },
   "Last Stand": {
     "id": 28,
     "character": "Reyn",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2936, 3032]
+    "manuals": [2936, 3032],
+    "game_balancing": "other"
   },
   "Rage": {
     "id": 29,
     "character": "Reyn",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2937, 3033]
+    "manuals": [2937, 3033],
+    "game_balancing": "other"
   },
   "Magnum Charge": {
     "id": 30,
     "character": "Reyn",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2938, 3034]
+    "manuals": [2938, 3034],
+    "game_balancing": "other"
   },
   "Bone Upper": {
     "id": 31,
     "character": "Reyn",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2939, 3035]
+    "manuals": [2939, 3035],
+    "game_balancing": "damage"
   },
   "Dive Sobat": {
     "id": 32,
     "character": "Reyn",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2940, 3036]
+    "manuals": [2940, 3036],
+    "game_balancing": "damage"
   },
   "Aura Burst": {
     "id": 33,
     "character": "Reyn",
     "type": "Ether",
-    "game_balancing": "other",
-    "manuals": [2941, 3037]
+    "manuals": [2941, 3037],
+    "game_balancing": "other"
   },
   "Anchor Chain": {
     "id": 34,
     "character": "Reyn",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2942, 3038]
+    "manuals": [2942, 3038],
+    "game_balancing": "other"
   },
   "Lariat": {
     "id": 35,
     "character": "Reyn",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2943, 3039]
+    "manuals": [2943, 3039],
+    "game_balancing": "damage"
   },
   "Power Smash": {
     "id": 37,
     "character": "Fiora",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": []
+    "manuals": [],
+    "game_balancing": "damage"
   },
   "Screw Edge": {
     "id": 38,
     "character": "Fiora",
     "type": "Break",
-    "game_balancing": null,
-    "manuals": []
+    "manuals": [],
+    "game_balancing": null
   },
   "Hidden Thorn": {
     "id": 39,
     "character": "Fiora",
     "type": "Daze",
-    "game_balancing": "damage",
-    "manuals": []
+    "manuals": [],
+    "game_balancing": "damage"
   },
   "Lacerate": {
     "id": 40,
     "character": "Fiora",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": []
+    "manuals": [],
+    "game_balancing": "damage"
   },
   "Gale Slash": {
     "id": 45,
     "character": "Dunban",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2944, 3040]
+    "manuals": [2944, 3040],
+    "game_balancing": "damage"
   },
   "Electric Gutbuster": {
     "id": 46,
     "character": "Dunban",
     "type": "Break",
-    "game_balancing": null,
-    "manuals": [2945, 3041]
+    "manuals": [2945, 3041],
+    "game_balancing": null
   },
   "Peerless": {
     "id": 47,
     "character": "Dunban",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2946, 3042]
+    "manuals": [2946, 3042],
+    "game_balancing": "other"
   },
   "Worldly Slash": {
     "id": 48,
     "character": "Dunban",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2947, 3043]
+    "manuals": [2947, 3043],
+    "game_balancing": "damage"
   },
   "Battle Eye": {
     "id": 49,
     "character": "Dunban",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2948, 3044]
+    "manuals": [2948, 3044],
+    "game_balancing": "other"
   },
   "Steel Strike": {
     "id": 50,
     "character": "Dunban",
     "type": "Topple",
-    "game_balancing": null,
-    "manuals": [2949, 3045]
+    "manuals": [2949, 3045],
+    "game_balancing": null
   },
   "Serene Heart": {
     "id": 51,
     "character": "Dunban",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2950, 3046]
+    "manuals": [2950, 3046],
+    "game_balancing": "other"
   },
   "Final Flicker": {
     "id": 52,
     "character": "Dunban",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2951, 3047]
+    "manuals": [2951, 3047],
+    "game_balancing": "other"
   },
   "Jaws of Death": {
     "id": 53,
     "character": "Dunban",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2952, 3048]
+    "manuals": [2952, 3048],
+    "game_balancing": "other"
   },
   "Tempest Kick": {
     "id": 54,
     "character": "Dunban",
     "type": "Ether",
-    "game_balancing": "damage",
-    "manuals": [2953, 3049]
+    "manuals": [2953, 3049],
+    "game_balancing": "damage"
   },
   "Heat Haze": {
     "id": 55,
     "character": "Dunban",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2954, 3050]
+    "manuals": [2954, 3050],
+    "game_balancing": "other"
   },
   "Spirit Breath": {
     "id": 56,
     "character": "Dunban",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2955, 3051]
+    "manuals": [2955, 3051],
+    "game_balancing": "other"
   },
   "Soaring Tempest": {
     "id": 57,
     "character": "Dunban",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2956, 3052]
+    "manuals": [2956, 3052],
+    "game_balancing": "damage"
   },
   "Thunder": {
     "id": 58,
     "character": "Dunban",
     "type": "Daze",
-    "game_balancing": "damage",
-    "manuals": [2957, 3053]
+    "manuals": [2957, 3053],
+    "game_balancing": "damage"
   },
   "Demon Slayer": {
     "id": 59,
     "character": "Dunban",
     "type": "Topple",
-    "game_balancing": null,
-    "manuals": [2958, 3054]
+    "manuals": [2958, 3054],
+    "game_balancing": null
   },
   "Blinding Blossom": {
     "id": 60,
     "character": "Dunban",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2959, 3055]
+    "manuals": [2959, 3055],
+    "game_balancing": "other"
   },
   "Heal Bullet": {
     "id": 63,
     "character": "Sharla",
     "type": "Utility",
-    "game_balancing": "heal",
-    "manuals": [2960, 3056]
+    "manuals": [2960, 3056],
+    "game_balancing": "heal"
   },
   "Thunder Bullet": {
     "id": 64,
     "character": "Sharla",
     "type": "Ether",
-    "game_balancing": "damage",
-    "manuals": [2961, 3057]
+    "manuals": [2961, 3057],
+    "game_balancing": "damage"
   },
   "Shield Bullet": {
     "id": 65,
     "character": "Sharla",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2962, 3058]
+    "manuals": [2962, 3058],
+    "game_balancing": "other"
   },
   "Cure Bullet": {
     "id": 66,
     "character": "Sharla",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2963, 3059]
+    "manuals": [2963, 3059],
+    "game_balancing": "other"
   },
   "Drive Boost": {
     "id": 67,
     "character": "Sharla",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2964, 3060]
+    "manuals": [2964, 3060],
+    "game_balancing": "other"
   },
   "Heal Blast": {
     "id": 68,
     "character": "Sharla",
     "type": "Utility",
-    "game_balancing": "heal",
-    "manuals": [2965, 3061]
+    "manuals": [2965, 3061],
+    "game_balancing": "heal"
   },
   "Heal Round": {
     "id": 69,
     "character": "Sharla",
     "type": "Utility",
-    "game_balancing": "heal",
-    "manuals": [2966, 3062]
+    "manuals": [2966, 3062],
+    "game_balancing": "heal"
   },
   "Head Shot": {
     "id": 70,
     "character": "Sharla",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2967, 3063]
+    "manuals": [2967, 3063],
+    "game_balancing": "damage"
   },
   "Metal Blast": {
     "id": 71,
     "character": "Sharla",
     "type": "Break",
-    "game_balancing": null,
-    "manuals": [2968, 3064]
+    "manuals": [2968, 3064],
+    "game_balancing": null
   },
   "Aura Bullet": {
     "id": 72,
     "character": "Sharla",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2969, 3065]
+    "manuals": [2969, 3065],
+    "game_balancing": "other"
   },
   "Heat Bullet": {
     "id": 73,
     "character": "Sharla",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2970, 3066]
+    "manuals": [2970, 3066],
+    "game_balancing": "other"
   },
   "Head Shaker": {
     "id": 74,
     "character": "Sharla",
     "type": "Daze",
-    "game_balancing": "damage",
-    "manuals": [2971, 3067]
+    "manuals": [2971, 3067],
+    "game_balancing": "damage"
   },
   "Covert Stance": {
     "id": 75,
     "character": "Sharla",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2972, 3068]
+    "manuals": [2972, 3068],
+    "game_balancing": "other"
   },
   "Heal Counter": {
     "id": 76,
     "character": "Sharla",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2973, 3069]
+    "manuals": [2973, 3069],
+    "game_balancing": "other"
   },
   "Tranquilliser": {
     "id": 77,
     "character": "Sharla",
     "type": "Ether",
-    "game_balancing": "other",
-    "manuals": [2974, 3070]
+    "manuals": [2974, 3070],
+    "game_balancing": "other"
   },
   "Cure Round": {
     "id": 78,
     "character": "Sharla",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2975, 3071]
+    "manuals": [2975, 3071],
+    "game_balancing": "other"
   },
   "Happy Happy": {
     "id": 80,
     "character": "Riki",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2976, 3072]
+    "manuals": [2976, 3072],
+    "game_balancing": "other"
   },
   "Bitey Bitey": {
     "id": 81,
     "character": "Riki",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2977, 3073]
+    "manuals": [2977, 3073],
+    "game_balancing": "damage"
   },
   "Sneaky": {
     "id": 82,
     "character": "Riki",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2978, 3074]
+    "manuals": [2978, 3074],
+    "game_balancing": "damage"
   },
   "Play Dead": {
     "id": 83,
     "character": "Riki",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2979, 3075]
+    "manuals": [2979, 3075],
+    "game_balancing": "other"
   },
   "Lurgy": {
     "id": 84,
     "character": "Riki",
     "type": "Ether",
-    "game_balancing": "damage",
-    "manuals": [2980, 3076]
+    "manuals": [2980, 3076],
+    "game_balancing": "damage"
   },
   "Hero Time": {
     "id": 85,
     "character": "Riki",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2981, 3077]
+    "manuals": [2981, 3077],
+    "game_balancing": "other"
   },
   "Roly-Poly": {
     "id": 86,
     "character": "Riki",
     "type": "Topple",
-    "game_balancing": null,
-    "manuals": [2982, 3078]
+    "manuals": [2982, 3078],
+    "game_balancing": null
   },
   "Behave": {
     "id": 87,
     "character": "Riki",
     "type": "Ether",
-    "game_balancing": "other",
-    "manuals": [2983, 3079]
+    "manuals": [2983, 3079],
+    "game_balancing": "other"
   },
   "Riki is Angry": {
     "id": 88,
     "character": "Riki",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2984, 3080]
+    "manuals": [2984, 3080],
+    "game_balancing": "other"
   },
   "Bedtime": {
     "id": 89,
     "character": "Riki",
     "type": "Ether",
-    "game_balancing": "other",
-    "manuals": [2985, 3081]
+    "manuals": [2985, 3081],
+    "game_balancing": "other"
   },
   "You Can Do It": {
     "id": 90,
     "character": "Riki",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2986, 3082]
+    "manuals": [2986, 3082],
+    "game_balancing": "other"
   },
   "Peekaboo": {
     "id": 91,
     "character": "Riki",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2987, 3083]
+    "manuals": [2987, 3083],
+    "game_balancing": "damage"
   },
   "Say Sorry": {
     "id": 92,
     "character": "Riki",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2988, 3084]
+    "manuals": [2988, 3084],
+    "game_balancing": "damage"
   },
   "Burninate": {
     "id": 93,
     "character": "Riki",
     "type": "Ether",
-    "game_balancing": "damage",
-    "manuals": [2989, 3085]
+    "manuals": [2989, 3085],
+    "game_balancing": "damage"
   },
   "Freezinate": {
     "id": 94,
     "character": "Riki",
     "type": "Ether",
-    "game_balancing": "damage",
-    "manuals": [2990, 3086]
+    "manuals": [2990, 3086],
+    "game_balancing": "damage"
   },
   "Tantrum": {
     "id": 95,
     "character": "Riki",
     "type": "Break",
-    "game_balancing": null,
-    "manuals": [2991, 3087]
+    "manuals": [2991, 3087],
+    "game_balancing": null
   },
   "Summon Bolt": {
     "id": 103,
     "character": "Melia",
     "type": "Utility",
-    "game_balancing": "damage",
-    "manuals": [2992, 3088]
+    "manuals": [2992, 3088],
+    "game_balancing": "damage"
   },
   "Summon Flare": {
     "id": 104,
     "character": "Melia",
     "type": "Utility",
-    "game_balancing": "damage",
-    "manuals": [2993, 3089]
+    "manuals": [2993, 3089],
+    "game_balancing": "damage"
   },
   "Summon Ice": {
     "id": 105,
     "character": "Melia",
     "type": "Utility",
-    "game_balancing": "damage",
-    "manuals": [2994, 3090]
+    "manuals": [2994, 3090],
+    "game_balancing": "damage"
   },
   "Hypnotise": {
     "id": 106,
     "character": "Melia",
     "type": "Ether",
-    "game_balancing": "other",
-    "manuals": [2995, 3091]
+    "manuals": [2995, 3091],
+    "game_balancing": "other"
   },
   "Spear Break": {
     "id": 107,
     "character": "Melia",
     "type": "Physical",
-    "game_balancing": "other",
-    "manuals": [2996, 3092]
+    "manuals": [2996, 3092],
+    "game_balancing": "other"
   },
   "Shadow Stitch": {
     "id": 108,
     "character": "Melia",
     "type": "Ether",
-    "game_balancing": "other",
-    "manuals": [2997, 3093]
+    "manuals": [2997, 3093],
+    "game_balancing": "other"
   },
   "Summon Copy": {
     "id": 109,
     "character": "Melia",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2998, 3094]
+    "manuals": [2998, 3094],
+    "game_balancing": "other"
   },
   "Reflection": {
     "id": 110,
     "character": "Melia",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2999, 3095]
+    "manuals": [2999, 3095],
+    "game_balancing": "other"
   },
   "Summon Wind": {
     "id": 111,
     "character": "Melia",
     "type": "Utility",
-    "game_balancing": "damage",
-    "manuals": [3000, 3096]
+    "manuals": [3000, 3096],
+    "game_balancing": "damage"
   },
   "Summon Earth": {
     "id": 112,
     "character": "Melia",
     "type": "Utility",
-    "game_balancing": "damage",
-    "manuals": [3001, 3097]
+    "manuals": [3001, 3097],
+    "game_balancing": "damage"
   },
   "Summon Aqua": {
     "id": 113,
     "character": "Melia",
     "type": "Utility",
-    "game_balancing": "damage",
-    "manuals": [3002, 3098]
+    "manuals": [3002, 3098],
+    "game_balancing": "damage"
   },
   "Healing Gift": {
     "id": 114,
     "character": "Melia",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [3003, 3099]
+    "manuals": [3003, 3099],
+    "game_balancing": "other"
   },
   "Starlight Kick": {
     "id": 115,
     "character": "Melia",
     "type": "Topple",
-    "game_balancing": null,
-    "manuals": [3004, 3100]
+    "manuals": [3004, 3100],
+    "game_balancing": null
   },
   "Power Effect": {
     "id": 116,
     "character": "Melia",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [3005, 3101]
+    "manuals": [3005, 3101],
+    "game_balancing": "other"
   },
   "Burst End": {
     "id": 117,
     "character": "Melia",
     "type": "Ether",
-    "game_balancing": "other",
-    "manuals": [3006, 3102]
+    "manuals": [3006, 3102],
+    "game_balancing": "other"
   },
   "Mind Blast": {
     "id": 118,
     "character": "Melia",
     "type": "Ether",
-    "game_balancing": "other",
-    "manuals": [3007, 3103]
+    "manuals": [3007, 3103],
+    "game_balancing": "other"
   },
   "Double Blade": {
     "id": 128,
     "character": "Seven",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2880, 2896]
+    "manuals": [2880, 2896],
+    "game_balancing": "damage"
   },
   "Healing Energy": {
     "id": 129,
     "character": "Seven",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2881, 2897]
+    "manuals": [2881, 2897],
+    "game_balancing": "other"
   },
   "Spear Blade": {
     "id": 130,
     "character": "Seven",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2882, 2898]
+    "manuals": [2882, 2898],
+    "game_balancing": "damage"
   },
   "Cross Impact": {
     "id": 131,
     "character": "Seven",
     "type": "Daze",
-    "game_balancing": "damage",
-    "manuals": [2883, 2899]
+    "manuals": [2883, 2899],
+    "game_balancing": "damage"
   },
   "Speed Shift": {
     "id": 132,
     "character": "Seven",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2884, 2900]
+    "manuals": [2884, 2900],
+    "game_balancing": "other"
   },
   "Zero Gravity": {
     "id": 133,
     "character": "Seven",
     "type": "Ether",
-    "game_balancing": "damage",
-    "manuals": [2885, 2901]
+    "manuals": [2885, 2901],
+    "game_balancing": "damage"
   },
   "Lock-On": {
     "id": 134,
     "character": "Seven",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2886, 2902]
+    "manuals": [2886, 2902],
+    "game_balancing": "other"
   },
   "Ether Drain": {
     "id": 135,
     "character": "Seven",
     "type": "Ether",
-    "game_balancing": "other",
-    "manuals": [2887, 2903]
+    "manuals": [2887, 2903],
+    "game_balancing": "other"
   },
   "Double Wind": {
     "id": 136,
     "character": "Seven",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2888, 2904]
+    "manuals": [2888, 2904],
+    "game_balancing": "damage"
   },
   "Mag Storm": {
     "id": 137,
     "character": "Seven",
     "type": "Daze",
-    "game_balancing": "damage",
-    "manuals": [2889, 2905]
+    "manuals": [2889, 2905],
+    "game_balancing": "damage"
   },
   "Shutdown": {
     "id": 138,
     "character": "Seven",
     "type": "Physical",
-    "game_balancing": "damage",
-    "manuals": [2890, 2906]
+    "manuals": [2890, 2906],
+    "game_balancing": "damage"
   },
   "Air Fang": {
     "id": 139,
     "character": "Seven",
     "type": "Break",
-    "game_balancing": null,
-    "manuals": [2891, 2907]
+    "manuals": [2891, 2907],
+    "game_balancing": null
   },
   "Power Drain": {
     "id": 140,
     "character": "Seven",
     "type": "Ether",
-    "game_balancing": "other",
-    "manuals": [2892, 2908]
+    "manuals": [2892, 2908],
+    "game_balancing": "other"
   },
   "Guard Shift (Seven)": {
     "id": 141,
     "character": "Seven",
     "type": "Aura",
-    "game_balancing": "other",
-    "manuals": [2893, 2909]
+    "manuals": [2893, 2909],
+    "game_balancing": "other"
   },
   "Second Gear": {
     "id": 142,
     "character": "Seven",
     "type": "Utility",
-    "game_balancing": "other",
-    "manuals": [2894, 2910]
+    "manuals": [2894, 2910],
+    "game_balancing": "other"
   },
   "Final Cross": {
     "id": 143,
     "character": "Seven",
     "type": "Topple",
-    "game_balancing": null,
-    "manuals": [2895, 2911]
+    "manuals": [2895, 2911],
+    "game_balancing": null
   }
 }

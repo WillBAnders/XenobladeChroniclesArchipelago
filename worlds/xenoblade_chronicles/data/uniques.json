@@ -105,7 +105,7 @@
     "id": 156,
     "flag": 25,
     "level": 10,
-    "region": "Tephra Cave (Mag Mell Ruins)"
+    "region": "Tephra Cave"
   },
   "Gluttonous Eugen": {
     "id": 154,
@@ -359,6 +359,12 @@
     "level": 33,
     "region": "Makna Forest (Great Makna Falls)"
   },
+  "Unreliable Rezno": {
+    "id": 646,
+    "flag": 88,
+    "level": 96,
+    "region": "Makna Forest (Great Makna Falls)"
+  },
   "Lazy Bluco": {
     "id": 640,
     "flag": 94,
@@ -395,12 +401,6 @@
     "level": 98,
     "region": "Makna Forest"
   },
-  "Unreliable Rezno": {
-    "id": 646,
-    "flag": 88,
-    "level": 96,
-    "region": "Makna Forest"
-  },
   "Elder Gragus": {
     "id": 648,
     "flag": 89,
@@ -412,6 +412,12 @@
     "flag": 97,
     "level": 46,
     "region": "Makna Forest (Pod Landing Site)"
+  },
+  "Frenzied Bana": {
+    "id": 800,
+    "flag": 106,
+    "level": 78,
+    "region": "Frontier Village"
   },
   "Turbulent Belmo": {
     "id": 1041,

@@ -1,5 +1,5 @@
 from rule_builder.rules import CanReachLocation, CanReachRegion, Has, True_
-from .data import AREAS, BOSSES, LANDMARKS, UNIQUES
+from .data import AREAS, BATTLES, LANDMARKS, UNIQUES
 
 def set(world):
     regions = {region.name for region in world.get_regions()}
@@ -23,7 +23,7 @@ def set(world):
                 case "Prison Island (Sunken Prison Terrace)": rule &= Has("Area", aindex + 2) # Memory Space
             world.set_rule(world.get_entrance(name), rule)
 
-    for name in BOSSES:
+    for name in BATTLES:
         if name not in locations:
             continue
         rule = True_()

@@ -17,7 +17,7 @@ See [Setup](setup_en.md) for instructions on setting up and playing the game.
      Monado Enchant, and Fiora's arts are located early in the multiworld (Sphere 1). Otherwise, characters start with
      only 1 non-progressive art and Shulk with a random Monado art.
    - Manuals: Once the art is learned, additional copies give Intermediate/Advanced manuals (must be read).
- - Bosses (locations): All bosses, as well as other notable story battles (e.g. Mechon M63 Break/Topple tutorial).
+ - Battles (locations): All unique story battles, including bosses and other required fights (e.g. Mechons).
  - Collectopaedia (locations): Collectopaedia page categories for Areas, i.e. excluding Other.
    - Rare Collectables (items): If `game_balancing` is `recommended`, areas where the Collectopaedia requires rare
      collectables (e.g. Ice Cabbage) have one accessible location containing a random rare collectable, prioritizing

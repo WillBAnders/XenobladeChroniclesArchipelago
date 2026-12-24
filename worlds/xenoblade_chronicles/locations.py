@@ -1,6 +1,6 @@
 from BaseClasses import Location as ArchipelagoLocation
 from dataclasses import dataclass
-from .data import BOSSES, LANDMARKS, UNIQUES, COLLECTOPAEDIA
+from .data import BATTLES, LANDMARKS, UNIQUES, COLLECTOPAEDIA
 from . import items
 
 @dataclass
@@ -9,9 +9,9 @@ class Data:
     event: bool = False
 
 LOCATIONS = {}
-for name, boss in BOSSES.items():
-    LOCATIONS[name] = Data(boss["region"])
-    LOCATIONS[f"{name} Defeated"] = Data(boss["region"], event=True)
+for name, battle in BATTLES.items():
+    LOCATIONS[name] = Data(battle["region"])
+    LOCATIONS[f"{name} Defeated"] = Data(battle["region"], event=True)
 for page in COLLECTOPAEDIA.values():
     for name in page["categories"]:
         LOCATIONS[name] = Data(page["region"])

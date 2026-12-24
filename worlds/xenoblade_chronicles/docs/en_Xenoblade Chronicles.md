@@ -18,8 +18,7 @@ See [Setup](setup_en.md) for instructions on setting up and playing the game.
      only 1 non-progressive art and Shulk with a random Monado art.
    - Manuals: Once the art is learned, additional copies give Intermediate/Advanced manuals (must be read).
  - Bosses (locations): All bosses, as well as other notable story battles (e.g. Mechon M82 Break/Topple tutorial).
-   - Defeating a boss is currently determined based on story progress, which may delay location checks. This is most
-     notable for Dragon King Alcar as the next story progress is the final teleporter, thus requiring Memory Space.
+   - Defeating bosses may be determined based on story progress, which may delay location checks (e.g. Obelis Obart).
  - Collectopaedia (locations): Collectopaedia page categories for Areas, i.e. excluding Other.
    - Rare Collectables (items): If `game_balancing` is `recommended`, areas where the Collectopaedia requires rare
      collectables (e.g. Ice Cabbage) have one accessible location containing a random rare collectable, prioritizing

@@ -44,7 +44,7 @@
   "Satorl Guardian": {
     "ids": [534],
     "level": 28,
-    "scenario": 111,
+    "flag": 81,
     "region": "Satorl Marsh"
   },
   "Puera Telethia": {
@@ -200,9 +200,8 @@
   "Dragon King Alcar": {
     "ids": [1315],
     "level": 79,
-    "scenario": 390,
-    "//TODO": "Scenario 390 is not completed until Sunken Prison Terrace; needs improved defeat detection.",
-    "region": "Prison Island (Sunken Prison Terrace)"
+    "flag": 142,
+    "region": "Prison Island (Sunken)"
   },
   "Disciple Dickson": {
     "ids": [1317],

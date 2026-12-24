@@ -52,17 +52,22 @@ class Dolphin:
                 pass
 
     async def tick(self):
-        self.state["current_map"] = dme.read_word(CURRENT_MAP_ADDRESS)
-        self.state["current_area"] = MAP_TO_AREA.get(self.state["current_map"], "(Untracked)")
-        self.state["scenario_flag"] = int.from_bytes(dme.read_bytes(SCENARIO_FLAG_ADDRESS, 2), "big")
-        self.state["collectopaedia"] = bitarray(dme.read_word(SAVE_POINTER_ADDRESS) + COLLECTOPAEDIA_OFFSET, COLLECTOPAEDIA_COUNT)
-        self.state["landmarks"] = bitflags(LANDMARK_FLAGS_ID, LANDMARK_FLAGS_COUNT)
-        self.state["uniques"] = bitflags(UNIQUE_FLAGS_ID, UNIQUE_FLAGS_COUNT)
+        self.tick_state()
         self.tick_map_locks()
         self.tick_art_locks()
         self.tick_item_unlocks()
         self.tick_call_queue()
         await self.ctx.check()
+
+    def tick_state(self):
+        self.state["current_map"] = dme.read_word(CURRENT_MAP_ADDRESS)
+        self.state["current_area"] = MAP_TO_AREA.get(self.state["current_map"], "(Untracked)")
+        self.state["scenario_flag"] = int.from_bytes(dme.read_bytes(SCENARIO_FLAG_ADDRESS, 2), "big")
+        self.state["landmarks"] = bitflags(LANDMARK_FLAGS_ID, LANDMARK_FLAGS_COUNT)
+        self.state["enemies"] = bitflags(ENEMY_FLAGS_ID, ENEMY_FLAGS_COUNT)
+        self.state["enemies"][SATORL_GUARDIAN_FLAG_INDEXES["enemy"]] = bitflags(GIMMICK_FLAGS_ID + SATORL_GUARDIAN_FLAG_INDEXES["gimmick"], 1)[0]
+        self.state["enemies"][DRAGON_KING_ALCAR_FLAG_INDEXES["enemy"]] = bitflags(GIMMICK_FLAGS_ID + DRAGON_KING_ALCAR_FLAG_INDEXES["gimmick"], 1)[0]
+        self.state["collectopaedia"] = bitarray(dme.read_word(SAVE_POINTER_ADDRESS) + COLLECTOPAEDIA_OFFSET, COLLECTOPAEDIA_COUNT)
 
     def tick_map_locks(self):
         map_locks = self.ctx.locked_areas()
@@ -280,10 +285,13 @@ PERSISTED_ITEMS_RECEIVED_INDEX_FLAG_ID = 31 # u32: persisted ctx.items_received 
 PERSISTED_ITEMS_RECEIVED_INDEX_ADDRESS = FLAGS_ADDRESS + PERSISTED_ITEMS_RECEIVED_INDEX_FLAG_ID * 4
 BITFLAGS_ADDRESS = FLAGS_ADDRESS + 32 * 4 + 512 * 2 + 2048 * 1 # quantity * size
 BITFLAGS_ID_OFFSET = 32 + 512 + 2048 # quantity
+ENEMY_FLAGS_ID = 7492 # flag_id of enemy flag 0 (poplist<mapcode> NAMED_FLG)
+ENEMY_FLAGS_COUNT = 242 # enemy flag 0..241
+GIMMICK_FLAGS_ID = 11464 # flag_id of gimmick flag 0 (Gimlist<mapcode> ID)
+SATORL_GUARDIAN_FLAG_INDEXES = {"gimmick": 180, "enemy": 81} # Remap gimmick flag to unused Satorl Marsh enemy flag
+DRAGON_KING_ALCAR_FLAG_INDEXES = {"gimmick": 495, "enemy": 142} # Remap gimmick flag to unused Prison Island enemy flag
 LANDMARK_FLAGS_ID = 8392 # flag_id of landmark id 0
 LANDMARK_FLAGS_COUNT = 432 # landmark id 0..431
-UNIQUE_FLAGS_ID = 7492 # flag_id of unique flag 0 (poplist NAMED_FLG)
-UNIQUE_FLAGS_COUNT = 242 # unique flag 0..241
 
 def bitflags(flag_id: int, count: int) -> list[bool]:
     bitflag_id = flag_id - BITFLAGS_ID_OFFSET

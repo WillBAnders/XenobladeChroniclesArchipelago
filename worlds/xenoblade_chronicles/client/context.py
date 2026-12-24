@@ -35,10 +35,10 @@ class XenobladeChroniclesContext(CommonContext):
 
     async def check(self):
         locations = set()
-        # TODO: Consider hooking into on enemy defeat to avoid delays waiting for the next scenario flag change.
-        locations |= {LOCATION_NAME_TO_ID[name] for name, boss in BOSSES.items() if self.dolphin.state["scenario_flag"] > boss["scenario"]}
         locations |= {LOCATION_NAME_TO_ID[name] for name, landmark in LANDMARKS.items() if self.dolphin.state["landmarks"][landmark["id"]]}
-        locations |= {LOCATION_NAME_TO_ID[name] for name, unique in UNIQUES.items() if self.dolphin.state["uniques"][unique["flag"]]}
+        locations |= {LOCATION_NAME_TO_ID[name] for name, boss in BOSSES.items() if "scenario" in boss and self.dolphin.state["scenario_flag"] > boss["scenario"]}
+        locations |= {LOCATION_NAME_TO_ID[name] for name, boss in BOSSES.items() if "flag" in boss and self.dolphin.state["enemies"][boss["flag"]]}
+        locations |= {LOCATION_NAME_TO_ID[name] for name, unique in UNIQUES.items() if self.dolphin.state["enemies"][unique["flag"]]}
         locations |= {LOCATION_NAME_TO_ID[name] for page in COLLECTOPAEDIA.values() for name, ids in page["categories"].items() if all(self.dolphin.state["collectopaedia"][id] for id in ids)}
         await self.check_locations(locations)
         if self.slot is not None and not self.finished_game:

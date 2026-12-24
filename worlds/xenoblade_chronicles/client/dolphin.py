@@ -5,7 +5,7 @@ import dolphin_memory_engine as dme
 import random
 import struct
 from . import patch
-from ..data import AREAS, ARTS, CHARACTER_ARTS, BONUSES, BOSSES, COLLECTABLES, GEMS
+from ..data import AREAS, ARTS, CHARACTER_ARTS, BATTLES, BONUSES, COLLECTABLES, GEMS
 from ..items import ID_TO_NAME as ITEM_ID_TO_NAME, ITEMS
 
 # Exclude Bionis' Interior as it uses the same map as Bionis' Interior (Third Lung) and can be locked via NPCs.
@@ -228,8 +228,8 @@ class Dolphin:
                     # All gems have one of each rank pair II/III, III/IV, IV/V, and V/VI (gives the other if missing).
                     rank_min = 2
                     rank_min += copies_received[name]
-                    rank_min += int(self.state["scenario_flag"] > BOSSES["Metal Face (Prison Island)"]["scenario"])
-                    rank_min += int(self.state["scenario_flag"] > BOSSES["Yaldabaoth (Agniratha)"]["scenario"])
+                    rank_min += int(self.state["scenario_flag"] > BATTLES["Metal Face (Prison Island)"]["scenario"])
+                    rank_min += int(self.state["scenario_flag"] > BATTLES["Yaldabaoth (Agniratha)"]["scenario"])
                     rank_min = min(rank_min, len(gem_ranks) - (1 if gem_ranks[-1] not in gem["ids"] else 0))  # clamp max rank based on gem
                     gem_choices = [gem["ids"][rank] for rank in gem_ranks[rank_min - 1:rank_min + 1] if rank in gem["ids"]]
                 else:
@@ -318,7 +318,7 @@ MAP_BARRIER_VTABLE = 0x80535900 # CfGimmickLock instances, barriers from BDAT Fi
 MAP_BARRIER_POSITION_OFFSET = 0x4 # f32[3]: xyz
 MAP_BARRIER_SCENARIO_RANGE_OFFSET = 0x6C # u16[2]: min/max scenarios to enable the barrier
 MAP_LOCKS = {
-    # (type, current_area, *key): target (area or boss), # trigger scenario -> final scenario
+    # (type, current_area, *key): target (area or battle), # trigger scenario -> final scenario
     # Exits default to the exit_map, but some have cutscenes in other maps and need overrides.
     ("exit", "Bionis' Interior (Third Lung)", "Sword Valley"): "Makna Forest", # scenario 114 -> 115
     ("exit", "Makna Forest", "Sword Valley"): "Valak Mountain", # scenario 229 -> 230

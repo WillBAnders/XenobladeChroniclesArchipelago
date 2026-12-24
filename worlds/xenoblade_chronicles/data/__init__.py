@@ -7,8 +7,8 @@ def load(name):
 
 AREAS = load("areas.json")
 ARTS = load("arts.json")
+BATTLES = load("battles.json")
 BONUSES = load("bonuses.json")
-BOSSES = load("bosses.json")
 COLLECTABLES = load("collectables.json")
 COLLECTOPAEDIA = load("collectopaedia.json")
 GEMS = load("gems.json")

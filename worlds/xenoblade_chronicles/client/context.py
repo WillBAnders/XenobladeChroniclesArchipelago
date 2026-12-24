@@ -3,7 +3,7 @@ from CommonClient import CommonContext, server_loop
 import logging
 from NetUtils import ClientStatus
 from .commands import XenobladeChroniclesCommandProcessor
-from ..data import AREAS, ARTS, BOSSES, COLLECTOPAEDIA, LANDMARKS, UNIQUES
+from ..data import AREAS, ARTS, BATTLES, COLLECTOPAEDIA, LANDMARKS, UNIQUES
 from .dolphin import Dolphin
 from ..items import NAME_TO_ID as ITEM_NAME_TO_ID
 from ..locations import NAME_TO_ID as LOCATION_NAME_TO_ID
@@ -36,8 +36,8 @@ class XenobladeChroniclesContext(CommonContext):
     async def check(self):
         locations = set()
         locations |= {LOCATION_NAME_TO_ID[name] for name, landmark in LANDMARKS.items() if self.dolphin.state["landmarks"][landmark["id"]]}
-        locations |= {LOCATION_NAME_TO_ID[name] for name, boss in BOSSES.items() if "scenario" in boss and self.dolphin.state["scenario_flag"] > boss["scenario"]}
-        locations |= {LOCATION_NAME_TO_ID[name] for name, boss in BOSSES.items() if "flags" in boss and all(self.dolphin.state["enemies"][flag] for flag in boss["flags"])}
+        locations |= {LOCATION_NAME_TO_ID[name] for name, battle in BATTLES.items() if "scenario" in battle and self.dolphin.state["scenario_flag"] > battle["scenario"]}
+        locations |= {LOCATION_NAME_TO_ID[name] for name, battle in BATTLES.items() if "flags" in battle and all(self.dolphin.state["enemies"][flag] for flag in battle["flags"])}
         locations |= {LOCATION_NAME_TO_ID[name] for name, unique in UNIQUES.items() if self.dolphin.state["enemies"][unique["flag"]]}
         locations |= {LOCATION_NAME_TO_ID[name] for page in COLLECTOPAEDIA.values() for name, ids in page["categories"].items() if all(self.dolphin.state["collectopaedia"][id] for id in ids)}
         await self.check_locations(locations)

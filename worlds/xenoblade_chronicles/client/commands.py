@@ -9,7 +9,7 @@ import settings
 import shlex
 from Utils import get_intended_text
 from . import patch
-from ..data import AREAS, ARTS, COLLECTOPAEDIA, LANDMARKS, UNIQUES, BOSSES
+from ..data import AREAS, ARTS, BATTLES, COLLECTOPAEDIA, LANDMARKS, UNIQUES
 from ..items import ID_TO_NAME as ITEM_ID_TO_NAME
 from ..locations import NAME_TO_ID as LOCATION_NAME_TO_ID
 from ..world import XenobladeChroniclesWorld
@@ -29,7 +29,7 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
         parser_patch.add_argument("riivolution_path", type=str, nargs="*", action=SpacedOrQuotedString, help="Dolphin's Riivolution folder path, defaulting to the last used path.")
         parser_tracker = subparsers.add_parser("tracker",
           help="Display information on received items and checked locations.",
-          description="Display information on received items (Areas/Arts) and checked locations for an area (Landmarks, Unique Monsters, & Collectopaedia).",
+          description="Display information on received items (Areas/Arts) and checked locations for an area (Landmarks, Battles, Unique Monsters, & Collectopaedia Pages).",
         )
         parser_tracker.add_argument("area", type=str, nargs="*", action=SpacedOrQuotedString, help="Area of displayed locations, defaulting to current area in-game.")
         if (args := self.parse(parser, arguments)) is not None:
@@ -76,7 +76,7 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
         self.output(f"{area} Locations (*total*, not in-logic):")
         regions = AREAS[area]["regions"]
         self.output_tracker_locations("Landmarks", {name: name for name, landmark in LANDMARKS.items() if landmark["region"] in regions})
-        self.output_tracker_locations("Bosses", {name: name for name, boss in BOSSES.items() if boss["region"] in regions})
+        self.output_tracker_locations("Battles", {name: name for name, battle in BATTLES.items() if battle["region"] in regions})
         self.output_tracker_locations("Unique Monsters", {name: name for name, unique in UNIQUES.items() if unique["region"] in regions})
         self.output_tracker_locations("Collectopaedia Pages", {name: name.removeprefix(f"{area} ") for area, page in COLLECTOPAEDIA.items() if page["region"] in regions for name in page["categories"]})
 

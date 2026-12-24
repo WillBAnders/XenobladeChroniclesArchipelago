@@ -29,7 +29,7 @@ def set(world):
         rule = True_()
         match name:
             case "Mysterious Face": rule &= Has("Mechon M71 Defeated")
-            case "Sureny Telethia (Colony 6)" | "Sani Telethia": rule &= Has("Zanza (Mechonis Core) Defeated")
+            case "Sero Telethia" | "Sureny Telethia (Colony 6)" | "Sani Telethia": rule &= Has("Zanza (Mechonis Core) Defeated")
             case "Leone Telethia": rule &= CanReachRegion("Frontier Village")
         match name:
             # Defeating Ancient Machines triggers Colony 9 Invasion, which
@@ -49,7 +49,7 @@ def set(world):
             continue
         rule = True_()
         match name:
-            case "Imperial Villa": rule &= Has("Tyrea Defeated")
+            case "Imperial Villa": rule &= Has("Tyrea & Solidum Telethia Defeated")
         world.set_rule(world.get_location(name), rule)
 
     for name, unique in UNIQUES.items():
@@ -67,10 +67,10 @@ def set(world):
             case l if l > 57: rule &= CanReachLocation("Mumkhar (Sword Valley)")
             case l if l > 49: rule &= CanReachLocation("Mumkhar (Valak Mountain)")
             case l if l > 44: rule &= CanReachLocation("Metal Face (Prison Island)")
-            case l if l > 38: rule &= CanReachLocation("Tyrea")
+            case l if l > 38: rule &= CanReachLocation("Tyrea & Solidum Telethia")
             case l if l > 37: rule &= CanReachLocation("Leone Telethia")
             case l if l > 31: rule &= CanReachLocation("Satorl Guardian")
-            case l if l > 22: rule &= CanReachLocation("Xord")
+            case l if l > 22: rule &= CanReachLocation("Xord (Freight Elevator)")
             case l if l > 18: rule &= CanReachLocation("Mysterious Face")
             case l if l > 15: rule &= CanReachLocation("Arachno Queen")
             case l if l > 10: rule &= CanReachLocation("Metal Face (Colony 9)")

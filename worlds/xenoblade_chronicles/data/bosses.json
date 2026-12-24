@@ -1,14 +1,44 @@
 {
+  "Mechon M82 (Prologue)": {
+    "ids": [1504],
+    "level": 28,
+    "scenario": 3,
+    "region": "Colony 9"
+  },
+  "Common Caterpile": {
+    "ids": [32],
+    "level": 1,
+    "scenario": 5,
+    "region": "Colony 9"
+  },
   "Ancient Machines": {
     "ids": [30, 31],
     "level": 8,
     "scenario": 20,
     "region": "Colony 9 (Cylinder Hangar)"
   },
-  "Mechon M82": {
-    "ids": [66],
+  "Mechon M63": {
+    "ids": [63],
     "level": 6,
+    "scenario": 25,
+    "region": "Colony 9 (Mechon Attack)"
+  },
+  "Mechon M51": {
+    "ids": [65],
+    "level": 5,
+    "scenario": 29,
+    "region": "Colony 9 (Mechon Attack)"
+  },
+  "Mechon M72": {
+    "ids": [67],
+    "level": 5,
     "scenario": 30,
+    "region": "Colony 9 (Mechon Attack)"
+  },
+  "Mechon M82 (Colony 9)": {
+    "ids": [69],
+    "level": 8,
+    "flags": [15, 16, 17],
     "region": "Colony 9 (Mechon Attack)"
   },
   "Metal Face (Colony 9)": {
@@ -17,11 +47,23 @@
     "scenario": 35,
     "region": "Colony 9 (Mechon Attack)"
   },
+  "Director Arachnos": {
+    "ids": [139],
+    "level": 9,
+    "scenario": 49,
+    "region": "Tephra Cave"
+  },
   "Arachno Queen": {
     "ids": [134],
     "level": 12,
     "scenario": 55,
     "region": "Tephra Cave"
+  },
+  "Berserk Arduns": {
+    "ids": [269],
+    "level": 14,
+    "scenario": 64,
+    "region": "Bionis' Leg"
   },
   "Mechon M71": {
     "ids": [266],
@@ -35,16 +77,34 @@
     "scenario": 79,
     "region": "Bionis' Leg"
   },
-  "Xord": {
+  "Mechon M53X": {
+    "ids": [422],
+    "level": 21,
+    "scenario": 87,
+    "region": "Ether Mine"
+  },
+  "Xord (Central Pit)": {
+    "ids": [416],
+    "level": 25,
+    "scenario": 96,
+    "region": "Ether Mine"
+  },
+  "Xord (Freight Elevator)": {
     "ids": [417],
     "level": 25,
     "scenario": 99,
     "region": "Ether Mine"
   },
+  "Mechon M64X": {
+    "ids": [327],
+    "level": 22,
+    "scenario": 101,
+    "region": "Colony 6 (Pod Depot)"
+  },
   "Satorl Guardian": {
     "ids": [534],
     "level": 28,
-    "flag": 81,
+    "flags": [81],
     "region": "Satorl Marsh"
   },
   "Puera Telethia": {
@@ -59,20 +119,32 @@
     "scenario": 141,
     "region": "Makna Forest"
   },
+  "Bionite Order Entia": {
+    "ids": [1101],
+    "level": 34,
+    "scenario": 167,
+    "region": "Alcamoth"
+  },
+  "Nero Andos": {
+    "ids": [908],
+    "level": 32,
+    "flags": [109],
+    "region": "High Entia Tomb"
+  },
+  "Hover Astas": {
+    "ids": [909],
+    "level": 33,
+    "flags": [110, 111],
+    "region": "High Entia Tomb"
+  },
   "Orluga Rufus": {
     "ids": [907],
     "level": 36,
     "scenario": 178,
     "region": "High Entia Tomb"
   },
-  "Tyrea": {
-    "ids": [905],
-    "level": 38,
-    "scenario": 180,
-    "region": "High Entia Tomb"
-  },
-  "Solidum Telethia": {
-    "ids": [906],
+  "Tyrea & Solidum Telethia": {
+    "ids": [905, 906],
     "level": 38,
     "scenario": 180,
     "region": "High Entia Tomb"
@@ -98,11 +170,11 @@
   "Mumkhar (Sword Valley)": {
     "ids": [1535, 1536, 1537],
     "level": 52,
-    "scenario": 251,
+    "scenario": 252,
     "region": "Sword Valley"
   },
   "Face Nemesis": {
-    "ids": [1619],
+    "ids": [1618],
     "level": 55,
     "scenario": 263,
     "region": "Galahad Fortress (Face Maintenance Bay)"
@@ -113,11 +185,29 @@
     "scenario": 265,
     "region": "Galahad Fortress (Face Maintenance Bay)"
   },
+  "M83 Predator Unit": {
+    "ids": [1722],
+    "level": 51,
+    "scenario": 278,
+    "region": "Fallen Arm"
+  },
+  "Offensive Seeker Unit": {
+    "ids": [1724],
+    "level": 52,
+    "scenario": 281,
+    "region": "Fallen Arm"
+  },
   "Jade Face": {
     "ids": [1914],
     "level": 60,
     "scenario": 314,
     "region": "Mechonis Field"
+  },
+  "M88/RAPIDs": {
+    "ids": [2217],
+    "level": 64,
+    "flags": [230, 231],
+    "region": "Central Factory"
   },
   "Gadolt": {
     "ids": [2116],
@@ -155,11 +245,17 @@
     "scenario": 358,
     "region": "Mechonis Core"
   },
-  "Sureny Telethia (Mechonis Core)": {
+  "Sureny Telethia (Junks)": {
     "ids": [2601],
     "level": 70,
     "scenario": 365,
     "region": "Mechonis Core"
+  },
+  "Sero Telethia": {
+    "ids": [341],
+    "level": 69,
+    "scenario": 375,
+    "region": "Colony 6"
   },
   "Sureny Telethia (Colony 6)": {
     "ids": [338],
@@ -182,25 +278,25 @@
   "Obelis Obart": {
     "ids": [1326],
     "level": 75,
-    "scenario": 389,
+    "flags": [139],
     "region": "Prison Island (Sunken)"
   },
   "Demon Pavlovsk": {
     "ids": [1328],
     "level": 78,
-    "scenario": 389,
+    "flags": [141],
     "region": "Prison Island (Sunken)"
   },
   "Master Obart": {
     "ids": [1327],
     "level": 78,
-    "scenario": 389,
+    "flags": [140],
     "region": "Prison Island (Sunken)"
   },
   "Dragon King Alcar": {
     "ids": [1315],
     "level": 79,
-    "flag": 142,
+    "flags": [142],
     "region": "Prison Island (Sunken)"
   },
   "Disciple Dickson": {

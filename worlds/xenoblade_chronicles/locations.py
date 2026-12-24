@@ -30,7 +30,7 @@ def create(world):
     for name, data in LOCATIONS.items():
         if not (region := regions.get(data.region)):
             continue
-        elif name in ["Sureny Telethia (Colony 6)", "Sani Telethia"] and world.options.goal.current_key != "zanza":
+        elif name in ["Sero Telethia", "Sureny Telethia (Colony 6)", "Sani Telethia"] and world.options.goal.current_key != "zanza":
             continue
         elif unique := UNIQUES.get(name):
             match world.options.goal.current_key:

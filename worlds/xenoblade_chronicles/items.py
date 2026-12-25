@@ -11,7 +11,7 @@ ITEMS = {}
 ITEMS["Area"] = Data(ItemClassification.progression, quantity=len(AREAS))
 for name, art in ARTS.items():
     classification = ItemClassification.progression if "Monado" in name or art["type"] in ["Break", "Topple"] else ItemClassification.useful
-    quantity = 1 + len(art["manuals"]) # base art + manuals, manuals are itempool-dependent
+    quantity = 3 if art["manuals"] else 1 # manuals are itempool-dependent
     ITEMS[name] = Data(classification, quantity)
 for name in BONUSES:
     ITEMS[name] = Data(ItemClassification.filler, quantity=0) # itempool-dependent

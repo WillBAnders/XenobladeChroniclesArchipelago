@@ -150,6 +150,9 @@ class Dolphin:
         # Locked arts that are learned must be unlearned. This can occur if arts are learned prior to client setup or
         # the game calls a learnArt function for that specific art, e.g. story arts or read manuals. Only locked arts
         # should be removed as syncArts will only update the set arts palette if not already learned.
+        # Manuals for unlocked arts are applied directly (as if read) and only raise the max art level, thus syncArts is
+        # not needed. Manual flags are only ever added so that manuals found in-game continue to work.
+        copies_received = Counter(ITEM_ID_TO_NAME[item.item] for item in self.ctx.items_received)
         characters_address = dme.read_word(SAVE_POINTER_ADDRESS) + CHARACTERS_OFFSET
         for character, character_id in CHARACTER_IDS.items():
             character_address = characters_address + character_id * CHARACTER_SIZE
@@ -159,11 +162,12 @@ class Dolphin:
             art_sets_count = 2 if character == "Shulk" else 1
             art_sets = bytearray(dme.read_bytes(character_address + CHARACTER_ART_SETS_OFFSET, art_sets_count * ART_SET_SIZE))
             art_unlearned = False
+            art_manual_learned = False
             for name, art in CHARACTER_ARTS[character].items():
-                if name in locked_arts:
-                    art_bdat_idx = bdat_pc_arts[(art["id"] - 1) * BDAT_PC_ARTS_ROW_SIZE + BDAT_PC_ARTS_IDX_OFFSET]
-                    for art_set_index in range(art_sets_count):
-                        art_sets_learned_offset = art_set_index * ART_SET_SIZE + art_bdat_idx * ART_SET_LEARNED_SIZE
+                art_bdat_idx = bdat_pc_arts[(art["id"] - 1) * BDAT_PC_ARTS_ROW_SIZE + BDAT_PC_ARTS_IDX_OFFSET]
+                for art_set_index in range(art_sets_count):
+                    art_sets_learned_offset = art_set_index * ART_SET_SIZE + art_bdat_idx * ART_SET_LEARNED_SIZE
+                    if name in locked_arts:
                         if art_sets[art_sets_learned_offset] != 0:
                             art_sets[art_sets_learned_offset] = 0
                             art_sets_palette_offset = art_set_index * ART_SET_SIZE + ART_SET_PALETTE_OFFSET
@@ -171,9 +175,16 @@ class Dolphin:
                             if art_palette_index >= 0:
                                 art_sets[art_palette_index] = 0
                             art_unlearned = True
-            if art_unlearned:
+                    elif art["manuals"]:
+                        art_sets_manual_offset = art_sets_learned_offset + ART_SET_MANUAL_OFFSET
+                        art_manual_flags = art_sets[art_sets_manual_offset] | ART_SET_MANUAL_FLAGS[min(copies_received[name], 3)]
+                        if art_sets[art_sets_manual_offset] != art_manual_flags:
+                            art_sets[art_sets_manual_offset] = art_manual_flags
+                            art_manual_learned = True
+            if art_unlearned or art_manual_learned:
                 dme.write_bytes(character_address + CHARACTER_ART_SETS_OFFSET, bytes(art_sets))
-                self.call_queue.append(patch.sync_arts_call_data(character_address))
+                if art_unlearned:
+                    self.call_queue.append(patch.sync_arts_call_data(character_address))
 
     def tick_item_unlocks(self):
         # Archipelago makes the client responsible for debouncing consumable items, e.g. XP/AP/SP. The standard approach
@@ -196,19 +207,13 @@ class Dolphin:
         while commit_index < len(self.ctx.items_received):
             name = ITEM_ID_TO_NAME[self.ctx.items_received[commit_index].item]
             if art := ARTS.get(name):
-                copies = copies_received[name]
-                if copies == 0: # art learnt
+                if copies_received[name] == 0: # art learnt
                     if art["character"] not in sync_arts_characters:
                         if available_calls < 1:
                             break
                         available_calls -= 1
                         sync_arts_characters.add(art["character"])
                         self.call_queue.append(patch.sync_arts_call_data(characters_address + CHARACTER_IDS[art["character"]] * CHARACTER_SIZE))
-                elif copies <= len(art["manuals"]): # art manual
-                    if available_calls < 1:
-                        break
-                    available_calls -= 1
-                    self.call_queue.append(patch.give_item_call_data(art["manuals"][copies - 1], 1))
             elif bonus := BONUSES.get(name):
                 if not any(give_xpapsp.values()):
                     if available_calls < len(CHARACTER_IDS):
@@ -348,6 +353,8 @@ CHARACTER_SIZE = 0x3DD4
 CHARACTER_ART_SETS_OFFSET = 0xE8
 ART_SET_SIZE = 0x49
 ART_SET_LEARNED_SIZE = 2 # u8[2]: learned, manuals
+ART_SET_MANUAL_OFFSET = 1
+ART_SET_MANUAL_FLAGS = {1: 0x00, 2: 0x80, 3: 0x80 | 0x40} # art copies to learned, intermediate, advanced flags
 ART_SET_PALETTE_OFFSET = 0x31 # u8[ART_SET_PALETTE_COUNT]: art id in pc_arts
 ART_SET_PALETTE_COUNT = 24 # 8 arts, 8 Monado arts (Shulk only), 1-8 Talent arts (e.g. Dunban's is multiple arts)
 COLLECTOPAEDIA_OFFSET = 0x3866 # u1[...]: collectable id in ITM_collectlist

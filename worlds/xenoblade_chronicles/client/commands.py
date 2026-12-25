@@ -70,8 +70,8 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
         self.output(f"Areas: {areas_unlocked}/{len(areas)} unlocked (Current: {areas[areas_unlocked - 1]})")
         arts = [name for name, art in ARTS.items() if not (self.ctx.slot_data["goal"] == "metal_face" and art["character"] == "Seven")]
         arts_learned = [name for name in arts if copies_received[name]]
-        arts_intermediate = [name for name in arts_learned if len(ARTS[name]["manuals"]) >= 1 and copies_received[name] >= 2]
-        arts_advanced = [name for name in arts_intermediate if len(ARTS[name]["manuals"]) >= 2 and copies_received[name] >= 3]
+        arts_intermediate = [name for name in arts_learned if ARTS[name]["manuals"] and copies_received[name] >= 2]
+        arts_advanced = [name for name in arts_intermediate if copies_received[name] >= 3]
         self.output(f"Arts: {len(arts_learned)}/{len(arts)} unlocked (Intermediate: {len(arts_intermediate)}, Advanced: {len(arts_advanced)})")
         self.output(f"{area} Locations (*total*, not in-logic):")
         regions = AREAS[area]["regions"]

@@ -16,7 +16,8 @@ See [Setup](setup_en.md) for instructions on setting up and playing the game.
      arts, one damage (summon for Melia) and the other non-progressive (heal for Sharla), Shulk always starts with
      Monado Enchant, and Fiora's arts are located early in the multiworld (Sphere 1). Otherwise, characters start with
      only 1 non-progressive art and Shulk with a random Monado art.
-   - Manuals: Once the art is learned, additional copies give Intermediate/Advanced manuals (must be read).
+   - Manuals: Once the art is learned, additional copies provide Intermediate/Advanced manual levels without requiring
+     a manual to be read. Manuals can still be read and obtained in-game via purchase/drop.
  - Battles (locations): All unique story battles, including bosses and other required fights (e.g. Mechon).
  - Collectopaedia (locations): Collectopaedia page categories for Areas, i.e. excluding Other.
    - Rare Collectables (items): If `game_balancing` is `recommended`, areas where the Collectopaedia requires rare

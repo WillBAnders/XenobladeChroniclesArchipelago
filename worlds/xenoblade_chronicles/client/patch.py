@@ -86,8 +86,12 @@ CALL_QUEUE_HOOK = {
 HOOKS = [CALL_QUEUE_HOOK]
 
 INSTRUCTIONS = [
-    # Seven's initial AP is copied from Fiora, which overwrites an initial value of 40000 (game bug, fixed in DE) and
-    # any AP Bonus items received. Disabling this fixes the latter and the former is a welcome side effect.
+    # XP/AP/SP Bonuses require patching game checks for story progress / party members that would remove bonuses.
+    # Allow SP to be earned before the Skills tutorial (scenario 16). Includes landmark SP but not battle SP.
+    {"address": 0x80263938, "instruction": 0x60000000, "original": 0x4082003C},  # bne (before tutorial return) -> nop
+    # Prevent resetting Dunban's stats when joining the party during the Mechon Attack (scenario 29).
+    {"address": 0x8004ABF0, "instruction": 0x2C1F000C, "original": 0x2C030000}, # cmpwi r3, 0 -> cmpwi r31, 12: replace NG+ check with "is Prologue Dunban", character_id=12
+    # Prevent copying Seven's AP from Fiora when joining the party. Retains 40000 initial AP (Wii bug, fixed in DE).
     {"address": 0x80080170, "instruction": 0x60000000, "original": 0x4E800421}, # bctrl setAP -> nop
 ]
 

@@ -1,5 +1,6 @@
 from BaseClasses import Item as ArchipelagoItem, ItemClassification
 from dataclasses import dataclass
+import zlib
 from .data import AREAS, ARTS, CHARACTER_ARTS, BONUSES, COLLECTABLES, COLLECTOPAEDIA, COLLECTOPAEDIA_COLLECTABLES, GEMS
 
 @dataclass
@@ -21,8 +22,10 @@ for name, gem in GEMS.items():
     classification = ItemClassification[gem["classification"]]
     quantity = 2 if classification == ItemClassification.useful else 0 # 2 copies of useful, else itempool-dependent
     ITEMS[name] = Data(classification, quantity)
-NAME_TO_ID = {name: index + 1 for index, name in enumerate(ITEMS.keys())}
+
+NAME_TO_ID = {name: zlib.crc32(name.encode()) & 0x7FFFFFFF for name in ITEMS}
 ID_TO_NAME = {id: name for name, id in NAME_TO_ID.items()}
+assert len(NAME_TO_ID) == len(ID_TO_NAME), "INTERNAL FAILURE: New item name hash/id collision, remapping support required."
 
 class Item(ArchipelagoItem):
     game = "Xenoblade Chronicles"

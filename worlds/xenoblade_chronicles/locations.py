@@ -1,5 +1,6 @@
 from BaseClasses import Location as ArchipelagoLocation
 from dataclasses import dataclass
+import zlib
 from .data import BATTLES, LANDMARKS, UNIQUES, COLLECTOPAEDIA
 from . import items
 
@@ -19,7 +20,10 @@ for name, landmark in LANDMARKS.items():
     LOCATIONS[name] = Data(landmark["region"])
 for name, unique in UNIQUES.items():
     LOCATIONS[name] = Data(unique["region"])
-NAME_TO_ID = {name: index + 1 for index, (name, item) in enumerate(LOCATIONS.items()) if not item.event}
+
+NAME_TO_ID = {name: zlib.crc32(name.encode()) & 0x7FFFFFFF for name, location in LOCATIONS.items() if not location.event}
+ID_TO_NAME = {id: name for name, id in NAME_TO_ID.items()}
+assert len(NAME_TO_ID) == len(ID_TO_NAME), "INTERNAL FAILURE: New location name hash/id collision, remapping support required."
 
 class Location(ArchipelagoLocation):
     game = "Xenoblade Chronicles"

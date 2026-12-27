@@ -36,7 +36,7 @@ class XenobladeChroniclesContext(CommonContext):
     async def tick_locations(self):
         locations = set()
         locations |= {LOCATION_NAME_TO_ID[name] for name, landmark in LANDMARKS.items() if self.dolphin.state["landmarks"][landmark["id"]]}
-        locations |= {LOCATION_NAME_TO_ID[name] for name, battle in BATTLES.items() if "scenario" in battle and self.dolphin.state["scenario_flag"] > battle["scenario"]}
+        locations |= {LOCATION_NAME_TO_ID[name] for name, battle in BATTLES.items() if "scenario" in battle and self.dolphin.state["scenario"] > battle["scenario"]}
         locations |= {LOCATION_NAME_TO_ID[name] for name, battle in BATTLES.items() if "flags" in battle and all(self.dolphin.state["enemies"][flag] for flag in battle["flags"])}
         locations |= {LOCATION_NAME_TO_ID[name] for name, unique in UNIQUES.items() if self.dolphin.state["enemies"][unique["flag"]]}
         locations |= {LOCATION_NAME_TO_ID[name] for page in COLLECTOPAEDIA.values() for name, ids in page["categories"].items() if all(self.dolphin.state["collectopaedia"][id] for id in ids)}
@@ -52,7 +52,7 @@ class XenobladeChroniclesContext(CommonContext):
     async def tick_poptracker(self):
         if self.slot is not None:
             key = f"xenoblade_chronicles_poptracker_{self.team}_{self.slot}"
-            value = {"area": self.dolphin.state["current_area"], "floor": self.dolphin.state["current_floor"]}
+            value = {"area": self.dolphin.state["area"], "floor": self.dolphin.state["floor"]}
             if self.stored_data.get(key) != value and value["area"] != "(Untracked)" and value["floor"] > 0:
                 await self.send_msgs([{
                     "cmd": "Set",

@@ -60,10 +60,10 @@ class Dolphin:
         await self.ctx.tick_poptracker()
 
     def tick_state(self):
-        self.state["current_map"] = dme.read_word(CURRENT_MAP_ADDRESS)
-        self.state["current_area"] = MAP_TO_AREA.get(self.state["current_map"], "(Untracked)")
-        self.state["current_floor"] = (minimap_address := dme.read_word(MINIMAP_POINTER_ADDRESS)) and dme.read_byte(minimap_address + MINIMAP_FLOOR_OFFSET)
-        self.state["scenario_flag"] = int.from_bytes(dme.read_bytes(SCENARIO_FLAG_ADDRESS, 2), "big")
+        self.state["map"] = dme.read_word(MAP_ID_ADDRESS)
+        self.state["area"] = MAP_TO_AREA.get(self.state["map"], "(Untracked)")
+        self.state["floor"] = (minimap_address := dme.read_word(MINIMAP_POINTER_ADDRESS)) and dme.read_byte(minimap_address + MINIMAP_FLOOR_OFFSET)
+        self.state["scenario"] = int.from_bytes(dme.read_bytes(SCENARIO_FLAG_ADDRESS, 2), "big")
         self.state["landmarks"] = bitflags(LANDMARK_FLAGS_ID, LANDMARK_FLAGS_COUNT)
         self.state["enemies"] = bitflags(ENEMY_FLAGS_ID, ENEMY_FLAGS_COUNT)
         self.state["enemies"][SATORL_GUARDIAN_FLAG_INDEXES["enemy"]] = bitflags(GIMMICK_FLAGS_ID + SATORL_GUARDIAN_FLAG_INDEXES["gimmick"], 1)[0]
@@ -72,7 +72,7 @@ class Dolphin:
 
     def tick_map_locks(self):
         map_locks = self.ctx.locked_areas()
-        match self.state["current_area"]:
+        match self.state["area"]:
             case "Colony 9":
                 locked_arts = self.ctx.locked_arts()
                 if "Stream Edge" in locked_arts and "Air Slash" in locked_arts or "Wild Down" in locked_arts:
@@ -83,17 +83,17 @@ class Dolphin:
         for zone_address in linked_list(MAP_ZONES_ADDRESS):
             zone_type = MAP_ZONE_TYPES.get(dme.read_word(zone_address + MAP_ZONE_TYPE_OFFSET))
             self.tick_map_object_lock(map_locks, zone_address, zone_type)
-        if any(type == "npc" and area == self.state["current_area"] for type, area, *_ in MAP_LOCKS):
+        if any(type == "npc" and area == self.state["area"] for type, area, *_ in MAP_LOCKS):
             for npc_address in linked_list(MAP_NPCS_ADDRESS):
                 self.tick_map_object_lock(map_locks, npc_address, "npc")
-        if any(type == "barrier" and area == self.state["current_area"] for type, area, *_ in MAP_LOCKS):
+        if any(type == "barrier" and area == self.state["area"] for type, area, *_ in MAP_LOCKS):
             gimmicks_array = dme.read_word(MAP_GIMMICKS_ADDRESS)
             gimmicks_count = dme.read_word(gimmicks_array + MAP_GIMMICKS_COUNT_OFFSET)
             gimmicks = struct.unpack(f">{gimmicks_count}I", dme.read_bytes(gimmicks_array, 4 * gimmicks_count))
             for gimmick_address in gimmicks:
                 if dme.read_word(gimmick_address) == MAP_BARRIER_VTABLE:
                     x, _, z = struct.unpack(">3f", dme.read_bytes(gimmick_address + MAP_BARRIER_POSITION_OFFSET, 12))
-                    lock = MAP_LOCKS.get(("barrier", self.state["current_area"], int(x), int(z)))
+                    lock = MAP_LOCKS.get(("barrier", self.state["area"], int(x), int(z)))
                     if lock in map_locks: # lock only, automatically unlocks after scenario_max
                         scenario_min, = struct.unpack(">H", dme.read_bytes(gimmick_address + MAP_BARRIER_SCENARIO_RANGE_OFFSET, 2))
                         if scenario_min != 1:
@@ -103,14 +103,14 @@ class Dolphin:
         lock = None
         match type:
             case "exit" | "warp": # key=(exit_area)
-                exit_area = MAPCODE_TO_AREA.get(dme.read_bytes(map_object + MAP_EXIT_MAPCODE_OFFSET, 4).decode())
-                lock = MAP_LOCKS.get(("exit", self.state["current_area"], exit_area), exit_area)
+                exit_area = MAPCODE_TO_AREA.get(dme.read_bytes(map_object + MAP_EXIT_TARGET_OFFSET, 4).decode())
+                lock = MAP_LOCKS.get(("exit", self.state["area"], exit_area), exit_area)
             case "interact" | "script":  # key=(position_x, position_z)
                 x, _, z = struct.unpack(">3f", dme.read_bytes(map_object + MAP_OBJECT_POSITION_OFFSET, 12))
-                lock = MAP_LOCKS.get((type, self.state["current_area"], int(x), int(z)))
+                lock = MAP_LOCKS.get((type, self.state["area"], int(x), int(z)))
             case "npc": # key=(bdat_id)
                 bdat_id, = struct.unpack(">H", dme.read_bytes(map_object + MAP_OBJECT_BDAT_ID_OFFSET, 2))
-                lock = MAP_LOCKS.get((type, self.state["current_area"], bdat_id))
+                lock = MAP_LOCKS.get((type, self.state["area"], bdat_id))
         if lock is not None:
             match type:
                 case "interact" | "npc": flag, flag_set = MAP_OBJECT_FLAG_DISPLAYED, lock not in map_locks
@@ -233,8 +233,8 @@ class Dolphin:
                     # All gems have one of each rank pair II/III, III/IV, IV/V, and V/VI (gives the other if missing).
                     rank_min = 2
                     rank_min += copies_received[name]
-                    rank_min += int(self.state["scenario_flag"] > BATTLES["Metal Face (Prison Island)"]["scenario"])
-                    rank_min += int(self.state["scenario_flag"] > BATTLES["Yaldabaoth (Agniratha)"]["scenario"])
+                    rank_min += int(self.state["scenario"] > BATTLES["Metal Face (Prison Island)"]["scenario"])
+                    rank_min += int(self.state["scenario"] > BATTLES["Yaldabaoth (Agniratha)"]["scenario"])
                     rank_min = min(rank_min, len(gem_ranks) - (1 if gem_ranks[-1] not in gem["ids"] else 0))  # clamp max rank based on gem
                     gem_choices = [gem["ids"][rank] for rank in gem_ranks[rank_min - 1:rank_min + 1] if rank in gem["ids"]]
                 else:
@@ -279,8 +279,8 @@ class Dolphin:
 
 GAME_ID = "SX4E01"
 GAME_ID_ADDRESS = 0x80000000 # must be GAME_ID
-CURRENT_MAP_ADDRESS = 0x80664184 # u32: current map id in FLD_maplist (~area, see MAP_TO_AREA)
 SCENARIO_FLAG_ADDRESS = 0x805718CA # u16: current scenario (story progress)
+MAP_ID_ADDRESS = 0x80664184 # u32: map id in FLD_maplist (~area, see MAP_TO_AREA)
 MINIMAP_POINTER_ADDRESS = 0x80663FB0 # u32: minimap pointer, nullptr if map loading
 MINIMAP_FLOOR_OFFSET = 0xC9 # u8: map floor id in BDAT minimaplist<mapcode>, 0 if map loading
 
@@ -317,7 +317,7 @@ MAP_ZONES_ADDRESS = 0x8057389C # linked_list: see linked_list(...)
 MAP_ZONE_FLAG_NO_COLLISION = 0x40000 # disables zone enter/exit collision triggers
 MAP_ZONE_TYPE_OFFSET = 0x94 # u32
 MAP_ZONE_TYPES = {0: "interact", 1: "exit", 2: "event", 3: "town", 4: "location", 5: "script", 6: "warp"}
-MAP_EXIT_MAPCODE_OFFSET = 0x120 # char[4]: string <chapter><location> of BDAT ma<mapcode> (e.g. 0101)
+MAP_EXIT_TARGET_OFFSET = 0x120 # char[4]: string <chapter><location> of BDAT ma<mapcode> (e.g. 0101)
 MAP_NPCS_ADDRESS = 0x8057383C # linked_list: see linked_list(...)
 MAP_GIMMICKS_ADDRESS = 0x805739D0 # u32[128]: count at MAP_GIMMICKS_COUNT_OFFSET
 MAP_GIMMICKS_COUNT_OFFSET = 0x20C # u32
@@ -325,11 +325,11 @@ MAP_BARRIER_VTABLE = 0x80535900 # CfGimmickLock instances, barriers from BDAT Fi
 MAP_BARRIER_POSITION_OFFSET = 0x4 # f32[3]: xyz
 MAP_BARRIER_SCENARIO_RANGE_OFFSET = 0x6C # u16[2]: min/max scenarios to enable the barrier
 MAP_LOCKS = {
-    # (type, current_area, *key): target (area or battle), # trigger scenario -> final scenario
-    # Exits default to the exit_map, but Bionis' Interior (Third Lung) is unlocked with Makna Forest instead.
+    # (type, area, *key): target (area or battle), # trigger scenario -> final scenario
+    # Exits default to the exit target, but Bionis' Interior (Third Lung) is unlocked with Makna Forest instead.
     ("exit", "Satorl Marsh", "Bionis' Interior"): "Makna Forest",
     ("exit", "Makna Forest", "Bionis' Interior"): "Makna Forest",
-    # Exits default to the exit_map, but may transition through a locked map for cutscenes and need overrides.
+    # Exits default to the exit target, but some transition through a locked map for cutscenes and need overrides.
     ("exit", "Bionis' Interior", "Sword Valley"): "Makna Forest", # scenario 114 -> 115
     ("exit", "Makna Forest", "Sword Valley"): "Valak Mountain", # scenario 229 -> 230
     ("exit", "Central Factory", "Sword Valley"): "Agniratha", # scenario 321 -> 324

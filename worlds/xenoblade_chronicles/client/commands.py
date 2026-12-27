@@ -55,7 +55,7 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
         if not self.ctx.dolphin.state or self.ctx.slot is None:
             self.output("Tracker commands require Dolphin and the server to be connected.")
             return
-        area = area or self.ctx.dolphin.state["current_area"]
+        area = area or self.ctx.dolphin.state["area"]
         area, area_usable, area_response = get_intended_text(area, AREAS.keys())
         if not area_usable:
             self.output(f"Invalid area: {area_response}.")

@@ -54,6 +54,7 @@ class Dolphin:
         self.tick_state()
         self.tick_map_locks()
         self.tick_art_locks()
+        self.tick_quick_step_effects() # before tick_item_unlocks (modifies gem items)
         self.tick_item_unlocks()
         self.tick_call_queue()
         await self.ctx.tick_locations()
@@ -185,6 +186,19 @@ class Dolphin:
                 dme.write_bytes(character_address + CHARACTER_ART_SETS_OFFSET, bytes(art_sets))
                 if art_unlearned:
                     self.call_queue.append(patch.sync_arts_call_data(character_address))
+
+    def tick_quick_step_effects(self):
+        # Increase Quick Step max skill effect to 100% (original=25%), i.e. double speed.
+        quick_step_max_address = static_bdat_rows_address(BDAT_SKILLS_INDEX) + (QUICK_STEP_SKILL_ID - 1) * BDAT_SKILLS_ROW_SIZE + BDAT_SKILLS_MAX_OFFSET
+        if struct.unpack(">H", dme.read_bytes(quick_step_max_address, 2))[0] != 100:
+            dme.write_bytes(quick_step_max_address, struct.pack(">H", 100))
+        # Overwrite Quick Step gem items to be stronger. Only affects AP items (as intended) as the base game never uses
+        # the generic Quick Step gem items in favor of reward-specific variants.
+        items_address = static_bdat_rows_address(BDAT_ITEMS_INDEX)
+        for gem_rank, gem_effect_override in QUICK_STEP_EFFECT_OVERRIDES.items():
+            gem_effect_address = items_address + (GEMS["Quick Step"]["ids"][gem_rank] - 1) * BDAT_ITEMS_ROW_SIZE + BDAT_ITEMS_GEM_EFFECT_OFFSET
+            if dme.read_byte(gem_effect_address) != gem_effect_override:
+                dme.write_byte(gem_effect_address, gem_effect_override)
 
     def tick_item_unlocks(self):
         # Archipelago makes the client responsible for debouncing consumable items, e.g. XP/AP/SP. The standard approach
@@ -380,6 +394,14 @@ BDAT_PC_ARTS_IDX_OFFSET = 0x36 # u8: index used in character art sets
 BDAT_PC_ARTS_GET_TYPE_OFFSET = 0x37 # u8
 BDAT_PC_ARTS_GET_TYPES = {"level": 1, "story": 2}
 BDAT_PC_ARTS_GET_LV_OFFSET = 0x38 # u8
+BDAT_SKILLS_INDEX = 10 # BTL_skilllist
+BDAT_SKILLS_ROW_SIZE = 0x2C
+BDAT_SKILLS_MAX_OFFSET = 0xE # u16: maximum total value of equipped gems
+BDAT_ITEMS_INDEX = 31 # ITM_itemlist
+BDAT_ITEMS_ROW_SIZE = 0x10
+BDAT_ITEMS_GEM_EFFECT_OFFSET = 0x9 # u8: gem effect value, random if zero (BDAT "percent" column)
+QUICK_STEP_SKILL_ID = 77
+QUICK_STEP_EFFECT_OVERRIDES = {"I": 15, "II": 30, "III": 50, "IV": 75, "V": 100}
 
 def static_bdat_rows_address(index: int) -> int:
     static_section_address = dme.read_word(BDAT_STATIC_SECTION_POINTER_ADDRESS)

@@ -27,6 +27,8 @@ See [Setup](setup_en.md) for instructions on setting up and playing the game.
  - Gems (items): Gems are unlocked in random order. If `game_balancing` is `recommended`, gem ranks are progressive (+1
    rank per copy) and also scale based on story progress (II/III initially, III/IV after Metal Face (Prison Island), and
    IV/V after Yaldabaoth (Agniratha)). Otherwise, gem ranks are random.
+   - Quick Step: Max effect increased to 100% and gems received from Archipelago have their effect increased to
+     15/30/50/75/100%. If `game_balancing` is `recommended`, one copy is located early in the multiworld (Sphere 1).
  - Landmarks (locations): All landmarks.
  - Unique Monsters (locations): All unique monsters, with logic for level scaling based on highest reachable boss.
  - AP/SP Bonuses (filler items): Additional AP/SP.

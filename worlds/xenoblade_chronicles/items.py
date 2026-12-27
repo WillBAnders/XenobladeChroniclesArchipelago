@@ -67,6 +67,7 @@ def create(world):
                 balancing_location = world.random.choice([location for location in region.locations if location.item is None and location.name not in COLLECTOPAEDIA_COLLECTABLES])
                 balancing_location.place_locked_item(world.create_item("Small AP Bonus")) # placeholder, overwritten in finalize(...)
                 world.collectopaedia_balancing_locations[name] = balancing_location
+        world.multiworld.early_items[world.player]["Quick Step"] = 1 # Place one Quick Step early for quality-of-life.
 
     itempool = []
     for name, item in ITEMS.items():

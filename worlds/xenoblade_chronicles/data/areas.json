@@ -50,13 +50,6 @@
       "Satorl Marsh": {"connects": ["Colony 6", "Bionis' Interior (Third Lung)"]}
     }
   },
-  "Bionis' Interior (Third Lung)": {
-    "map": 25,
-    "mapcode": "2101",
-    "regions": {
-      "Bionis' Interior (Third Lung)": {"connects": ["Makna Forest (Great Makna Falls)"]}
-    }
-  },
   "Makna Forest": {
     "map": 8,
     "mapcode": "0601",
@@ -164,7 +157,8 @@
     "map": 25,
     "mapcode": "2101",
     "regions": {
-      "Bionis' Interior": {"connects": ["Prison Island (Sunken)"]}
+      "Bionis' Interior": {"connects": ["Prison Island (Sunken)"]},
+      "Bionis' Interior (Third Lung)": {"connects": ["Makna Forest (Great Makna Falls)"]}
     }
   },
   "Prison Island (Sunken)": {

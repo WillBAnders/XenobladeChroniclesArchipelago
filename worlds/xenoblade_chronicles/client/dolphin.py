@@ -8,9 +8,8 @@ from . import patch
 from ..data import AREAS, ARTS, CHARACTER_ARTS, BATTLES, BONUSES, COLLECTABLES, GEMS
 from ..items import ID_TO_NAME as ITEM_ID_TO_NAME, ITEMS
 
-# Exclude Bionis' Interior as it uses the same map as Bionis' Interior (Third Lung) and can be locked via NPCs.
-MAP_TO_AREA = {area["map"]: name for name, area in AREAS.items() if name != "Bionis' Interior"}
-MAPCODE_TO_AREA = {area["mapcode"]: name for name, area in AREAS.items() if name != "Bionis' Interior"}
+MAP_TO_AREA = {area["map"]: name for name, area in AREAS.items()}
+MAPCODE_TO_AREA = {area["mapcode"]: name for name, area in AREAS.items()}
 
 class Dolphin:
 
@@ -102,7 +101,6 @@ class Dolphin:
         lock = None
         match type:
             case "exit" | "warp": # key=(exit_area)
-                # Note: Bionis' Interior map has two Areas; exits lock the first and NPCs lock the second.
                 exit_area = MAPCODE_TO_AREA.get(dme.read_bytes(map_object + MAP_EXIT_MAPCODE_OFFSET, 4).decode())
                 lock = MAP_LOCKS.get(("exit", self.state["current_area"], exit_area), exit_area)
             case "interact" | "script":  # key=(position_x, position_z)
@@ -324,8 +322,11 @@ MAP_BARRIER_POSITION_OFFSET = 0x4 # f32[3]: xyz
 MAP_BARRIER_SCENARIO_RANGE_OFFSET = 0x6C # u16[2]: min/max scenarios to enable the barrier
 MAP_LOCKS = {
     # (type, current_area, *key): target (area or battle), # trigger scenario -> final scenario
-    # Exits default to the exit_map, but some have cutscenes in other maps and need overrides.
-    ("exit", "Bionis' Interior (Third Lung)", "Sword Valley"): "Makna Forest", # scenario 114 -> 115
+    # Exits default to the exit_map, but Bionis' Interior (Third Lung) is unlocked with Makna Forest instead.
+    ("exit", "Satorl Marsh", "Bionis' Interior"): "Makna Forest",
+    ("exit", "Makna Forest", "Bionis' Interior"): "Makna Forest",
+    # Exits default to the exit_map, but may transition through a locked map for cutscenes and need overrides.
+    ("exit", "Bionis' Interior", "Sword Valley"): "Makna Forest", # scenario 114 -> 115
     ("exit", "Makna Forest", "Sword Valley"): "Valak Mountain", # scenario 229 -> 230
     ("exit", "Central Factory", "Sword Valley"): "Agniratha", # scenario 321 -> 324
     # Scripts can trigger at a position; lock any that change maps or may result in softlocks.

@@ -22,6 +22,7 @@ def create(world):
         if goal_region in ["Prison Island", "Agniratha"] and (name in REGIONS[goal_region].connects or name in REGIONS["Mechonis Core"].connects):
             continue
         regions[name] = Region(name, world.player, world.multiworld)
+    regions["Bionis' Interior (Third Lung)"] = Region("Bionis' Interior (Third Lung)", world.player, world.multiworld) # required for all goals
     for name, region in regions.items():
         for connect in REGIONS[name].connects:
             if connect not in regions:

@@ -12,6 +12,8 @@ def set(world):
             rule = True_()
             if rindex == 0:
                 rule &= Has("Area", aindex + 1)
+            elif name == "Bionis' Interior (Third Lung)":
+                rule &= Has("Area", list(AREAS).index("Makna Forest") + 1) # unlocked with Makna Forest
             match name:
                 # Restrict area access after bosses requiring special rules
                 case "Colony 9 (Mechon Attack)": rule &= Has("Ancient Machines Defeated")

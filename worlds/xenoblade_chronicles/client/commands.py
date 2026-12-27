@@ -110,7 +110,7 @@ class XenobladeChroniclesCommandProcessor(ClientCommandProcessor):
             if key in ["collectopaedia", "enemies", "landmarks"]:
                 for i in range(0, len(value), 128):
                     bits = "".join(str(int(bit)) for bit in value[i:i + 128]).ljust(128, "0")
-                    self.output(f" - {key}[{i:03}:{i + 128}]: 0x{int(bits, 2):032X}")
+                    self.output(f" - {key}[{i:03}:{min(i + 128, len(value)):03}]: 0x{int(bits, 2):032X}")
             else:
                 self.output(f" - {key}: {value}")
 

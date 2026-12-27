@@ -33,7 +33,7 @@ class XenobladeChroniclesContext(CommonContext):
                 self.logger.info("Server connected successfully.")
                 self.slot_data = args["slot_data"]
 
-    async def check(self):
+    async def tick_locations(self):
         locations = set()
         locations |= {LOCATION_NAME_TO_ID[name] for name, landmark in LANDMARKS.items() if self.dolphin.state["landmarks"][landmark["id"]]}
         locations |= {LOCATION_NAME_TO_ID[name] for name, battle in BATTLES.items() if "scenario" in battle and self.dolphin.state["scenario_flag"] > battle["scenario"]}
@@ -48,6 +48,18 @@ class XenobladeChroniclesContext(CommonContext):
                 case "zanza" | _: self.finished_game = LOCATION_NAME_TO_ID["Zanza (Memory Space)"] in locations
             if self.finished_game:
                 await self.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
+
+    async def tick_poptracker(self):
+        if self.slot is not None:
+            key = f"xenoblade_chronicles_poptracker_{self.team}_{self.slot}"
+            value = {"area": self.dolphin.state["current_area"], "floor": self.dolphin.state["current_floor"]}
+            if self.stored_data.get(key) != value and value["area"] != "(Untracked)" and value["floor"] > 0:
+                await self.send_msgs([{
+                    "cmd": "Set",
+                    "key": key,
+                    "operations": [{"operation": "replace", "value": value}],
+                    "want_reply": True, # updates self.stored_data when committed by the server
+                }])
 
     def locked_areas(self) -> set[str]:
         locked_areas = set()

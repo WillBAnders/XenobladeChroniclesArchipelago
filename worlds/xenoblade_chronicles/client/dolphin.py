@@ -56,11 +56,13 @@ class Dolphin:
         self.tick_art_locks()
         self.tick_item_unlocks()
         self.tick_call_queue()
-        await self.ctx.check()
+        await self.ctx.tick_locations()
+        await self.ctx.tick_poptracker()
 
     def tick_state(self):
         self.state["current_map"] = dme.read_word(CURRENT_MAP_ADDRESS)
         self.state["current_area"] = MAP_TO_AREA.get(self.state["current_map"], "(Untracked)")
+        self.state["current_floor"] = (minimap_address := dme.read_word(MINIMAP_POINTER_ADDRESS)) and dme.read_byte(minimap_address + MINIMAP_FLOOR_OFFSET)
         self.state["scenario_flag"] = int.from_bytes(dme.read_bytes(SCENARIO_FLAG_ADDRESS, 2), "big")
         self.state["landmarks"] = bitflags(LANDMARK_FLAGS_ID, LANDMARK_FLAGS_COUNT)
         self.state["enemies"] = bitflags(ENEMY_FLAGS_ID, ENEMY_FLAGS_COUNT)
@@ -279,6 +281,8 @@ GAME_ID = "SX4E01"
 GAME_ID_ADDRESS = 0x80000000 # must be GAME_ID
 CURRENT_MAP_ADDRESS = 0x80664184 # u32: current map id in FLD_maplist (~area, see MAP_TO_AREA)
 SCENARIO_FLAG_ADDRESS = 0x805718CA # u16: current scenario (story progress)
+MINIMAP_POINTER_ADDRESS = 0x80663FB0 # u32: minimap pointer, nullptr if map loading
+MINIMAP_FLOOR_OFFSET = 0xC9 # u8: map floor id in BDAT minimaplist<mapcode>, 0 if map loading
 
 # Flags are stored in blocks of 32 u32's, 512 u16's, 2048 u8's, and 11440 u1's. Addressing a flag requires computing the
 # block address (quantity * size of flags) and the block ID offset (just quantity of flags).
